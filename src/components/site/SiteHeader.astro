@@ -2,7 +2,9 @@
 /** The bar at the top of every page. */
 import Logomark from './Logomark.astro';
 import ThemeToggle from '@/components/ui/navigation/ThemeToggle/ThemeToggle.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import { GITHUB, components } from '@/lib/site/docs';
+import { proBlocks } from '@/lib/site/pro';
 
 interface Props {
   current?: 'home' | 'components' | 'docs' | 'pro';
@@ -10,9 +12,9 @@ interface Props {
 
 const { current } = Astro.props;
 const links = [
-  { href: '/components/', label: 'Components', id: 'components' },
+  { href: '/components/', label: 'Components', id: 'components', count: components.length },
   { href: '/docs/installation/', label: 'Docs', id: 'docs' },
-  { href: '/pro/', label: 'Pro', id: 'pro' },
+  { href: '/pro/', label: 'Pro', id: 'pro', count: proBlocks.length, brand: true },
   { href: 'https://deployvelocity.com', label: 'Starter kit' },
   { href: 'https://deployvelocity.com/cms', label: 'CMS' },
 ];
@@ -28,16 +30,21 @@ const links = [
       {links.map((link) => (
         <a
           href={link.href}
-          class="text-[0.8125rem] font-medium text-foreground-muted transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+          class="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-foreground-muted transition-colors hover:text-foreground aria-[current=page]:text-foreground"
           aria-current={link.id && link.id === current ? 'page' : undefined}
         >
           {link.label}
+          {link.count !== undefined && (
+            <Badge variant={link.brand ? 'brand' : 'default'} size="sm" pill class={link.brand ? 'tabular-nums text-brand-700 shadow-none dark:text-brand-400' : 'tabular-nums shadow-none'}>
+              {link.count}
+            </Badge>
+          )}
         </a>
       ))}
     </nav>
     <div class="ml-auto flex items-center gap-1.5">
       <span class="mr-2 hidden rounded-full border border-border px-2 py-0.5 font-mono text-[0.6875rem] text-foreground-muted lg:inline">
-        {components.length} components · MIT
+        Free · MIT
       </span>
       <a
         href={GITHUB}

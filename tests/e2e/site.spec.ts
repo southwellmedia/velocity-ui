@@ -1,5 +1,5 @@
 /** Every page and every component's preview passes axe; previews fit their frame and follow the theme. */
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import data from '../../src/data/registry.json' with { type: 'json' };
 
@@ -27,6 +27,11 @@ async function serious(page: Page, exclude?: string) {
   return violations
     .filter((v) => v.impact === 'serious' || v.impact === 'critical')
     .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
+}
+
+/** Picks an option of a ToggleGroup by pressing its label, as a person would. */
+async function choose(scope: Locator, name: string) {
+  await scope.locator('label').filter({ has: scope.page().getByRole('radio', { name, exact: true }) }).click();
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {
@@ -64,7 +69,7 @@ test('a preview fits its frame, changes width and follows the theme', async ({ p
   await page.goto('/components/feature-grid/');
   const frame = page.locator('[data-preview-frame]');
   await expect.poll(() => frame.evaluate((f) => f.getBoundingClientRect().height)).not.toBe(512);
-  await page.getByRole('button', { name: 'Phone width' }).click();
+  await choose(page.locator('[data-preview]').first(), 'Phone width');
   await expect.poll(() => frame.evaluate((f) => f.getBoundingClientRect().width)).toBe(390);
   const inner = page.frameLocator('[data-preview-frame]').locator('html');
   const dark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
@@ -89,8 +94,8 @@ test('the side column leads to every component', async ({ page }) => {
 test('the Code tab shows the example source', async ({ page }) => {
   await page.goto('/components/button/');
   const preview = page.locator('[data-preview]').first();
-  await preview.getByRole('button', { name: 'Code', exact: true }).click();
-  await expect(preview.getByRole('button', { name: 'Code', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await choose(preview, 'Code');
+  await expect(preview.getByRole('radio', { name: 'Code', exact: true })).toBeChecked();
   const code = preview.locator('[data-code-size]:not([hidden]) [data-code]');
   await expect(code).toBeVisible();
   await expect(code).toContainText('Button');
@@ -99,10 +104,10 @@ test('the Code tab shows the example source', async ({ page }) => {
 test('the size switch shows the component at each size, code too', async ({ page }) => {
   await page.goto('/components/button/');
   const preview = page.locator('[data-preview]').first();
-  await expect(preview.getByRole('button', { name: 'Size md' })).toHaveAttribute('aria-pressed', 'true');
-  await preview.getByRole('button', { name: 'Size lg' }).click();
+  await expect(preview.getByRole('radio', { name: 'MD', exact: true })).toBeChecked();
+  await choose(preview, 'LG');
   await expect(preview.locator('[data-preview-frame]')).toHaveAttribute('src', '/preview/button/size-lg/');
-  await preview.getByRole('button', { name: 'Code', exact: true }).click();
+  await choose(preview, 'Code');
   await expect(preview.locator('[data-code-size="lg"]')).toContainText('size="lg"');
 });
 

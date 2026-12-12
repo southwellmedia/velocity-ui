@@ -1,6 +1,7 @@
 ---
 /** Code with syntax colours (light and dark) and a copy button. */
 import { Code } from 'astro:components';
+import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 
 interface Props {
@@ -28,18 +29,17 @@ const source = code.trim();
   {label && !command && (
     <div class="flex h-10 items-center border-b border-border px-4 font-mono text-xs text-foreground-muted">{label}</div>
   )}
-  <button
-    type="button"
-    class:list={[
-      'absolute right-2 z-10 inline-flex size-7 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-      command ? 'top-1/2 -translate-y-1/2' : label ? 'top-1.5' : 'top-2.5',
-    ]}
+  <Button
+    variant="ghost"
+    size="sm"
+    icon
+    class:list={['absolute right-2 z-10', command ? 'top-1/2 -translate-y-1/2' : label ? 'top-1.5' : 'top-2.5']}
     aria-label="Copy code"
     data-copy
   >
     <Icon name="copy" size="sm" data-copy-icon />
     <Icon name="check" size="sm" class="hidden" data-check-icon />
-  </button>
+  </Button>
   <div class="overflow-x-auto" tabindex="0" role="region" aria-label={label ?? 'Code'}>
     {command && <span class="docs-prompt" aria-hidden="true">$</span>}
     <Code code={source} lang={lang} themes={{ light: 'github-light-default', dark: 'github-dark-default' }} />

@@ -4,6 +4,8 @@ import type { GetStaticPaths } from 'astro';
 import DocsLayout from '@/layouts/DocsLayout.astro';
 import CodePanel from '@/components/site/CodePanel.astro';
 import Preview from '@/components/site/Preview.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Breadcrumb from '@/components/ui/navigation/Breadcrumb/Breadcrumb.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { CLI, GITHUB, exampleAt, components, groupLabel, installCommand, isWide, parts, type Component } from '@/lib/site/docs';
 import { examplesOf } from '@/lib/site/examples';
@@ -36,17 +38,13 @@ const toc = [
 ---
 
 <DocsLayout title={`${c.title} · Velocity UI`} description={c.description} current={c.name} toc={toc}>
-  <nav aria-label="Breadcrumb" class="mb-3 flex items-center gap-1.5 text-[0.8125rem] text-foreground-muted">
-    <a href="/components/" class="hover:text-foreground">Components</a>
-    <Icon name="chevron-right" size="xs" />
-    <span>{groupLabel(c.group)}</span>
-  </nav>
+  <Breadcrumb class="mb-3" size="sm" items={[{ label: 'Components', href: '/components/' }, { label: groupLabel(c.group), href: `/components/#group-${c.group}` }, { label: c.title }]} />
 
   <h1 class="text-3xl font-semibold tracking-tight text-foreground">{c.title}</h1>
   <p class="mt-2 max-w-2xl text-base text-foreground-muted">{c.description}</p>
   <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
-    <span class="rounded-md border border-border px-2 py-0.5 font-medium text-foreground-secondary">Astro</span>
-    {c.react && <span class="rounded-md border border-border px-2 py-0.5 font-medium text-foreground-secondary">React</span>}
+    <Badge size="sm">Astro</Badge>
+    {c.react && <Badge size="sm">React</Badge>}
     <a href={source} class="ml-1 inline-flex items-center gap-1 text-foreground-muted hover:text-foreground">
       Source <Icon name="arrow-up-right" size="xs" />
     </a>
