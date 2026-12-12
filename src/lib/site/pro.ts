@@ -14,8 +14,6 @@ export interface ProBlock {
   usage: string;
 }
 
-export const PRO_PRICE = '$79';
-export const PRO_CHECKOUT = 'https://buy.polar.sh/polar_cl_KMn6InnNZcXeUov1nGYdDu3e0UV34QbtwnvKU0eQYse';
 /** Where the Pro previews are served. */
 export const PRO_ORIGIN = (import.meta.env.PUBLIC_PRO_ORIGIN as string | undefined) || 'https://pro.ui.deployvelocity.com';
 

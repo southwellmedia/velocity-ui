@@ -5,22 +5,17 @@ import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
-import { PRO_CHECKOUT, PRO_ORIGIN, PRO_PRICE, proBlocks } from '@/lib/site/pro';
+import { PRO_ORIGIN, proBlocks } from '@/lib/site/pro';
+import { getWords } from '@/lib/site/words';
 
-const included = [
-  'Every Pro block, animated, light and dark',
-  'Each one ready for Velocity CMS, editable by your clients',
-  'Updates and new blocks as they ship',
-  'Read access to the private source repository',
-  'Use on unlimited client and personal sites',
-];
+const w = await getWords();
 ---
 
-<DocsLayout title="Velocity UI Pro" description={`Animated, premium blocks for Astro. ${PRO_PRICE} once, with updates.`} current="pro" section="pro">
-  <Badge variant="brand" size="sm" pill>Pro</Badge>
-  <h1 class="mt-4 text-4xl font-semibold tracking-tight text-balance text-foreground">Blocks that make a site feel expensive</h1>
+<DocsLayout title="Velocity UI Pro" description={w.proPageDescription} current="pro" section="pro">
+  <Badge variant="brand" size="sm" pill>{w.proPageBadge}</Badge>
+  <h1 class="mt-4 text-4xl font-semibold tracking-tight text-balance text-foreground">{w.proPageTitle}</h1>
   <p class="mt-3 max-w-2xl text-base text-pretty text-foreground-muted">
-    Animated sections built on Velocity UI: considered motion, every state designed, accessible and fast. Copy them in with one command and they’re yours.
+    {w.proPageLead}
   </p>
 
   <ul class="mt-10 grid gap-5 md:grid-cols-2">
@@ -45,17 +40,17 @@ const included = [
   <section id="get-pro" class="mt-16 scroll-mt-20 rounded-2xl border border-border bg-card p-8" aria-labelledby="get-pro-title">
     <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
       <div>
-        <h2 id="get-pro-title" class="text-2xl font-semibold tracking-tight text-foreground">Velocity UI Pro</h2>
+        <h2 id="get-pro-title" class="text-2xl font-semibold tracking-tight text-foreground">{w.proPageGetTitle}</h2>
         <ul class="mt-4 space-y-2">
-          {included.map((item) => (
+          {w.proPageIncluded.map((item) => (
             <li class="flex items-start gap-2 text-sm text-foreground-muted"><Icon name="check" size="sm" class="mt-0.5 text-foreground" />{item}</li>
           ))}
         </ul>
       </div>
       <div class="text-center md:text-right">
-        <p class="text-4xl font-semibold tracking-tight text-foreground">{PRO_PRICE}<span class="ml-1 text-sm font-normal text-foreground-muted">once</span></p>
-        <p class="mt-1 text-[0.8125rem] text-foreground-muted">Free with Velocity Premium lifetime</p>
-        <Button href={PRO_CHECKOUT} variant="brand" class="mt-4" trailingIcon="arrow-right">Get Pro</Button>
+        <p class="text-4xl font-semibold tracking-tight text-foreground">{w.proPrice}<span class="ml-1 text-sm font-normal text-foreground-muted">{w.proPriceNote}</span></p>
+        <p class="mt-1 text-[0.8125rem] text-foreground-muted">{w.proPremiumNote}</p>
+        <Button href={w.proCheckoutUrl} variant="brand" class="mt-4" trailingIcon="arrow-right">{w.proBuyLabel}</Button>
       </div>
     </div>
   </section>
