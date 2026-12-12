@@ -5,7 +5,8 @@
  * ids and overlays stay its own; the bar switches the frame's width and opens
  * the page on its own.
  */
-import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import ToggleGroup from '@/components/ui/form/ToggleGroup/ToggleGroup.astro';
 import CodePanel from './CodePanel.astro';
 
 interface Props {
@@ -26,50 +27,45 @@ const { path: firstPath, title, code: firstCode, wide = false, sizes = [], size,
 const first = sizes.find((s) => s.size === size) ?? sizes[0];
 const path = first?.path ?? firstPath;
 const codes = sizes.length ? sizes : [{ size: '', path, code: firstCode }];
-const sizeLabel = (s: string) => s.toUpperCase();
 const widths = [
   { id: 'full', label: 'Desktop width', icon: 'monitor' },
   { id: '768px', label: 'Tablet width', icon: 'tablet' },
   { id: '390px', label: 'Phone width', icon: 'smartphone' },
 ];
-const tab =
-  'h-7 rounded-md px-2.5 text-[0.8125rem] font-medium text-foreground-muted transition-colors hover:text-foreground aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
-const tool =
-  'inline-flex size-7 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground aria-pressed:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+const id = `preview-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <div class="overflow-hidden rounded-xl border border-border" data-preview>
   <div class="flex items-center justify-between gap-3 border-b border-border px-2 py-2">
-    <div class="flex items-center gap-0.5 rounded-lg bg-secondary/70 p-0.5" role="group" aria-label="Show">
-      <button type="button" class={tab} aria-pressed="true" data-view="preview">Preview</button>
-      <button type="button" class={tab} aria-pressed="false" data-view="code">Code</button>
-    </div>
-    <div class="flex items-center gap-0.5">
+    <ToggleGroup
+      name={`${id}-view`}
+      label="Show"
+      size="sm"
+      options={[
+        { value: 'preview', label: 'Preview', attrs: { 'data-view': '' } },
+        { value: 'code', label: 'Code', attrs: { 'data-view': '' } },
+      ]}
+    />
+    <div class="flex items-center gap-1.5">
       {sizes.length > 0 && (
-        <>
-          <div class="flex items-center gap-0.5 rounded-lg bg-secondary/70 p-0.5" role="group" aria-label="Size">
-            {sizes.map((s) => (
-              <button type="button" class:list={[tab, 'min-w-8 px-2 font-mono text-xs']} aria-pressed={s === first ? 'true' : 'false'} aria-label={`Size ${s.size}`} data-size={s.size} data-path={`/preview/${s.path}/`}>
-                {sizeLabel(s.size)}
-              </button>
-            ))}
-          </div>
-          <span class="mx-1 hidden h-4 w-px bg-border sm:block" aria-hidden="true"></span>
-        </>
+        <ToggleGroup
+          name={`${id}-size`}
+          label="Size"
+          size="sm"
+          value={first?.size}
+          options={sizes.map((s) => ({ value: s.size, label: s.size.toUpperCase(), attrs: { 'data-size': '', 'data-path': `/preview/${s.path}/` } }))}
+        />
       )}
-    <div class="flex items-center gap-0.5" data-preview-tools>
-      <div class="hidden items-center gap-0.5 sm:flex" role="group" aria-label="Preview width">
-        {widths.map((w, i) => (
-          <button type="button" class={tool} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={w.label} data-width={w.id}>
-            <Icon name={w.icon} size="sm" />
-          </button>
-        ))}
+      <div class="flex items-center gap-1.5" data-preview-tools>
+        <ToggleGroup
+          name={`${id}-width`}
+          label="Preview width"
+          size="sm"
+          class="hidden sm:inline-flex"
+          options={widths.map((w) => ({ value: w.id, label: w.label, icon: w.icon, iconOnly: true, attrs: { 'data-width': '' } }))}
+        />
+        <Button href={`${base}/preview/${path}/`} target="_blank" variant="ghost" size="sm" icon leadingIcon="arrow-up-right" aria-label={`Open the ${title} preview in a new tab`} data-open />
       </div>
-      <span class="mx-1 hidden h-4 w-px bg-border sm:block" aria-hidden="true"></span>
-      <a href={`${base}/preview/${path}/`} data-open target="_blank" rel="noopener" class={tool} aria-label={`Open the ${title} preview in a new tab`}>
-        <Icon name="arrow-up-right" size="sm" />
-      </a>
-    </div>
     </div>
   </div>
   <div data-pane="preview" class="flex justify-center bg-background-secondary/40">
@@ -113,32 +109,27 @@ const tool =
 
   document.querySelectorAll<HTMLElement>('[data-preview]').forEach((preview) => {
     const frame = preview.querySelector<HTMLIFrameElement>('[data-preview-frame]');
-    const views = [...preview.querySelectorAll<HTMLButtonElement>('[data-view]')];
     const tools = preview.querySelector<HTMLElement>('[data-preview-tools]');
-    for (const button of views) {
-      button.addEventListener('click', () => {
-        for (const b of views) b.setAttribute('aria-pressed', String(b === button));
-        for (const pane of preview.querySelectorAll<HTMLElement>('[data-pane]')) pane.hidden = pane.dataset.pane !== button.dataset.view;
-        if (tools) tools.style.visibility = button.dataset.view === 'preview' ? '' : 'hidden';
-      });
-    }
-    const sizes = [...preview.querySelectorAll<HTMLButtonElement>('[data-size]')];
     const open = preview.querySelector<HTMLAnchorElement>('[data-open]');
-    for (const button of sizes) {
-      button.addEventListener('click', () => {
-        for (const b of sizes) b.setAttribute('aria-pressed', String(b === button));
-        for (const code of preview.querySelectorAll<HTMLElement>('[data-code-size]')) code.hidden = code.dataset.codeSize !== button.dataset.size;
-        const to = button.dataset.path ?? '';
+    // Each switch is a Velocity UI ToggleGroup: radio inputs, so react to change
+    preview.querySelectorAll<HTMLInputElement>('input[data-view]').forEach((input) =>
+      input.addEventListener('change', () => {
+        for (const pane of preview.querySelectorAll<HTMLElement>('[data-pane]')) pane.hidden = pane.dataset.pane !== input.value;
+        if (tools) tools.style.visibility = input.value === 'preview' ? '' : 'hidden';
+      })
+    );
+    preview.querySelectorAll<HTMLInputElement>('input[data-size]').forEach((input) =>
+      input.addEventListener('change', () => {
+        for (const code of preview.querySelectorAll<HTMLElement>('[data-code-size]')) code.hidden = code.dataset.codeSize !== input.value;
+        const to = input.dataset.path ?? '';
         if (frame && to && !frame.src.endsWith(to)) frame.src = to;
         if (open && to) open.href = to;
-      });
-    }
-    const widths = [...preview.querySelectorAll<HTMLButtonElement>('[data-width]')];
-    for (const button of widths) {
-      button.addEventListener('click', () => {
-        for (const b of widths) b.setAttribute('aria-pressed', String(b === button));
-        if (frame) frame.style.maxWidth = button.dataset.width === 'full' ? '' : (button.dataset.width ?? '');
-      });
-    }
+      })
+    );
+    preview.querySelectorAll<HTMLInputElement>('input[data-width]').forEach((input) =>
+      input.addEventListener('change', () => {
+        if (frame) frame.style.maxWidth = input.value === 'full' ? '' : input.value;
+      })
+    );
   });
 </script>
