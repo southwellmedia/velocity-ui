@@ -4,9 +4,11 @@ import Team from '@/components/blocks/Team.astro';
 ---
 
 <Team
-  title="Meet the team"
+  eyebrow="Our people"
+  title="The team behind the work"
   people={[
-    { name: 'Ana Ruiz', role: 'Founder', photo: 'ana', links: [{ label: 'Email', href: 'mailto:ana@example.com', icon: 'mail' }] },
-    { name: 'Sam Lee', role: 'Designer' },
+    { name: 'Ana Ruiz', role: 'Founder and lead developer', bio: 'Twelve years of building fast sites for clinics, studios and shops.', links: [{ label: 'Email', href: 'mailto:ana@example.com', icon: 'mail' }, { label: 'Website', href: 'https://example.com', icon: 'globe' }] },
+    { name: 'Sam Lee', role: 'Design director', bio: 'Turns a brand into a system: type, colour and every state in between.', links: [{ label: 'Email', href: 'mailto:sam@example.com', icon: 'mail' }] },
+    { name: 'Priya Natarajan', role: 'Content strategist', bio: 'Writes the pages people actually read, in three languages.', links: [{ label: 'Email', href: 'mailto:priya@example.com', icon: 'mail' }] },
   ]}
 />
