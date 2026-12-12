@@ -83,8 +83,16 @@
       "destination": "https://deployvelocity.com/ui/"
     },
     {
+      "source": "/pro",
+      "destination": "https://deployvelocity.com/ui/pro/"
+    },
+    {
       "source": "/pro/",
       "destination": "https://deployvelocity.com/ui/pro/"
+    },
+    {
+      "source": "/_astro/:path*",
+      "destination": "https://deployvelocity.com/_astro/:path*"
     }
   ]
 }
