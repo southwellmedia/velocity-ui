@@ -2,13 +2,16 @@
 // and follows that page's light or dark theme.
 if (window.parent !== window) {
   let last = 0;
+  // The page fills the window (min-h-screen), so measure what it shows, or a
+  // frame could grow and never shrink back.
+  const shown = () => document.querySelector('main') ?? document.documentElement;
   const tell = () => {
-    const height = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    const height = Math.ceil(shown().getBoundingClientRect().height);
     if (height === last) return;
     last = height;
     window.parent.postMessage({ type: 'velocity-ui:height', height }, '*');
   };
-  new ResizeObserver(tell).observe(document.documentElement);
+  new ResizeObserver(tell).observe(shown());
   window.addEventListener('load', tell);
   window.addEventListener('message', (event) => {
     if (event.source !== window.parent || event.data?.type !== 'velocity-ui:theme') return;

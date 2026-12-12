@@ -1,6 +1,6 @@
 ---
 /** Every page of the site: the head, the fonts, the theme and the styles. */
-import '@/styles/velocity-ui.css';
+import '@/styles/site.css';
 import { Font } from 'astro:assets';
 import themeScript from '@/lib/site/theme-script.js?raw';
 import { plainText } from '@/lib/site/docs';
@@ -9,9 +9,10 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  bodyClass?: string;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, bodyClass } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const words = plainText(description);
 ---
@@ -31,12 +32,11 @@ const words = plainText(description);
     <meta property="og:site_name" content="Velocity UI" />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <Font cssVariable="--font-manrope" preload />
-    <Font cssVariable="--font-outfit" />
-    <Font cssVariable="--font-jetbrains-mono" />
+    <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-geist-mono" />
     <script is:inline set:html={themeScript} />
   </head>
-  <body class="min-h-screen bg-background text-foreground antialiased">
+  <body class:list={['min-h-screen bg-background text-sm text-foreground', bodyClass]}>
     <slot />
   </body>
 </html>

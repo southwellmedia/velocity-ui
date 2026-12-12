@@ -3,7 +3,18 @@ import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import data from '../../src/data/registry.json' with { type: 'json' };
 
+import { readdirSync } from 'node:fs';
+
 const names = (data.components as { name: string }[]).map((c) => c.name);
+/** Every preview: each component's registry example, then its hand-written examples. */
+const previews = [
+  ...names,
+  ...readdirSync('src/examples').flatMap((component) =>
+    readdirSync(`src/examples/${component}`)
+      .filter((file) => file.endsWith('.astro'))
+      .map((file) => `${component}/${file.replace(/^\d+-/, '').replace(/\.astro$/, '')}`),
+  ),
+];
 
 async function serious(page: Page) {
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
@@ -23,12 +34,12 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 
   test(`every component preview passes axe in ${colorScheme} mode`, async ({ page }) => {
-    test.setTimeout(180_000);
+    test.setTimeout(300_000);
     await page.emulateMedia({ reducedMotion: 'reduce', colorScheme });
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     const found: string[] = [];
-    for (const name of names) {
+    for (const name of previews) {
       const response = await page.goto(`/preview/${name}/`);
       if (response?.status() !== 200) found.push(`${name}: status ${response?.status()}`);
       for (const violation of await serious(page)) found.push(`${name}: ${violation}`);
@@ -42,7 +53,7 @@ test('a preview fits its frame, changes width and follows the theme', async ({ p
   await page.goto('/components/feature-grid/');
   const frame = page.locator('[data-preview-frame]');
   await expect.poll(() => frame.evaluate((f) => f.getBoundingClientRect().height)).not.toBe(512);
-  await page.getByRole('button', { name: 'Phone' }).click();
+  await page.getByRole('button', { name: 'Phone width' }).click();
   await expect.poll(() => frame.evaluate((f) => f.getBoundingClientRect().width)).toBe(390);
   const inner = page.frameLocator('[data-preview-frame]').locator('html');
   const dark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
@@ -62,4 +73,13 @@ test('an install command copies', async ({ page, context }) => {
 test('the side column leads to every component', async ({ page }) => {
   await page.goto('/components/');
   for (const name of names) await expect(page.locator(`aside a[href="/components/${name}/"]`)).toHaveCount(1);
+});
+
+test('the Code tab shows the example source', async ({ page }) => {
+  await page.goto('/components/button/');
+  const preview = page.locator('[data-preview]').first();
+  await preview.getByRole('button', { name: 'Code', exact: true }).click();
+  await expect(preview.getByRole('button', { name: 'Code', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(preview.locator('[data-code]')).toBeVisible();
+  await expect(preview.locator('[data-code]')).toContainText('Button');
 });

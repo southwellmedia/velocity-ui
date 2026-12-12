@@ -10,7 +10,10 @@ ui.deployvelocity.com: the docs for Velocity UI, the component kit of the Veloci
 
 ## What is the site's own
 
-- `src/pages/`: `index.astro` (landing), `components/index.astro`, `components/[name].astro` (one page per component), `preview/[name].astro` (the component alone, framed on its page, `noindex`), `docs/installation.astro`.
+- `src/styles/site.css`: the site's look over Velocity UI's styles (the only file of `src/styles/` that is the site's): Geist and Geist Mono, a fixed type scale (14px body; Velocity's scale grows with the window and reads large here), Velocity orange deep enough for white text (`--brand-fill`, `--brand-ink`). Previews use it too.
+- `src/examples/<component>/<NN>-<slug>.astro`: hand-written examples, each variant on its own with a title from the slug, shown on the component's page with Preview and Code tabs and served at `/preview/<component>/<slug>/` (`src/lib/site/examples.ts`).
+- `src/components/site/Logomark.astro`: the real Velocity logomark (also `public/favicon.svg`). Never draw another mark.
+- `src/pages/`: `index.astro` (landing), `components/index.astro`, `components/[name].astro` (one page per component), `preview/[...path].astro` (the component or one of its examples alone, framed on its page, `noindex`), `docs/installation.astro`.
 - `src/layouts/`: `Layout.astro` (head, fonts, theme), `DocsLayout.astro` (side column).
 - `src/components/site/`: header, footer, `CodePanel` (Shiki, light and dark, copy button), `Preview` (the frame, width switch, theme sync).
 - `src/lib/site/`: `docs.ts` (the data, groups, install command), `previews.ts`, `frame.ts` (the preview page's side of the frame).
@@ -21,3 +24,4 @@ ui.deployvelocity.com: the docs for Velocity UI, the component kit of the Veloci
 - Every page and every preview must pass axe WCAG 2 A/AA in light and dark: `pnpm test:e2e`. A failure in a preview is a bug in the component: fix it in the starter.
 - Icons are Lucide, through the synced `Icon` component.
 - `pnpm validate` (astro check, unit tests, build) before a commit.
+- The bar is premium and quiet, like prestigeui.com/components: small fixed type, Geist, white text on orange, one idea per preview. No decoration for its own sake.

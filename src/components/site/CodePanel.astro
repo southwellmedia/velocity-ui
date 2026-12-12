@@ -7,31 +7,41 @@ interface Props {
   code: string;
   lang?: 'astro' | 'bash' | 'json' | 'ts' | 'tsx' | 'css';
   label?: string;
-  /** A one-line command: no label row, the button in the middle. */
+  /** A one-line command: compact, the button in the middle. */
   command?: boolean;
+  /** No border or radius: it sits inside another card. */
+  flush?: boolean;
 }
 
-const { code, lang = 'astro', label, command = false } = Astro.props;
+const { code, lang = 'astro', label, command = false, flush = false } = Astro.props;
 const source = code.trim();
 ---
 
-<div class:list={['docs-code relative overflow-hidden rounded-lg border border-border bg-card', command ? 'text-[0.8125rem]' : 'text-sm']} data-code>
+<div
+  class:list={[
+    'docs-code group relative bg-card',
+    flush ? '' : 'overflow-hidden rounded-xl border border-border',
+    command && 'docs-command',
+  ]}
+  data-code
+>
   {label && !command && (
-    <div class="border-b border-border px-4 py-2 font-mono text-xs text-foreground-muted">{label}</div>
+    <div class="flex h-10 items-center border-b border-border px-4 font-mono text-xs text-foreground-muted">{label}</div>
   )}
   <button
     type="button"
     class:list={[
-      'absolute right-2 z-10 inline-flex size-8 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-      command ? 'top-1/2 -translate-y-1/2' : label ? 'top-0.5' : 'top-2',
+      'absolute right-2 z-10 inline-flex size-7 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+      command ? 'top-1/2 -translate-y-1/2' : label ? 'top-1.5' : 'top-2.5',
     ]}
     aria-label="Copy code"
     data-copy
   >
     <Icon name="copy" size="sm" data-copy-icon />
-    <Icon name="check" size="sm" class="hidden text-success" data-check-icon />
+    <Icon name="check" size="sm" class="hidden" data-check-icon />
   </button>
   <div class="overflow-x-auto" tabindex="0" role="region" aria-label={label ?? 'Code'}>
+    {command && <span class="docs-prompt" aria-hidden="true">$</span>}
     <Code code={source} lang={lang} themes={{ light: 'github-light-default', dark: 'github-dark-default' }} />
   </div>
   <template data-source>{source}</template>
@@ -40,9 +50,25 @@ const source = code.trim();
 <style is:global>
   .docs-code pre.astro-code {
     margin: 0;
-    padding: 1rem 3rem 1rem 1rem;
+    padding: 1rem 3rem 1rem 1.125rem;
     background-color: transparent !important;
-    line-height: 1.7;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.75;
+  }
+  .docs-command > div {
+    display: flex;
+    align-items: center;
+  }
+  .docs-command pre.astro-code {
+    padding: 0.7rem 3rem 0.7rem 0.375rem;
+  }
+  .docs-prompt {
+    padding-left: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--foreground-muted);
+    user-select: none;
   }
   .dark .docs-code .astro-code,
   .dark .docs-code .astro-code span {

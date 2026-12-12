@@ -1,0 +1,42 @@
+---
+/**
+ * One component, or one of its examples, alone on a page: what the frame on
+ * its docs page shows. /preview/<component>/ is its registry example,
+ * /preview/<component>/<example>/ a hand-written one. Not for search engines.
+ */
+import type { GetStaticPaths } from 'astro';
+import Layout from '@/layouts/Layout.astro';
+import { components, isWide } from '@/lib/site/docs';
+import { previewOf } from '@/lib/site/previews';
+import { examplesOf } from '@/lib/site/examples';
+
+export const getStaticPaths = (() =>
+  components.flatMap((component) => [
+    { params: { path: component.name }, props: { title: component.title, description: component.description, Preview: previewOf(component.name), wide: isWide(component) } },
+    ...examplesOf(component.name).map((example) => ({
+      params: { path: `${component.name}/${example.id}` },
+      props: { title: `${component.title}: ${example.title}`, description: component.description, Preview: example.Component, wide: false },
+    })),
+  ])) satisfies GetStaticPaths;
+
+interface Props {
+  title: string;
+  description: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- an Astro component
+  Preview: any;
+  wide: boolean;
+}
+
+const { title, description, Preview, wide } = Astro.props;
+---
+
+<Layout title={`${title} preview · Velocity UI`} description={description} noindex bodyClass="preview-canvas">
+  <main class:list={[wide ? 'w-full' : 'flex min-h-[17rem] items-center justify-center px-6 py-12 sm:px-10']}>
+    <div class:list={[wide ? 'w-full' : 'flex w-full max-w-3xl flex-wrap items-center justify-center gap-3']}>
+      {Preview ? <Preview /> : <p class="text-sm text-foreground-muted">No preview for this component.</p>}
+    </div>
+  </main>
+  <script>
+    import '@/lib/site/frame';
+  </script>
+</Layout>

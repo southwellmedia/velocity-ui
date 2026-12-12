@@ -1,30 +1,36 @@
 ---
 /** Every component, by group. */
 import DocsLayout from '@/layouts/DocsLayout.astro';
-import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { components, grouped } from '@/lib/site/docs';
+import { exampleCount } from '@/lib/site/examples';
 ---
 
-<DocsLayout title="Components · Velocity UI" description={`All ${components.length} Velocity UI components for Astro and Tailwind CSS v4, by group.`}>
-  <h1 class="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Components</h1>
-  <p class="mt-3 max-w-2xl text-base text-foreground-muted sm:text-lg">
-    {components.length} components, from a button to a pricing table. Each one is accessible, translated and themed, and installs on its own.
+<DocsLayout
+  title="Components · Velocity UI"
+  description={`All ${components.length} Velocity UI components for Astro and Tailwind CSS v4, by group.`}
+  current="all"
+  toc={grouped.map((g) => ({ id: `group-${g.id}`, label: g.label }))}
+>
+  <h1 class="text-3xl font-semibold tracking-tight text-foreground">Components</h1>
+  <p class="mt-2 max-w-2xl text-base text-foreground-muted">
+    {components.length} components, from a button to a pricing table. Accessible, translated and themed, and each one installs on its own.
   </p>
   {grouped.map((group) => (
     <section class="mt-12" aria-labelledby={`group-${group.id}`}>
-      <div class="flex items-baseline justify-between border-b border-border pb-2">
-        <h2 id={`group-${group.id}`} class="font-display text-lg font-semibold tracking-tight">{group.label}</h2>
-        <span class="text-sm text-foreground-subtle">{group.components.length}</span>
-      </div>
-      <ul class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <h2 id={`group-${group.id}`} class="flex scroll-mt-20 items-baseline gap-2 text-sm font-medium text-foreground">
+        {group.label} <span class="font-mono text-xs font-normal text-foreground-muted">{group.components.length}</span>
+      </h2>
+      <ul class="mt-3 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 xl:grid-cols-3">
         {group.components.map((c) => (
-          <li>
-            <a href={`/components/${c.name}/`} class="group flex h-full flex-col rounded-lg border border-border bg-card p-4 transition-colors hover:border-border-strong">
-              <span class="flex items-center justify-between font-medium text-foreground">
+          <li class="bg-background">
+            <a href={`/components/${c.name}/`} class="group flex h-full flex-col p-4 transition-colors hover:bg-secondary/50">
+              <span class="flex items-center justify-between gap-2 text-sm font-medium text-foreground">
                 {c.title}
-                <Icon name="arrow-right" size="sm" class="text-foreground-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
+                {exampleCount(c.name) > 0 && (
+                  <span class="font-mono text-[0.6875rem] font-normal text-foreground-muted">{exampleCount(c.name) + 1} examples</span>
+                )}
               </span>
-              <span class="mt-1.5 line-clamp-2 text-sm text-foreground-muted">{c.description}</span>
+              <span class="mt-1 line-clamp-2 text-[0.8125rem] leading-relaxed text-foreground-muted">{c.description}</span>
             </a>
           </li>
         ))}

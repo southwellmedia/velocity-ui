@@ -28,7 +28,7 @@ pnpm dev
 | Type check, unit tests, build | `pnpm validate` |
 | Accessibility of every page and preview | `pnpm test:e2e` |
 
-Synced files (the components, `src/styles/`, `src/lib/velocity-ui/`, `src/data/`, `src/previews/*.astro`) are never edited here. See [AGENTS.md](AGENTS.md).
+Synced files (the components, `src/styles/` except `site.css`, `src/lib/velocity-ui/`, `src/data/`, `src/previews/*.astro`) are never edited here. See [AGENTS.md](AGENTS.md).
 
 ## License
 

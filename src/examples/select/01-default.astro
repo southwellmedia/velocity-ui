@@ -1,0 +1,13 @@
+---
+import Select from '@/components/ui/form/Select/Select.astro';
+---
+
+<div class="w-full max-w-sm">
+  <Select
+    name="plan"
+    label="Plan"
+    placeholder="Choose a plan"
+    hint="You can change it later."
+    options={[{ value: 'starter', label: 'Starter' }, { value: 'pro', label: 'Pro' }, { value: 'team', label: 'Team' }]}
+  />
+</div>

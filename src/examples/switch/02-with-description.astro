@@ -1,0 +1,8 @@
+---
+import Switch from '@/components/ui/form/Switch/Switch.astro';
+---
+
+<div class="flex w-full max-w-sm flex-col gap-5">
+  <Switch name="updates" label="Product updates" description="One email a month." checked />
+  <Switch name="locked" label="Two-factor sign-in" description="Required by your organization." checked disabled />
+</div>

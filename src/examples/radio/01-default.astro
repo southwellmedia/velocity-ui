@@ -1,0 +1,10 @@
+---
+import Radio from '@/components/ui/form/Radio/Radio.astro';
+---
+
+<fieldset class="flex w-full max-w-sm flex-col gap-3">
+  <legend class="mb-2 text-sm font-medium text-foreground">Notify me about</legend>
+  <Radio name="notify" value="all" label="All new messages" checked />
+  <Radio name="notify" value="mentions" label="Direct messages and mentions" />
+  <Radio name="notify" value="none" label="Nothing" />
+</fieldset>

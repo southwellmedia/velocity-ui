@@ -11,7 +11,7 @@ function fontsourceVariable({ name, pkg, cssVariable, weight, fallbacks }) {
   const css = readFileSync(`${dir}/index.css`, 'utf8');
   const faces = [...css.matchAll(/url\(\.\/files\/([^)]+\.woff2)\)[\s\S]*?unicode-range:\s*([^;]+);/g)]
     .map(([, file, range]) => ({ file, range }))
-    .filter(({ file }) => file.includes('-latin'));
+    .filter(({ file }) => file.includes('-latin-') && !file.includes('italic'));
   return {
     provider: fontProviders.local(),
     name,
@@ -35,8 +35,7 @@ export default defineConfig({
   vite: { plugins: [tailwindcss()] },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   fonts: [
-    fontsourceVariable({ name: 'Manrope', pkg: 'manrope', cssVariable: '--font-manrope', weight: '200 800', fallbacks: ['sans-serif'] }),
-    fontsourceVariable({ name: 'Outfit', pkg: 'outfit', cssVariable: '--font-outfit', weight: '100 900', fallbacks: ['sans-serif'] }),
-    fontsourceVariable({ name: 'JetBrains Mono', pkg: 'jetbrains-mono', cssVariable: '--font-jetbrains-mono', weight: '100 800', fallbacks: ['monospace'] }),
+    fontsourceVariable({ name: 'Geist', pkg: 'geist', cssVariable: '--font-geist', weight: '100 900', fallbacks: ['sans-serif'] }),
+    fontsourceVariable({ name: 'Geist Mono', pkg: 'geist-mono', cssVariable: '--font-geist-mono', weight: '100 900', fallbacks: ['monospace'] }),
   ],
 });
