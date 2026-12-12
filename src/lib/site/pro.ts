@@ -67,7 +67,7 @@ import BentoFeatures from '@/components/pro/BentoFeatures/BentoFeatures.astro';
   {
     name: 'logo-marquee',
     title: 'Logo marquee',
-    description: 'Logos that scroll endlessly and fade at the edges, stopping for the pointer and keyboard, with a pause button for anyone who needs it.',
+    description: 'Logos that scroll endlessly and fade at the edges, stopping for the pointer and keyboard. Each logo is an image or a mark beside a wordmark, eight demo brands included, and the pause button at the row’s edge can be hidden.',
     motion: 'Endless scroll, edge fade, pause on hover',
     usage: `---
 import LogoMarquee from '@/components/pro/LogoMarquee/LogoMarquee.astro';
@@ -76,10 +76,11 @@ import LogoMarquee from '@/components/pro/LogoMarquee/LogoMarquee.astro';
 <LogoMarquee
   title="Trusted by teams at"
   logos={[
-    { name: 'Northline', src: '/logos/northline.svg' },
-    { name: 'Oakhaven', src: '/logos/oakhaven.svg' },
-    { name: 'Plinth' },
+    { name: 'Northline', src: '/logos/northline.svg' },  // your client's logo
+    { name: 'Oakhaven', mark: '<path d="…" />', wordmark: 'serif' },
+    { name: 'Plinth', wordmark: 'caps' },
   ]}
+  pauseButton={false}
 />`,
   },
   {
@@ -104,7 +105,7 @@ import PricingToggle from '@/components/pro/PricingToggle/PricingToggle.astro';
   {
     name: 'testimonial-wall',
     title: 'Testimonial wall',
-    description: 'A wall of quotes in columns drifting up and down, fading at the edges, stopping for the pointer and keyboard, with a pause button.',
+    description: 'A wall of quotes in columns drifting up and down, fading at the edges, stopping for the pointer and keyboard, with a small pause button in the corner you can hide (pauseButton={false}).',
     motion: 'Drifting columns, edge fade, pause',
     usage: `---
 import TestimonialWall from '@/components/pro/TestimonialWall/TestimonialWall.astro';
