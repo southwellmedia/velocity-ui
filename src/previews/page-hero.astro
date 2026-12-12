@@ -1,0 +1,11 @@
+---
+// Made by scripts/sync.mjs from the registry example of "page-hero". Don't edit: write src/previews/custom/page-hero.astro instead.
+import PageHero from '@/components/blocks/PageHero.astro';
+import Breadcrumbs from '@/components/ui/navigation/Breadcrumb/Breadcrumb.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+---
+
+<PageHero eyebrow="Services" title="Family medicine" lead="Care for every age, same-week appointments.">
+  <Breadcrumbs slot="breadcrumbs" items={[{ label: 'Home', href: '#' }, { label: 'Services' }]} />
+  <Button variant="brand" size="lg" href='#'>Book a visit</Button>
+</PageHero>

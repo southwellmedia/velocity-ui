@@ -1,0 +1,9 @@
+---
+// Made by scripts/sync.mjs from the registry example of "tabs". Don't edit: write src/previews/custom/tabs.astro instead.
+import Tabs from '@/components/ui/overlay/Tabs/Tabs.astro';
+---
+
+<Tabs tabs={[{ id: 'overview', label: 'Overview' }, { id: 'pricing', label: 'Pricing' }]}>
+  <div data-tab-content="overview">Overview content</div>
+  <div data-tab-content="pricing">Pricing content</div>
+</Tabs>

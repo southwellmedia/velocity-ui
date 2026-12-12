@@ -1,0 +1,174 @@
+---
+/** ui.deployvelocity.com: what Velocity UI is, a live look at it, and how to start. */
+import Layout from '@/layouts/Layout.astro';
+import SiteHeader from '@/components/site/SiteHeader.astro';
+import SiteFooter from '@/components/site/SiteFooter.astro';
+import CodePanel from '@/components/site/CodePanel.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import Input from '@/components/ui/form/Input/Input.astro';
+import Switch from '@/components/ui/form/Switch/Switch.astro';
+import Slider from '@/components/ui/form/Slider/Slider.astro';
+import ToggleGroup from '@/components/ui/form/ToggleGroup/ToggleGroup.astro';
+import Combobox from '@/components/ui/form/Combobox/Combobox.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import AvatarGroup from '@/components/ui/data-display/AvatarGroup/AvatarGroup.astro';
+import Alert from '@/components/ui/feedback/Alert/Alert.astro';
+import Kbd from '@/components/ui/content/Kbd/Kbd.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import StatCard from '@/components/patterns/StatCard.astro';
+import { REGISTRY, components, grouped } from '@/lib/site/docs';
+
+const facts = [
+  { icon: 'clipboard-copy', title: 'Copied in, yours to change', text: 'Components land in your project as source files. No package to update, no styles to override.' },
+  { icon: 'accessibility', title: 'Accessible by default', text: 'Native dialogs and popovers, full keyboard support, every component checked with axe in light and dark.' },
+  { icon: 'languages', title: 'Translated', text: 'Built-in labels in English, Spanish and French, read from the page’s language. Add your own in one file.' },
+  { icon: 'palette', title: 'Themed with tokens', text: 'OKLCH design tokens, light and dark themes, and shadcn’s token names, so your theme carries over.' },
+  { icon: 'zap', title: 'Astro first, React too', text: 'Zero-JavaScript Astro components, with React versions where an island needs one.' },
+  { icon: 'blocks', title: 'Sections included', text: 'Heroes, feature grids, pricing, testimonials and more, built from the same parts.' },
+];
+---
+
+<Layout
+  title="Velocity UI · Accessible components for Astro"
+  description={`${components.length} accessible, translated Astro components for Tailwind CSS v4. Copy them into any Astro site with the shadcn CLI. Free and MIT.`}
+>
+  <SiteHeader current="home" />
+  <main id="main">
+    <section class="relative overflow-hidden border-b border-border">
+      <div class="hero-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 sm:pt-24">
+        <a href="/components/" class="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground-muted hover:text-foreground">
+          <span class="size-1.5 rounded-full bg-success" aria-hidden="true"></span>
+          Free and MIT · {components.length} components
+          <Icon name="arrow-right" size="xs" />
+        </a>
+        <h1 class="mt-6 max-w-4xl font-display text-5xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+          Components for Astro,<br class="hidden sm:block" /> built to ship.
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg text-foreground-muted sm:text-xl">
+          Accessible, translated and themed components for Astro and Tailwind CSS v4. Copy them into any project with the shadcn CLI, and make them yours.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button variant="brand" size="lg" href="/components/" trailingIcon="arrow-right">Browse components</Button>
+          <Button variant="outline" size="lg" href="/docs/installation/">Installation</Button>
+        </div>
+        <div class="mt-10 max-w-2xl">
+          <CodePanel code={`npx shadcn@latest add ${REGISTRY}/init.json`} lang="bash" command />
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6" aria-labelledby="showcase">
+      <h2 id="showcase" class="sr-only">A look at the components</h2>
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div class="showcase-card lg:row-span-2">
+          <p class="showcase-label">Form</p>
+          <div class="space-y-5">
+            <Input name="showcase-email" type="email" label="Work email" placeholder="you@company.com" leadingIcon="mail" />
+            <Combobox name="showcase-country" label="Country" placeholder="Search countries"
+              options={[{ value: 'ca', label: 'Canada' }, { value: 'de', label: 'Germany' }, { value: 'mx', label: 'Mexico' }, { value: 'us', label: 'United States' }]} />
+            <Switch name="showcase-updates" label="Product updates" description="One email a month." checked />
+            <Button variant="brand" fullWidth>Create account</Button>
+          </div>
+        </div>
+        <div class="showcase-card">
+          <p class="showcase-label">Choice</p>
+          <ToggleGroup name="showcase-billing" label="Billing period" value="yearly"
+            options={[{ value: 'monthly', label: 'Monthly' }, { value: 'yearly', label: 'Yearly' }]} />
+          <div class="mt-5">
+            <Slider name="showcase-budget" label="Budget" min={500} max={10000} step={500} value={2500} prefix="$" />
+          </div>
+        </div>
+        <div class="showcase-card">
+          <p class="showcase-label">Data</p>
+          <StatCard label="Monthly visitors" value="48.2k" trend="up" trendText="+12% from last month" icon="users" />
+        </div>
+        <div class="showcase-card">
+          <p class="showcase-label">Feedback</p>
+          <Alert variant="info" title="Deploy finished">Your site is live in 14 seconds.</Alert>
+        </div>
+        <div class="showcase-card">
+          <p class="showcase-label">Details</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <AvatarGroup max={3} avatars={[{ alt: 'Ada Lovelace' }, { alt: 'Grace Hopper' }, { fallback: 'AT' }, { alt: 'Alan Kay' }]} />
+            <Badge variant="success" size="sm">Live</Badge>
+            <Badge variant="brand" pill>New release</Badge>
+          </div>
+          <p class="mt-5 text-sm text-foreground-muted">Press <Kbd keys={['⌘', 'K']} /> to search.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-border bg-background-secondary" aria-labelledby="why">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <h2 id="why" class="max-w-2xl font-display text-3xl font-semibold tracking-tight sm:text-4xl">The parts a real site needs, done properly.</h2>
+        <ul class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {facts.map((fact) => (
+            <li>
+              <span class="grid size-9 place-items-center rounded-lg border border-border bg-background text-brand-600 dark:text-brand-400">
+                <Icon name={fact.icon} size="sm" />
+              </span>
+              <h3 class="mt-4 font-medium text-foreground">{fact.title}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-foreground-muted">{fact.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6" aria-labelledby="browse">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="browse" class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Browse by group</h2>
+        <Button variant="ghost" href="/components/" trailingIcon="arrow-right">All components</Button>
+      </div>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {grouped.map((group) => (
+          <li>
+            <a href={`/components/${group.components[0]?.name}/`} class="group block h-full rounded-xl border border-border p-5 transition-colors hover:border-border-strong">
+              <span class="flex items-center justify-between font-medium text-foreground">
+                {group.label}
+                <span class="text-sm font-normal text-foreground-subtle">{group.components.length}</span>
+              </span>
+              <span class="mt-2 line-clamp-2 block text-sm text-foreground-muted">{group.components.map((c) => c.title).join(', ')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 pb-20 sm:px-6" aria-labelledby="starter">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-border bg-card p-8 sm:p-10 md:flex-row md:items-center">
+        <div class="max-w-xl">
+          <h2 id="starter" class="font-display text-2xl font-semibold tracking-tight">Starting a new site?</h2>
+          <p class="mt-2 text-foreground-muted">
+            The Velocity starter kit comes with every component, plus pages, translations, SEO and forms, wired up and tested.
+          </p>
+        </div>
+        <Button variant="primary" size="lg" href="https://deployvelocity.com" trailingIcon="arrow-up-right">Get Velocity</Button>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</Layout>
+
+<style>
+  .hero-glow {
+    background:
+      radial-gradient(60% 50% at 80% 0%, color-mix(in oklch, var(--brand-500) 18%, transparent), transparent 70%),
+      radial-gradient(40% 40% at 0% 100%, color-mix(in oklch, var(--brand-400) 8%, transparent), transparent 70%);
+  }
+  .showcase-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl, 0.75rem);
+    background: var(--card);
+    padding: 1.5rem;
+  }
+  .showcase-label {
+    margin-bottom: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--foreground-subtle);
+  }
+</style>

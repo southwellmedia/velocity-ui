@@ -1,0 +1,92 @@
+---
+/** Setting up Velocity UI in an Astro project. */
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodePanel from '@/components/site/CodePanel.astro';
+import Alert from '@/components/ui/feedback/Alert/Alert.astro';
+import { REGISTRY } from '@/lib/site/docs';
+
+const inline = 'rounded bg-secondary px-1 py-0.5 font-mono text-[0.8125rem]';
+const step = 'absolute -left-[2.05rem] top-0 grid size-5 place-items-center rounded-full border border-border bg-background text-[0.6875rem] font-semibold text-foreground';
+const steps = [
+  {
+    title: 'Start from an Astro project with Tailwind CSS v4',
+    text: 'Tested on Astro 7. Add Tailwind if it isn’t there yet. React is only needed for the React versions of components.',
+    code: 'npx astro add tailwind\nnpx astro add react',
+    lang: 'bash' as const,
+  },
+  {
+    title: 'Point @/ at src/',
+    text: 'Components import each other through the @/ alias. Add it to tsconfig.json.',
+    code: '{\n  "extends": "astro/tsconfigs/strict",\n  "compilerOptions": {\n    "baseUrl": ".",\n    "paths": { "@/*": ["src/*"] }\n  }\n}',
+    lang: 'json' as const,
+    label: 'tsconfig.json',
+  },
+  {
+    title: 'Create components.json',
+    text: 'The shadcn CLI reads it to know where your styles live. Run init once, or write the file by hand.',
+    code: 'npx shadcn@latest init',
+    lang: 'bash' as const,
+  },
+  {
+    title: 'Add the foundation',
+    text: 'Tokens, both themes, the stylesheet and the small utilities every component shares. Your own src/lib/utils.ts is left alone: these go in src/lib/velocity-ui/.',
+    code: `npx shadcn@latest add ${REGISTRY}/init.json`,
+    lang: 'bash' as const,
+  },
+  {
+    title: 'Import the stylesheet in your layout',
+    text: 'It replaces your own @import "tailwindcss" entry. Import it once, in the layout every page uses.',
+    code: `---\nimport '@/styles/velocity-ui.css';\n---\n\n<html lang="en">\n  <body class="bg-background text-foreground">\n    <slot />\n  </body>\n</html>`,
+    lang: 'astro' as const,
+    label: 'src/layouts/Layout.astro',
+  },
+  {
+    title: 'Add components',
+    text: 'One at a time, each with the components it uses. Then import it like any of your own.',
+    code: `npx shadcn@latest add ${REGISTRY}/button.json`,
+    lang: 'bash' as const,
+  },
+];
+---
+
+<DocsLayout title="Installation · Velocity UI" description="Set up Velocity UI in an Astro and Tailwind CSS v4 project with the shadcn CLI." current="installation" section="docs">
+  <h1 class="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Installation</h1>
+  <p class="mt-3 max-w-2xl text-base text-foreground-muted sm:text-lg">
+    Velocity UI installs with the shadcn CLI from its registry. Components are copied into your project as source, so you own every line.
+  </p>
+
+  <div class="mt-8 max-w-3xl">
+    <Alert variant="info" title="On the Velocity starter?">
+      Every component is already in your project, with translations, pages and tests. There is nothing to install.
+    </Alert>
+  </div>
+
+  <ol class="mt-12 max-w-3xl space-y-10 border-l border-border pl-6">
+    {steps.map((s, i) => (
+      <li class="relative">
+        <span class={step} aria-hidden="true">{i + 1}</span>
+        <h2 class="font-display text-lg font-semibold tracking-tight">{s.title}</h2>
+        <p class="mb-3 mt-1.5 text-sm leading-relaxed text-foreground-muted">{s.text}</p>
+        <CodePanel code={s.code} lang={s.lang} label={s.label} command={!s.label && !s.code.includes('\n')} />
+      </li>
+    ))}
+  </ol>
+
+  <section class="mt-14 max-w-3xl" aria-labelledby="fonts">
+    <h2 id="fonts" class="font-display text-xl font-semibold tracking-tight">Fonts</h2>
+    <p class="mt-3 text-sm leading-relaxed text-foreground-muted">
+      The themes use Manrope, Outfit and JetBrains Mono through the variables <code class={inline}>--font-manrope</code>,
+      <code class={inline}>--font-outfit</code> and <code class={inline}>--font-jetbrains-mono</code>. Until you load them, system
+      fonts stand in. With Astro’s Fonts API, register each with that <code class={inline}>cssVariable</code> and render
+      <code class={inline}>&lt;Font /&gt;</code> in your layout’s head.
+    </p>
+  </section>
+
+  <section class="mt-14 max-w-3xl" aria-labelledby="languages">
+    <h2 id="languages" class="font-display text-xl font-semibold tracking-tight">Languages</h2>
+    <p class="mt-3 text-sm leading-relaxed text-foreground-muted">
+      Built-in labels (close, next, copied…) come in English, Spanish and French, chosen from the page’s locale
+      (<code class={inline}>Astro.currentLocale</code>). Change or add words in <code class={inline}>src/lib/velocity-ui/strings.ts</code>.
+    </p>
+  </section>
+</DocsLayout>

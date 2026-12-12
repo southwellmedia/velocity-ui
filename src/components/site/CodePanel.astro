@@ -1,0 +1,78 @@
+---
+/** Code with syntax colours (light and dark) and a copy button. */
+import { Code } from 'astro:components';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+
+interface Props {
+  code: string;
+  lang?: 'astro' | 'bash' | 'json' | 'ts' | 'tsx' | 'css';
+  label?: string;
+  /** A one-line command: no label row, the button in the middle. */
+  command?: boolean;
+}
+
+const { code, lang = 'astro', label, command = false } = Astro.props;
+const source = code.trim();
+---
+
+<div class:list={['docs-code relative overflow-hidden rounded-lg border border-border bg-card', command ? 'text-[0.8125rem]' : 'text-sm']} data-code>
+  {label && !command && (
+    <div class="border-b border-border px-4 py-2 font-mono text-xs text-foreground-muted">{label}</div>
+  )}
+  <button
+    type="button"
+    class:list={[
+      'absolute right-2 z-10 inline-flex size-8 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+      command ? 'top-1/2 -translate-y-1/2' : label ? 'top-0.5' : 'top-2',
+    ]}
+    aria-label="Copy code"
+    data-copy
+  >
+    <Icon name="copy" size="sm" data-copy-icon />
+    <Icon name="check" size="sm" class="hidden text-success" data-check-icon />
+  </button>
+  <div class="overflow-x-auto" tabindex="0" role="region" aria-label={label ?? 'Code'}>
+    <Code code={source} lang={lang} themes={{ light: 'github-light-default', dark: 'github-dark-default' }} />
+  </div>
+  <template data-source>{source}</template>
+</div>
+
+<style is:global>
+  .docs-code pre.astro-code {
+    margin: 0;
+    padding: 1rem 3rem 1rem 1rem;
+    background-color: transparent !important;
+    line-height: 1.7;
+  }
+  .dark .docs-code .astro-code,
+  .dark .docs-code .astro-code span {
+    color: var(--shiki-dark) !important;
+  }
+</style>
+
+<script>
+  function initCopy() {
+    document.querySelectorAll<HTMLElement>('[data-code]').forEach((panel) => {
+      const button = panel.querySelector<HTMLButtonElement>('[data-copy]');
+      if (!button || button.dataset.ready) return;
+      button.dataset.ready = 'true';
+      button.addEventListener('click', async () => {
+        const source = panel.querySelector<HTMLTemplateElement>('[data-source]')?.content.textContent ?? '';
+        try {
+          await navigator.clipboard.writeText(source);
+        } catch {
+          return;
+        }
+        button.querySelector('[data-copy-icon]')?.classList.add('hidden');
+        button.querySelector('[data-check-icon]')?.classList.remove('hidden');
+        button.setAttribute('aria-label', 'Copied');
+        setTimeout(() => {
+          button.querySelector('[data-copy-icon]')?.classList.remove('hidden');
+          button.querySelector('[data-check-icon]')?.classList.add('hidden');
+          button.setAttribute('aria-label', 'Copy code');
+        }, 1600);
+      });
+    });
+  }
+  initCopy();
+</script>

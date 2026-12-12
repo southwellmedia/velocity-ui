@@ -1,0 +1,14 @@
+---
+// Made by scripts/sync.mjs from the registry example of "select". Don't edit: write src/previews/custom/select.astro instead.
+import Select from '@/components/ui/form/Select/Select.astro';
+---
+
+<Select
+  name="plan"
+  label="Plan"
+  placeholder="Choose a plan"
+  options={[
+    { value: 'starter', label: 'Starter' },
+    { value: 'pro', label: 'Pro' },
+  ]}
+/>

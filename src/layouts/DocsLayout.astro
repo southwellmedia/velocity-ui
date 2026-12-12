@@ -1,0 +1,72 @@
+---
+/** The docs: every component by group in a side column (a menu on a phone) beside the page. */
+import Layout from './Layout.astro';
+import SiteHeader from '@/components/site/SiteHeader.astro';
+import SiteFooter from '@/components/site/SiteFooter.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { components, grouped } from '@/lib/site/docs';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+  section?: 'components' | 'docs';
+}
+
+const { title, description, current, section = 'components' } = Astro.props;
+const currentTitle = components.find((c) => c.name === current)?.title;
+const guides = [{ href: '/docs/installation/', label: 'Installation', id: 'installation' }];
+const linkClass =
+  'block rounded-md px-2 py-1.5 text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:font-medium aria-[current=page]:text-foreground';
+---
+
+<Layout title={title} description={description}>
+  <SiteHeader current={section} />
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10">
+    <details class="mt-4 rounded-lg border border-border bg-card lg:hidden">
+      <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
+        <span>{currentTitle ?? 'All components'}</span>
+        <Icon name="chevrons-up-down" size="sm" class="text-foreground-muted" />
+      </summary>
+      <div class="max-h-[60vh] overflow-y-auto border-t border-border px-2 py-3 text-sm">
+        {grouped.map((group) => (
+          <div class="mb-4 last:mb-0">
+            <p class="mb-1 px-2 text-xs font-semibold uppercase tracking-wider text-foreground-subtle">{group.label}</p>
+            <ul class="grid grid-cols-2 gap-x-2">
+              {group.components.map((c) => (
+                <li><a href={`/components/${c.name}/`} aria-current={c.name === current ? 'page' : undefined} class={linkClass}>{c.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </details>
+
+    <aside class="hidden lg:block">
+      <nav aria-label="Docs" class="sticky top-14 -ml-2 max-h-[calc(100vh-3.5rem)] overflow-y-auto py-8 pr-2 text-sm">
+        <p class="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-foreground-subtle">Getting started</p>
+        <ul class="mb-6 space-y-0.5">
+          <li><a href="/components/" aria-current={section === 'components' && !current ? 'page' : undefined} class={linkClass}>All components</a></li>
+          {guides.map((guide) => (
+            <li><a href={guide.href} aria-current={current === guide.id ? 'page' : undefined} class={linkClass}>{guide.label}</a></li>
+          ))}
+        </ul>
+        {grouped.map((group) => (
+          <div class="mb-6">
+            <p class="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-foreground-subtle">{group.label}</p>
+            <ul class="space-y-0.5">
+              {group.components.map((c) => (
+                <li><a href={`/components/${c.name}/`} aria-current={c.name === current ? 'page' : undefined} class={linkClass}>{c.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </aside>
+
+    <main id="main" class="min-w-0 pb-24 pt-8 lg:pt-10">
+      <slot />
+    </main>
+  </div>
+  <SiteFooter />
+</Layout>

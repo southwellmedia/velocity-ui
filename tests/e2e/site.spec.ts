@@ -1,0 +1,65 @@
+/** Every page and every component's preview passes axe; previews fit their frame and follow the theme. */
+import { expect, test, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import data from '../../src/data/registry.json' with { type: 'json' };
+
+const names = (data.components as { name: string }[]).map((c) => c.name);
+
+async function serious(page: Page) {
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  return violations
+    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+    .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`site pages pass axe in ${colorScheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce', colorScheme });
+    for (const url of ['/', '/components/', '/docs/installation/', '/components/button/', '/components/combobox/', '/components/feature-grid/']) {
+      const response = await page.goto(url);
+      expect(response?.status(), url).toBe(200);
+      expect(await serious(page), url).toEqual([]);
+    }
+  });
+
+  test(`every component preview passes axe in ${colorScheme} mode`, async ({ page }) => {
+    test.setTimeout(180_000);
+    await page.emulateMedia({ reducedMotion: 'reduce', colorScheme });
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+    const found: string[] = [];
+    for (const name of names) {
+      const response = await page.goto(`/preview/${name}/`);
+      if (response?.status() !== 200) found.push(`${name}: status ${response?.status()}`);
+      for (const violation of await serious(page)) found.push(`${name}: ${violation}`);
+    }
+    expect(found).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
+
+test('a preview fits its frame, changes width and follows the theme', async ({ page }) => {
+  await page.goto('/components/feature-grid/');
+  const frame = page.locator('[data-preview-frame]');
+  await expect.poll(() => frame.evaluate((f) => f.getBoundingClientRect().height)).not.toBe(512);
+  await page.getByRole('button', { name: 'Phone' }).click();
+  await expect.poll(() => frame.evaluate((f) => f.getBoundingClientRect().width)).toBe(390);
+  const inner = page.frameLocator('[data-preview-frame]').locator('html');
+  const dark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
+  await page.locator('#theme-toggle').click();
+  await expect(inner).toHaveClass(dark ? /^(?!.*\bdark\b)/ : /\bdark\b/);
+});
+
+test('an install command copies', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/components/button/');
+  const panel = page.locator('[data-code]').filter({ hasText: 'r/button.json' });
+  await panel.locator('[data-copy]').click();
+  await expect(panel.locator('[data-copy]')).toHaveAttribute('aria-label', 'Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('/r/button.json');
+});
+
+test('the side column leads to every component', async ({ page }) => {
+  await page.goto('/components/');
+  for (const name of names) await expect(page.locator(`aside a[href="/components/${name}/"]`)).toHaveCount(1);
+});

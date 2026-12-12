@@ -1,0 +1,7 @@
+---
+// Made by scripts/sync.mjs from the registry example of "checkbox-group". Don't edit: write src/previews/custom/checkbox-group.astro instead.
+import CheckboxGroup from '@/components/ui/form/CheckboxGroup/CheckboxGroup.astro';
+---
+
+<CheckboxGroup name="services" label="What do you need?" required columns={2}
+  options={[{ value: 'design', label: 'Design' }, { value: 'build', label: 'Build' }, { value: 'seo', label: 'SEO' }]} />

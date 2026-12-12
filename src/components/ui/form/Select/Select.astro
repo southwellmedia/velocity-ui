@@ -1,0 +1,114 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/velocity-ui/cn';
+import { generateId } from '@/lib/velocity-ui/utils';
+import { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';
+import { fieldMessages } from '@/lib/velocity-ui/field-errors';
+import Icon from '../../primitives/Icon/Icon.astro';
+import { selectVariants } from './select.variants';
+
+interface Option {
+  value: string;
+  label: string;
+  disabled?: boolean;
+}
+
+interface Props extends HTMLAttributes<'select'> {
+  label?: string;
+  error?: string;
+  hint?: string;
+  size?: 'sm' | 'md' | 'lg';
+  options: Option[];
+  placeholder?: string;
+}
+
+const {
+  label,
+  error,
+  hint,
+  size = 'md',
+  options,
+  placeholder,
+  class: className,
+  id,
+  ...attrs
+} = Astro.props;
+
+const t = useTranslations(getLocale(Astro));
+const selectId = id || generateId('select');
+// The caller's aria-describedby (external help text) is kept alongside our own
+// hint or error, and field-errors.ts only ever adds or removes its error id.
+const { 'aria-describedby': callerDescribedBy, ...fieldAttrs } = attrs;
+const describedBy =
+  [error ? `${selectId}-error` : hint ? `${selectId}-hint` : undefined, callerDescribedBy].filter(Boolean).join(' ') || undefined;
+
+const selectStyles = cn(
+  selectVariants({ size }),
+  error && 'border-destructive focus-visible:ring-destructive',
+  'user-invalid:border-destructive user-invalid:focus-visible:ring-destructive'
+);
+---
+
+<div class={cn('space-y-1.5', className)}>
+  {
+    label && (
+      <label for={selectId} class="text-sm font-medium leading-none">
+        {label}
+      </label>
+    )
+  }
+
+  <div class="relative">
+    <select
+      id={selectId}
+      class={selectStyles}
+      aria-invalid={error ? 'true' : undefined}
+      aria-describedby={describedBy}
+      data-error-id={!error ? `${selectId}-client-error` : undefined}
+      {...fieldAttrs}
+    >
+      {placeholder && <option value="" disabled selected>{placeholder}</option>}
+      {options.map((option) => (
+        <option value={option.value} disabled={option.disabled}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+
+    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+      <Icon name="chevron-down" size="sm" class="text-muted-foreground" />
+    </div>
+  </div>
+
+  {
+    error && (
+      <p id={`${selectId}-error`} class="text-sm text-destructive">
+        {error}
+      </p>
+    )
+  }
+
+  {
+    !error && (
+      <p id={`${selectId}-client-error`} class="text-destructive flex items-start gap-1.5 text-left text-sm" data-field-error data-messages={fieldMessages(t)} hidden>
+        <Icon name="circle-alert" size="sm" class="mt-0.5 shrink-0" />
+        <span class="sr-only">{t('a11y.error')}: </span>
+        <span data-field-error-text></span>
+      </p>
+    )
+  }
+
+  {
+    hint && !error && (
+      <p id={`${selectId}-hint`} class="text-sm text-muted-foreground">
+        {hint}
+      </p>
+    )
+  }
+</div>
+
+<script>
+  import { initFieldErrors } from '@/lib/velocity-ui/field-errors';
+
+  initFieldErrors();
+</script>

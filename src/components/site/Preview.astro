@@ -1,0 +1,86 @@
+---
+/**
+ * A component shown live: its preview page (/preview/<name>/) in a frame, so
+ * its headings, ids and overlays stay its own. A bar above switches the
+ * frame's width (desktop, tablet, phone) and opens the preview on its own.
+ */
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+
+interface Props {
+  name: string;
+  title: string;
+  wide?: boolean;
+}
+
+const { name, title, wide = false } = Astro.props;
+const widths = [
+  { id: 'full', label: 'Desktop', icon: 'monitor' },
+  { id: '768px', label: 'Tablet', icon: 'tablet' },
+  { id: '390px', label: 'Phone', icon: 'smartphone' },
+];
+---
+
+<div class="overflow-hidden rounded-xl border border-border bg-background-secondary" data-preview={name}>
+  <div class="flex items-center justify-between border-b border-border bg-background px-3 py-2">
+    <div class="flex items-center gap-1" role="group" aria-label="Preview width">
+      {widths.map((w, i) => (
+        <button
+          type="button"
+          class="inline-flex size-8 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground aria-pressed:bg-secondary aria-pressed:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          aria-label={w.label}
+          data-width={w.id}
+        >
+          <Icon name={w.icon} size="sm" />
+        </button>
+      ))}
+    </div>
+    <a
+      href={`/preview/${name}/`}
+      target="_blank"
+      rel="noopener"
+      class="inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground"
+    >
+      Open <Icon name="arrow-up-right" size="xs" />
+      <span class="sr-only">(opens in a new tab)</span>
+    </a>
+  </div>
+  <div class="flex justify-center">
+    <iframe
+      src={`/preview/${name}/`}
+      title={`${title} preview`}
+      class:list={['block w-full bg-background transition-[max-width] duration-300', wide ? 'h-[32rem]' : 'h-80']}
+      data-preview-frame
+    ></iframe>
+  </div>
+</div>
+
+<script>
+  const theme = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  const frames = () => [...document.querySelectorAll<HTMLIFrameElement>('[data-preview-frame]')];
+  const tellTheme = (frame: HTMLIFrameElement) =>
+    frame.contentWindow?.postMessage({ type: 'velocity-ui:theme', theme: theme() }, window.location.origin);
+
+  window.addEventListener('message', (event) => {
+    if (event.origin !== window.location.origin || event.data?.type !== 'velocity-ui:height') return;
+    const frame = frames().find((f) => f.contentWindow === event.source);
+    const height = Number(event.data.height);
+    if (frame && height > 0) frame.style.height = `${Math.max(height, 288)}px`;
+  });
+  for (const frame of frames()) frame.addEventListener('load', () => tellTheme(frame));
+  new MutationObserver(() => frames().forEach(tellTheme)).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-preview]').forEach((preview) => {
+    const frame = preview.querySelector<HTMLIFrameElement>('[data-preview-frame]');
+    const buttons = [...preview.querySelectorAll<HTMLButtonElement>('[data-width]')];
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+        if (frame) frame.style.maxWidth = button.dataset.width === 'full' ? '' : (button.dataset.width ?? '');
+      });
+    }
+  });
+</script>

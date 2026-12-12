@@ -1,0 +1,13 @@
+---
+// Made by scripts/sync.mjs from the registry example of "hours". Don't edit: write src/previews/custom/hours.astro instead.
+import Hours from '@/components/blocks/Hours.astro';
+---
+
+<Hours
+  bare
+  rows={[
+    { days: 'Mon–Fri', time: '8:00–18:00' },
+    { days: 'Sat', time: '9:00–13:00' },
+  ]}
+  note="Closed on public holidays."
+/>

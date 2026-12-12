@@ -1,0 +1,28 @@
+---
+/** One component alone on a page, for the frame on its docs page. Not listed for search engines. */
+import type { GetStaticPaths } from 'astro';
+import Layout from '@/layouts/Layout.astro';
+import { components, isWide, type Component } from '@/lib/site/docs';
+import { previewOf } from '@/lib/site/previews';
+
+export const getStaticPaths = (() => components.map((component) => ({ params: { name: component.name }, props: { component } }))) satisfies GetStaticPaths;
+
+interface Props {
+  component: Component;
+}
+
+const { component } = Astro.props;
+const Preview = previewOf(component.name);
+const wide = isWide(component);
+---
+
+<Layout title={`${component.title} preview · Velocity UI`} description={component.description} noindex>
+  <main class:list={[wide ? 'w-full' : 'flex min-h-72 items-center justify-center p-6 sm:p-10']}>
+    <div class:list={[wide ? 'w-full' : 'flex w-full max-w-2xl flex-wrap items-center justify-center gap-4']}>
+      {Preview ? <Preview /> : <p class="text-sm text-foreground-muted">No preview for this component.</p>}
+    </div>
+  </main>
+  <script>
+    import '@/lib/site/frame';
+  </script>
+</Layout>

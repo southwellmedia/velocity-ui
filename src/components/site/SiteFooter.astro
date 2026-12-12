@@ -1,0 +1,16 @@
+---
+/** The foot of every page. */
+import { GITHUB } from '@/lib/site/docs';
+---
+
+<footer class="border-t border-border">
+  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-8 text-sm text-foreground-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <p>Velocity UI is free and MIT licensed. Part of <a href="https://deployvelocity.com" class="text-foreground underline underline-offset-4">Velocity</a>.</p>
+    <nav aria-label="Footer" class="flex gap-5">
+      <a href="/components/" class="hover:text-foreground">Components</a>
+      <a href="/docs/installation/" class="hover:text-foreground">Installation</a>
+      <a href={GITHUB} class="hover:text-foreground">GitHub</a>
+      <a href="https://deployvelocity.com/cms" class="hover:text-foreground">Velocity CMS</a>
+    </nav>
+  </div>
+</footer>

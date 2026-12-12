@@ -1,0 +1,11 @@
+---
+// Made by scripts/sync.mjs from the registry example of "sheet". Don't edit: write src/previews/custom/sheet.astro instead.
+import Sheet from '@/components/ui/overlay/Sheet/Sheet.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+---
+
+<Button data-sheet-open="filters">Filters</Button>
+<Sheet id="filters" title="Filters" side="right">
+  <p>Filter controls go here.</p>
+  <Button slot="footer" data-sheet-close fullWidth>Show results</Button>
+</Sheet>

@@ -1,0 +1,13 @@
+---
+// Made by scripts/sync.mjs from the registry example of "radio". Don't edit: write src/previews/custom/radio.astro instead.
+import Radio from '@/components/ui/form/Radio/Radio.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+---
+
+<fieldset class="space-y-3">
+  <legend class="text-sm font-medium">Billing</legend>
+  <Radio name="billing" value="monthly" label="Monthly" checked />
+  <Radio name="billing" value="yearly" label="Yearly" description="Two months free" variant="card">
+    <Icon slot="media" name="calendar" />
+  </Radio>
+</fieldset>

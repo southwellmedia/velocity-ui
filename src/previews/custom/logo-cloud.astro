@@ -1,0 +1,11 @@
+---
+// Hand-written preview: the registry example imports logo files a project has.
+import LogoCloud from '@/components/blocks/LogoCloud.astro';
+
+// Wordmarks drawn as SVG, so the docs ship no logo files.
+const wordmark = (name: string) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${name.length * 15 + 8}' height='40'><text x='4' y='28' font-family='Arial, sans-serif' font-size='24' font-weight='700' fill='#71717a'>${name}</text></svg>`)}`;
+const logos = ['Northline', 'Oakhaven', 'Plinth', 'Velocity Health'].map((name) => ({ name, src: wordmark(name) }));
+---
+
+<LogoCloud label="Trusted by teams at" logos={logos} />

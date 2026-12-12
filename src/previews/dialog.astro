@@ -1,0 +1,15 @@
+---
+// Made by scripts/sync.mjs from the registry example of "dialog". Don't edit: write src/previews/custom/dialog.astro instead.
+import Dialog from '@/components/ui/overlay/Dialog/Dialog.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+---
+
+<Button variant="destructive" data-dialog-open="delete-dialog">Delete project</Button>
+
+<Dialog id="delete-dialog" title="Delete project?" description="This can't be undone." size="sm">
+  <p class="text-sm text-foreground-muted">All deployments will be removed.</p>
+  <div slot="footer" class="flex justify-end gap-3 px-6 pb-6">
+    <Button variant="outline" data-dialog-close>Cancel</Button>
+    <Button variant="destructive" data-dialog-close>Delete</Button>
+  </div>
+</Dialog>

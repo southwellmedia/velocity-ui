@@ -1,0 +1,16 @@
+---
+// Made by scripts/sync.mjs from the registry example of "dropdown". Don't edit: write src/previews/custom/dropdown.astro instead.
+import Dropdown from '@/components/ui/overlay/Dropdown/Dropdown.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+---
+
+<Dropdown
+  align="end"
+  items={[
+    { label: 'Edit', href: '#', icon: 'edit' },
+    { label: '', separator: true },
+    { label: 'Archive', href: '#', icon: 'archive', disabled: true },
+  ]}
+>
+  <Button slot="trigger" variant="outline" trailingIcon="chevron-down">Actions</Button>
+</Dropdown>

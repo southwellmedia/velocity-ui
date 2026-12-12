@@ -1,0 +1,154 @@
+---
+/** One component: a live preview, its code, how to install it, its props and what to know. */
+import type { GetStaticPaths } from 'astro';
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodePanel from '@/components/site/CodePanel.astro';
+import Preview from '@/components/site/Preview.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import { REGISTRY, components, groupLabel, installCommand, isWide, parts, type Component } from '@/lib/site/docs';
+
+export const getStaticPaths = (() =>
+  components.map((component, i) => ({
+    params: { name: component.name },
+    props: { component, prev: components[i - 1], next: components[i + 1] },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  component: Component;
+  prev?: Component;
+  next?: Component;
+}
+
+const { component: c, prev, next } = Astro.props;
+const titleOf = (name: string) => components.find((other) => other.name === name)?.title ?? name;
+const inline = 'rounded bg-secondary px-1 py-0.5 font-mono text-[0.8125rem]';
+const step = 'absolute -left-[2.05rem] top-0 grid size-5 place-items-center rounded-full border border-border bg-background text-[0.6875rem] font-semibold text-foreground';
+---
+
+<DocsLayout title={`${c.title} · Velocity UI`} description={c.description} current={c.name}>
+  <nav aria-label="Breadcrumb" class="mb-4 text-sm text-foreground-muted">
+    <a href="/components/" class="hover:text-foreground">Components</a>
+    <span aria-hidden="true" class="mx-1.5">/</span>
+    <span>{groupLabel(c.group)}</span>
+  </nav>
+
+  <h1 class="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{c.title}</h1>
+  <p class="mt-3 max-w-3xl text-base text-foreground-muted sm:text-lg">{c.description}</p>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <Badge>Astro</Badge>
+    {c.react && <Badge>React</Badge>}
+    <Badge>{groupLabel(c.group)}</Badge>
+  </div>
+
+  <section class="mt-10" aria-labelledby="preview">
+    <h2 id="preview" class="sr-only">Preview</h2>
+    <Preview name={c.name} title={c.title} wide={isWide(c)} />
+    {c.example && <div class="mt-4"><CodePanel code={c.example} label="Usage" /></div>}
+  </section>
+
+  <section class="mt-14" aria-labelledby="installation">
+    <h2 id="installation" class="font-display text-xl font-semibold tracking-tight">Installation</h2>
+    <ol class="mt-5 space-y-6 border-l border-border pl-6">
+      <li class="relative">
+        <span class={step} aria-hidden="true">1</span>
+        <p class="mb-2 text-sm text-foreground-muted">
+          Once per project: tokens, themes and styles. Then import <code class={inline}>src/styles/velocity-ui.css</code> in your layout.
+          <a href="/docs/installation/" class="text-foreground underline underline-offset-4">Full setup</a>
+        </p>
+        <CodePanel code={`npx shadcn@latest add ${REGISTRY}/init.json`} lang="bash" command />
+      </li>
+      <li class="relative">
+        <span class={step} aria-hidden="true">2</span>
+        <p class="mb-2 text-sm text-foreground-muted">{c.title}, with everything it uses.</p>
+        <CodePanel code={installCommand(c.name)} lang="bash" command />
+      </li>
+    </ol>
+    <p class="mt-5 text-sm text-foreground-muted">
+      On the Velocity starter? It's already in your project.
+      {c.dependencies.length > 0 && (
+        <> Adds {c.dependencies.map((d, i) => <>{i > 0 && ', '}<code class={inline}>{d}</code></>)}.</>
+      )}
+    </p>
+  </section>
+
+  {c.props.length > 0 && (
+    <section class="mt-14" aria-labelledby="props">
+      <h2 id="props" class="font-display text-xl font-semibold tracking-tight">Props</h2>
+      <div class="mt-5 overflow-x-auto rounded-lg border border-border" tabindex="0" role="region" aria-label="Props">
+        <table class="w-full min-w-[36rem] text-left text-sm">
+          <thead class="bg-background-secondary text-xs uppercase tracking-wider text-foreground-muted">
+            <tr>
+              <th scope="col" class="px-4 py-2.5 font-medium">Prop</th>
+              <th scope="col" class="px-4 py-2.5 font-medium">Type</th>
+              <th scope="col" class="px-4 py-2.5 font-medium">Default</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            {c.props.map((prop) => (
+              <tr class="align-top">
+                <td class="px-4 py-3">
+                  <code class="font-mono text-[0.8125rem] font-medium text-foreground">{prop.name}{prop.required ? '' : '?'}</code>
+                  {prop.doc && <p class="mt-1 max-w-sm text-xs leading-relaxed text-foreground-muted">{parts(prop.doc).map((p) => (p.code ? <code class={inline}>{p.text}</code> : p.text))}</p>}
+                </td>
+                <td class="px-4 py-3"><code class="break-words font-mono text-[0.8125rem] text-foreground-secondary">{prop.type}</code></td>
+                <td class="px-4 py-3"><code class="font-mono text-[0.8125rem] text-foreground-muted">{prop.default ?? '—'}</code></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {c.types.length > 0 && (
+        <div class="mt-4"><CodePanel code={c.types.join('\n\n')} lang="ts" label="Types" /></div>
+      )}
+    </section>
+  )}
+
+  {c.tips.length > 0 && (
+    <section class="mt-14" aria-labelledby="good-to-know">
+      <h2 id="good-to-know" class="font-display text-xl font-semibold tracking-tight">Good to know</h2>
+      <ul class="mt-5 space-y-3">
+        {c.tips.map((tip) => (
+          <li class="flex gap-3 text-sm leading-relaxed text-foreground-secondary">
+            <Icon name="lightbulb" size="sm" class="mt-0.5 shrink-0 text-brand-600 dark:text-brand-400" />
+            <span>{parts(tip).map((p) => (p.code ? <code class={inline}>{p.text}</code> : p.text))}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="mt-14 grid gap-8 sm:grid-cols-2" aria-label="Files and parts">
+    <div>
+      <h2 class="font-display text-xl font-semibold tracking-tight">Files</h2>
+      <ul class="mt-4 space-y-1.5 font-mono text-[0.8125rem] text-foreground-muted">
+        {c.files.map((file) => <li class="break-all">{file}</li>)}
+      </ul>
+    </div>
+    {c.uses.length > 0 && (
+      <div>
+        <h2 class="font-display text-xl font-semibold tracking-tight">Uses</h2>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {c.uses.map((name) => (
+            <li><a href={`/components/${name}/`} class="inline-flex rounded-md border border-border px-2.5 py-1 text-sm text-foreground-secondary hover:border-border-strong hover:text-foreground">{titleOf(name)}</a></li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+
+  <nav class="mt-16 grid gap-4 border-t border-border pt-8 sm:grid-cols-2" aria-label="More components">
+    {prev ? (
+      <a href={`/components/${prev.name}/`} class="rounded-lg border border-border p-4 hover:border-border-strong">
+        <span class="flex items-center gap-1 text-xs text-foreground-muted"><Icon name="arrow-left" size="xs" /> Previous</span>
+        <span class="mt-1 block font-medium text-foreground">{prev.title}</span>
+      </a>
+    ) : <span />}
+    {next && (
+      <a href={`/components/${next.name}/`} class="rounded-lg border border-border p-4 text-right hover:border-border-strong">
+        <span class="flex items-center justify-end gap-1 text-xs text-foreground-muted">Next <Icon name="arrow-right" size="xs" /></span>
+        <span class="mt-1 block font-medium text-foreground">{next.title}</span>
+      </a>
+    )}
+  </nav>
+</DocsLayout>

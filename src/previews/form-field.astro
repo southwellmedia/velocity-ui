@@ -1,0 +1,8 @@
+---
+// Made by scripts/sync.mjs from the registry example of "form-field". Don't edit: write src/previews/custom/form-field.astro instead.
+import FormField from '@/components/patterns/FormField.astro';
+---
+
+<FormField label="Favorite color" for="color" hint="Pick any color." required>
+  <input slot="input" id="color" type="color" name="color" aria-describedby="color-hint" class="h-10 w-16 rounded-md border border-border" />
+</FormField>

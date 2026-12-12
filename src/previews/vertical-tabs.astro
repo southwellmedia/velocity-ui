@@ -1,0 +1,15 @@
+---
+// Made by scripts/sync.mjs from the registry example of "vertical-tabs". Don't edit: write src/previews/custom/vertical-tabs.astro instead.
+import VerticalTabs from '@/components/ui/overlay/VerticalTabs/VerticalTabs.astro';
+---
+
+<VerticalTabs
+  mobileVariant="sheet"
+  tabs={[
+    { id: 'account', label: 'Account', description: 'Profile and email', icon: 'settings' },
+    { id: 'security', label: 'Security', description: 'Password and 2FA', icon: 'shield' },
+  ]}
+>
+  <div data-tab-content="account">Account settings</div>
+  <div data-tab-content="security">Security settings</div>
+</VerticalTabs>
