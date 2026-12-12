@@ -232,4 +232,23 @@ import BookingFlow from '@/components/pro/BookingFlow/BookingFlow.astro';
   ]}
 />`,
   },
+  {
+    name: 'estimate-calculator',
+    title: 'Estimate calculator',
+    description: 'A live budget beside your pitch: pick a type, slide the size, choose a finish and extras, and the range rolls to its new value. The rates are props, so it prices a build, a clean, a site or a shoot, and it hands the choices to your quote form.',
+    motion: 'Rolling range, filling meter, slider fill, moving backdrop',
+    usage: `---
+import EstimateCalculator from '@/components/pro/EstimateCalculator/EstimateCalculator.astro';
+---
+
+<EstimateCalculator
+  title="What will it cost?"
+  currency="USD"
+  unit={{ label: 'sq ft', min: 100, max: 3000, step: 50, start: 650 }}
+  types={[{ value: 'kitchen', label: 'Kitchen', rate: 190 }, { value: 'bathroom', label: 'Bathroom', rate: 240 }]}
+  finishes={[{ value: 'essential', label: 'Essential', factor: 1 }, { value: 'crafted', label: 'Crafted', factor: 1.3 }]}
+  extras={[{ value: 'permits', label: 'Permits handled', price: 1200 }]}
+  action="/quote"
+/>`,
+  },
 ];
