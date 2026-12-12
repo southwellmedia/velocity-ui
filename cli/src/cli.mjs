@@ -5,6 +5,8 @@
  *   npx @velocity-astro/ui add button    add components and what they use
  *   npx @velocity-astro/ui list          every component, by group
  *   npx @velocity-astro/ui diff button   which of its files differ from the latest
+ *   npx @velocity-astro/ui login <key>   save a Velocity UI Pro license key
+ *   npx @velocity-astro/ui add pro/hero-showcase   add a Pro block (needs the key)
  *
  * Components are read from the registry at ui.deployvelocity.com/r and written
  * into the project as source. Nothing here is imported by the site at run time.
@@ -14,6 +16,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 export const DEFAULT_REGISTRY = 'https://ui.deployvelocity.com/r';
+export const DEFAULT_PRO_REGISTRY = 'https://pro.ui.deployvelocity.com/r';
+export const PRO = 'pro/';
 export const CONFIG_FILE = 'velocity-ui.json';
 const STYLESHEET = 'src/styles/velocity-ui.css';
 
@@ -24,6 +28,9 @@ Usage
   npx @velocity-astro/ui add <name...>      Add components and everything they use
   npx @velocity-astro/ui list               List every component
   npx @velocity-astro/ui diff <name...>     Show which files differ from the latest
+  npx @velocity-astro/ui login <key>        Save your Velocity UI Pro license key
+  npx @velocity-astro/ui logout             Forget the saved key
+  npx @velocity-astro/ui add pro/<name>     Add a Pro block (after login)
 
 Options
   --overwrite        Replace files you changed (add, init)
@@ -57,9 +64,11 @@ export class UsageError extends Error {}
 /** Reads the registry: the index and each item by name, each fetched once. */
 export class Registry {
   #base;
+  #key;
   #items = new Map();
-  constructor(base) {
+  constructor(base, { key = null } = {}) {
     this.#base = base.replace(/\/$/, '');
+    this.#key = key;
   }
   get base() {
     return this.#base;
@@ -67,11 +76,15 @@ export class Registry {
   async #get(file) {
     let response;
     try {
-      response = await fetch(`${this.#base}/${file}`);
+      response = await fetch(`${this.#base}/${file}`, this.#key ? { headers: { authorization: `Bearer ${this.#key}` } } : undefined);
     } catch (error) {
       throw new UsageError(`Could not reach ${this.#base} (${error.cause?.code ?? error.message}). Check your connection, or pass --registry.`);
     }
     if (response.status === 404) return null;
+    if (response.status === 401 || response.status === 403) {
+      const said = await response.json().catch(() => null);
+      throw new UsageError(said?.error ?? 'Velocity UI Pro needs a valid license key. Run "npx @velocity-astro/ui login <key>".');
+    }
     if (!response.ok) throw new UsageError(`${this.#base}/${file} answered ${response.status}. Try again in a moment.`);
     return response.json();
   }
@@ -88,8 +101,43 @@ export class Registry {
   }
 }
 
-/** A registry dependency (an address or a name) as a name. */
-export const nameOf = (dependency) => dependency.replace(/^.*\//, '').replace(/\.json$/, '');
+/** A registry dependency (an address or a name) as a name. A Pro block keeps its "pro/". */
+export const nameOf = (dependency) => {
+  const name = dependency.replace(/^.*\//, '').replace(/\.json$/, '');
+  return dependency.startsWith(PRO) || /\/r\/pro\//.test(dependency) ? `${PRO}${name}` : name;
+};
+
+/** The free registry, with the Pro one behind it for names that start "pro/". */
+export class Registries {
+  constructor(free, pro) {
+    this.free = free;
+    this.pro = pro;
+  }
+  get base() {
+    return this.free.base;
+  }
+  index() {
+    return this.free.index();
+  }
+  item(name) {
+    return name.startsWith(PRO) ? this.pro.item(name.slice(PRO.length)) : this.free.item(name);
+  }
+}
+
+/** Where a license key is kept: one file in the user's config folder, readable by them alone. */
+export function keyFile(env = process.env) {
+  const base = env.XDG_CONFIG_HOME || (process.platform === 'win32' && env.APPDATA) || path.join(env.HOME || env.USERPROFILE || '.', '.config');
+  return path.join(base, 'velocity-ui', 'license');
+}
+
+export function savedKey(env = process.env) {
+  if (env.VELOCITY_UI_LICENSE) return env.VELOCITY_UI_LICENSE.trim();
+  try {
+    return fs.readFileSync(keyFile(env), 'utf8').trim() || null;
+  } catch {
+    return null;
+  }
+}
 
 /** The items to write for these names, each after what it uses, each once. */
 export async function resolve(registry, names) {
@@ -230,7 +278,30 @@ export async function run(argv, { log = console.log, error = console.error } = {
       return options.help ? 0 : 1;
     }
     const config = readJson(path.join(options.cwd, CONFIG_FILE));
-    const registry = new Registry(options.registry || process.env.VELOCITY_UI_REGISTRY || config?.registry || DEFAULT_REGISTRY);
+    const proBase = process.env.VELOCITY_UI_PRO_REGISTRY || config?.proRegistry || DEFAULT_PRO_REGISTRY;
+    const registry = new Registries(
+      new Registry(options.registry || process.env.VELOCITY_UI_REGISTRY || config?.registry || DEFAULT_REGISTRY),
+      new Registry(proBase, { key: savedKey() })
+    );
+
+    if (options.command === 'login') {
+      const key = options.names[0]?.trim();
+      if (!key) throw new UsageError('Give the license key from your Velocity UI Pro purchase: "npx @velocity-astro/ui login VUIPRO-…".');
+      const check = new Registry(proBase, { key });
+      const first = (await check.index()).items?.[0]?.name;
+      if (first) await check.item(first);
+      const file = keyFile();
+      fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+      fs.writeFileSync(file, `${key}\n`, { mode: 0o600 });
+      log(`✓ License key saved (${file}). Add a Pro block with: npx @velocity-astro/ui add pro/<name>`);
+      return 0;
+    }
+
+    if (options.command === 'logout') {
+      fs.rmSync(keyFile(), { force: true });
+      log('License key forgotten.');
+      return 0;
+    }
 
     if (options.command === 'init') {
       requireProject(options.cwd);
@@ -261,6 +332,8 @@ export async function run(argv, { log = console.log, error = console.error } = {
         groups.set(group, [...(groups.get(group) ?? []), item.name]);
       }
       for (const [group, names] of groups) log(`${group}\n  ${names.join(', ')}\n`);
+      const pro = await registry.pro.index().catch(() => null);
+      if (pro?.items?.length) log(`pro (license key: npx @velocity-astro/ui login <key>)\n  ${pro.items.map((i) => `${PRO}${i.name}`).join(', ')}\n`);
       return 0;
     }
 

@@ -1,0 +1,59 @@
+---
+/** Velocity UI Pro: what it is, the blocks, and where to get it. */
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { PRO_CHECKOUT, PRO_ORIGIN, PRO_PRICE, proBlocks } from '@/lib/site/pro';
+
+const included = [
+  'Every Pro block, animated, light and dark',
+  'Each one ready for Velocity CMS, editable by your clients',
+  'Updates and new blocks as they ship',
+  'Read access to the private source repository',
+  'Use on unlimited client and personal sites',
+];
+---
+
+<DocsLayout title="Velocity UI Pro" description={`Animated, premium blocks for Astro. ${PRO_PRICE} once, with updates.`} current="pro" section="pro">
+  <span class="bg-brand-fill text-brand-ink rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide">Pro</span>
+  <h1 class="mt-4 text-4xl font-semibold tracking-tight text-balance text-foreground">Blocks that make a site feel expensive</h1>
+  <p class="mt-3 max-w-2xl text-base text-pretty text-foreground-muted">
+    Animated sections built on Velocity UI: considered motion, every state designed, accessible and fast. Copy them in with one command and they’re yours.
+  </p>
+
+  <ul class="mt-10 grid gap-5 md:grid-cols-2">
+    {proBlocks.map((block) => (
+      <li>
+        <a href={`/pro/${block.name}/`} class="group block overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-foreground/20">
+          <div class="relative h-52 overflow-hidden border-b border-border bg-background" aria-hidden="true">
+            <iframe src={`${PRO_ORIGIN}/preview/${block.name}/`} title="" tabindex="-1" loading="lazy" class="pointer-events-none absolute top-0 left-0 h-[200%] w-[200%] origin-top-left scale-50"></iframe>
+          </div>
+          <div class="p-5">
+            <p class="flex items-center justify-between text-sm font-semibold text-foreground">
+              {block.title}
+              <Icon name="arrow-right" size="xs" class="text-foreground-muted transition-transform group-hover:translate-x-0.5" />
+            </p>
+            <p class="mt-1 text-[0.8125rem] text-foreground-muted">{block.motion}</p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <section id="get-pro" class="mt-16 scroll-mt-20 rounded-2xl border border-border bg-card p-8" aria-labelledby="get-pro-title">
+    <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <h2 id="get-pro-title" class="text-2xl font-semibold tracking-tight text-foreground">Velocity UI Pro</h2>
+        <ul class="mt-4 space-y-2">
+          {included.map((item) => (
+            <li class="flex items-start gap-2 text-sm text-foreground-muted"><Icon name="check" size="sm" class="mt-0.5 text-foreground" />{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="text-center md:text-right">
+        <p class="text-4xl font-semibold tracking-tight text-foreground">{PRO_PRICE}<span class="ml-1 text-sm font-normal text-foreground-muted">once</span></p>
+        <p class="mt-1 text-[0.8125rem] text-foreground-muted">Free with Velocity Premium lifetime</p>
+        <a href={PRO_CHECKOUT} class="mt-4 inline-flex h-10 items-center gap-1.5 rounded-md bg-brand-fill px-5 text-sm font-medium text-brand-ink hover:bg-brand-fill-hover">Get Pro <Icon name="arrow-right" size="xs" /></a>
+      </div>
+    </div>
+  </section>
+</DocsLayout>

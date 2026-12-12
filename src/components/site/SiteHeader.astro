@@ -5,13 +5,14 @@ import ThemeToggle from '@/components/ui/navigation/ThemeToggle/ThemeToggle.astr
 import { GITHUB, components } from '@/lib/site/docs';
 
 interface Props {
-  current?: 'home' | 'components' | 'docs';
+  current?: 'home' | 'components' | 'docs' | 'pro';
 }
 
 const { current } = Astro.props;
 const links = [
   { href: '/components/', label: 'Components', id: 'components' },
   { href: '/docs/installation/', label: 'Docs', id: 'docs' },
+  { href: '/pro/', label: 'Pro', id: 'pro' },
   { href: 'https://deployvelocity.com', label: 'Starter kit' },
   { href: 'https://deployvelocity.com/cms', label: 'CMS' },
 ];

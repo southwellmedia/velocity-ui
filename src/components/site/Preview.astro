@@ -18,9 +18,11 @@ interface Props {
   sizes?: { size: string; path: string; code: string }[];
   /** The size shown first. */
   size?: string;
+  /** Where the preview pages are served, when not this site (Pro blocks: their own private build). */
+  base?: string;
 }
 
-const { path: firstPath, title, code: firstCode, wide = false, sizes = [], size } = Astro.props;
+const { path: firstPath, title, code: firstCode, wide = false, sizes = [], size, base = '' } = Astro.props;
 const first = sizes.find((s) => s.size === size) ?? sizes[0];
 const path = first?.path ?? firstPath;
 const codes = sizes.length ? sizes : [{ size: '', path, code: firstCode }];
@@ -64,7 +66,7 @@ const tool =
         ))}
       </div>
       <span class="mx-1 hidden h-4 w-px bg-border sm:block" aria-hidden="true"></span>
-      <a href={`/preview/${path}/`} data-open target="_blank" rel="noopener" class={tool} aria-label={`Open the ${title} preview in a new tab`}>
+      <a href={`${base}/preview/${path}/`} data-open target="_blank" rel="noopener" class={tool} aria-label={`Open the ${title} preview in a new tab`}>
         <Icon name="arrow-up-right" size="sm" />
       </a>
     </div>
@@ -72,7 +74,7 @@ const tool =
   </div>
   <div data-pane="preview" class="flex justify-center bg-background-secondary/40">
     <iframe
-      src={`/preview/${path}/`}
+      src={`${base}/preview/${path}/`}
       title={`${title} preview`}
       loading="lazy"
       class:list={['block w-full bg-background transition-[max-width] duration-300', wide ? 'h-[32rem]' : 'h-[17rem]']}
@@ -91,14 +93,17 @@ const tool =
 <script>
   const theme = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
   const frames = () => [...document.querySelectorAll<HTMLIFrameElement>('[data-preview-frame]')];
+  // A frame may be served from another origin (Pro previews): speak only to that one.
+  const originOf = (frame: HTMLIFrameElement) => new URL(frame.src, window.location.href).origin;
   const tellTheme = (frame: HTMLIFrameElement) =>
-    frame.contentWindow?.postMessage({ type: 'velocity-ui:theme', theme: theme() }, window.location.origin);
+    frame.contentWindow?.postMessage({ type: 'velocity-ui:theme', theme: theme() }, originOf(frame));
 
   window.addEventListener('message', (event) => {
-    if (event.origin !== window.location.origin || event.data?.type !== 'velocity-ui:height') return;
+    if (event.data?.type !== 'velocity-ui:height') return;
     const frame = frames().find((f) => f.contentWindow === event.source);
+    if (!frame || event.origin !== originOf(frame)) return;
     const height = Number(event.data.height);
-    if (frame && height > 0) frame.style.height = `${Math.max(height, 240)}px`;
+    if (height > 0) frame.style.height = `${Math.max(height, 240)}px`;
   });
   for (const frame of frames()) frame.addEventListener('load', () => tellTheme(frame));
   new MutationObserver(() => frames().forEach(tellTheme)).observe(document.documentElement, {

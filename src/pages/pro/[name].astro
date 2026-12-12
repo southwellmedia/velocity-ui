@@ -1,0 +1,68 @@
+---
+/** One Pro block: live preview, what moves, and its code under the lock. */
+import type { GetStaticPaths } from 'astro';
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodePanel from '@/components/site/CodePanel.astro';
+import Preview from '@/components/site/Preview.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { CLI } from '@/lib/site/docs';
+import { PRO_ORIGIN, proBlocks, type ProBlock } from '@/lib/site/pro';
+
+export const getStaticPaths = (() =>
+  proBlocks.map((block, i) => ({ params: { name: block.name }, props: { block, prev: proBlocks[i - 1], next: proBlocks[i + 1] } }))) satisfies GetStaticPaths;
+
+interface Props {
+  block: ProBlock;
+  prev?: ProBlock;
+  next?: ProBlock;
+}
+
+const { block, prev, next } = Astro.props;
+const h2 = 'scroll-mt-20 text-xl font-semibold tracking-tight text-foreground';
+const toc = [
+  { id: 'installation', label: 'Installation' },
+  { id: 'usage', label: 'Usage' },
+  { id: 'motion', label: 'Motion' },
+];
+---
+
+<DocsLayout title={`${block.title} · Velocity UI Pro`} description={block.description} current={`pro:${block.name}`} section="pro" toc={toc}>
+  <nav aria-label="Breadcrumb" class="mb-3 flex items-center gap-1.5 text-[0.8125rem] text-foreground-muted">
+    <a href="/pro/" class="hover:text-foreground">Pro</a>
+    <Icon name="chevron-right" size="xs" />
+    <span class="text-foreground">Blocks</span>
+  </nav>
+  <div class="flex items-center gap-3">
+    <h1 class="text-3xl font-semibold tracking-tight text-foreground">{block.title}</h1>
+    <span class="bg-brand-fill text-brand-ink rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide">Pro</span>
+  </div>
+  <p class="mt-3 max-w-2xl text-base text-pretty text-foreground-muted">{block.description}</p>
+
+  <div class="mt-8">
+    <Preview base={PRO_ORIGIN} path={block.name} title={block.title} code={block.usage} wide />
+  </div>
+
+  <section class="mt-14" aria-labelledby="installation">
+    <h2 id="installation" class={h2}>Installation</h2>
+    <p class="mt-2 text-sm text-foreground-muted">Save the license key from your receipt once, then add the block. It lands in <code class="font-mono text-[0.8125rem]">src/components/pro/</code> with the free components it uses. <a href="/pro/#get-pro" class="text-foreground underline underline-offset-2">Get a key</a>.</p>
+    <div class="mt-4 space-y-3">
+      <CodePanel code={`${CLI} login <your-license-key>`} lang="bash" command />
+      <CodePanel code={`${CLI} add pro/${block.name}`} lang="bash" command />
+    </div>
+  </section>
+
+  <section class="mt-14" aria-labelledby="usage">
+    <h2 id="usage" class={h2}>Usage</h2>
+    <div class="mt-4"><CodePanel code={block.usage} lang="astro" /></div>
+  </section>
+
+  <section class="mt-14" aria-labelledby="motion">
+    <h2 id="motion" class={h2}>Motion</h2>
+    <p class="mt-2 text-sm text-foreground-muted">{block.motion}. Everything holds still for people who ask for reduced motion, and the block works in light and dark from your theme’s tokens.</p>
+  </section>
+
+  <nav aria-label="Pro blocks" class="mt-16 flex justify-between gap-4 border-t border-border pt-6 text-sm">
+    {prev ? <a href={`/pro/${prev.name}/`} class="text-foreground-muted hover:text-foreground">← {prev.title}</a> : <span></span>}
+    {next ? <a href={`/pro/${next.name}/`} class="text-foreground-muted hover:text-foreground">{next.title} →</a> : <span></span>}
+  </nav>
+</DocsLayout>

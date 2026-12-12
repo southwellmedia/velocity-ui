@@ -5,12 +5,13 @@ import SiteHeader from '@/components/site/SiteHeader.astro';
 import SiteFooter from '@/components/site/SiteFooter.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { components, grouped } from '@/lib/site/docs';
+import { proBlocks } from '@/lib/site/pro';
 
 interface Props {
   title: string;
   description: string;
   current?: string;
-  section?: 'components' | 'docs';
+  section?: 'components' | 'docs' | 'pro';
   /** The page's sections, for the "On this page" column. */
   toc?: { id: string; label: string }[];
 }
@@ -57,6 +58,15 @@ const heading = 'mb-1 px-2.5 text-xs font-medium text-foreground';
         <ul class="mb-6">
           {guides.map((g) => <li><a href={g.href} aria-current={current === g.id ? 'page' : undefined} class={link}>{g.label}</a></li>)}
         </ul>
+        <div class="mb-6">
+          <p class={heading}>Pro blocks</p>
+          <ul>
+            <li><a href="/pro/" aria-current={current === 'pro' ? 'page' : undefined} class={link}>Overview</a></li>
+            {proBlocks.map((b) => (
+              <li><a href={`/pro/${b.name}/`} aria-current={current === `pro:${b.name}` ? 'page' : undefined} class={link}><span class="flex-1">{b.title}</span><span class="bg-brand-fill text-brand-ink rounded px-1 py-px text-[0.625rem] font-semibold uppercase">Pro</span></a></li>
+            ))}
+          </ul>
+        </div>
         {grouped.map((group) => (
           <div class="mb-6">
             <p class={heading}>{group.label}</p>

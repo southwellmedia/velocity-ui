@@ -19,16 +19,35 @@ const items = {
   evil: { name: 'evil', type: 'registry:ui', files: [{ path: '../outside.txt', content: 'no' }] },
 };
 
+const proHero = {
+  name: 'hero',
+  type: 'registry:block',
+  registryDependencies: ['https://x.test/r/button.json'],
+  files: [{ path: 'src/components/pro/Hero/Hero.astro', content: 'hero\n' }],
+};
+
 let server;
 let registry;
 before(async () => {
   server = http.createServer((req, res) => {
+    if (req.url.startsWith('/pro/')) {
+      const name = req.url.replace(/^\/pro\//, '').replace(/\.json$/, '');
+      if (name === 'registry') return res.writeHead(200).end(JSON.stringify({ items: [{ name: 'hero', type: 'registry:block' }] }));
+      const auth = req.headers.authorization;
+      if (!auth) return res.writeHead(401).end(JSON.stringify({ error: 'Velocity UI Pro needs a license key.' }));
+      if (auth !== 'Bearer VUIPRO-GOOD') return res.writeHead(403).end(JSON.stringify({ error: "That license key isn't valid." }));
+      if (name !== 'hero') return res.writeHead(404).end('{}');
+      return res.writeHead(200).end(JSON.stringify(proHero));
+    }
     const name = req.url.replace(/^\/r\//, '').replace(/\.json$/, '');
     const body = name === 'registry' ? { items: Object.values(items).map(({ files, ...rest }) => ({ ...rest, categories: ['form'] })) } : items[name];
     res.writeHead(body ? 200 : 404, { 'content-type': 'application/json' }).end(JSON.stringify(body ?? {}));
   });
   await new Promise((done) => server.listen(0, done));
   registry = `http://localhost:${server.address().port}/r`;
+  process.env.VELOCITY_UI_PRO_REGISTRY = `http://localhost:${server.address().port}/pro`;
+  process.env.XDG_CONFIG_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'vui-config-'));
+  delete process.env.VELOCITY_UI_LICENSE;
 });
 after(() => server.close());
 
@@ -120,4 +139,35 @@ test('lists components by group', async () => {
   const out = quiet();
   assert.equal(await run(['list', '--registry', registry], out), 0);
   assert.match(out.lines.join('\n'), /form\n {2}icon, button, evil/);
+});
+
+test('a Pro block needs a saved license key, and then comes with what it uses', async () => {
+  const dir = project();
+  const out = quiet();
+  assert.equal(await run(['add', 'pro/hero', '--cwd', dir, '--registry', registry, '--no-install'], out), 1);
+  assert.match(out.lines.at(-1), /needs a license key/);
+  assert.equal(await run(['login', 'VUIPRO-BAD'], out), 1);
+  assert.match(out.lines.at(-1), /isn't valid/);
+  assert.equal(fs.existsSync(path.join(process.env.XDG_CONFIG_HOME, 'velocity-ui', 'license')), false);
+  assert.equal(await run(['login', 'VUIPRO-GOOD'], out), 0);
+  const saved = path.join(process.env.XDG_CONFIG_HOME, 'velocity-ui', 'license');
+  assert.equal(fs.readFileSync(saved, 'utf8').trim(), 'VUIPRO-GOOD');
+  if (process.platform !== 'win32') assert.equal(fs.statSync(saved).mode & 0o777, 0o600);
+  assert.equal(await run(['add', 'pro/hero', '--cwd', dir, '--registry', registry, '--no-install'], out), 0);
+  assert.equal(fs.readFileSync(path.join(dir, 'src/components/pro/Hero/Hero.astro'), 'utf8'), 'hero\n');
+  assert.equal(fs.readFileSync(path.join(dir, 'src/components/ui/Button.astro'), 'utf8'), 'button\n');
+  assert.equal(await run(['logout'], out), 0);
+  assert.equal(fs.existsSync(saved), false);
+});
+
+test('list names the Pro blocks after the free ones', async () => {
+  const out = quiet();
+  assert.equal(await run(['list', '--registry', registry], out), 0);
+  assert.match(out.lines.join('\n'), /pro \(license key[^\n]*\n {2}pro\/hero/);
+});
+
+test('a Pro dependency keeps its prefix', () => {
+  assert.equal(nameOf('pro/hero'), 'pro/hero');
+  assert.equal(nameOf('https://pro.ui.deployvelocity.com/r/pro/hero.json'), 'pro/hero');
+  assert.equal(nameOf('https://ui.deployvelocity.com/r/button.json'), 'button');
 });

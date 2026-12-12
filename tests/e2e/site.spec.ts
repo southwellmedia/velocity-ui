@@ -17,8 +17,13 @@ const previews = [
   ),
 ];
 
-async function serious(page: Page) {
-  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+/** Pro blocks are framed from their own private site, which checks them itself. */
+const proPages = ['/pro/', '/pro/hero-showcase/', '/pro/thanks/'];
+
+async function serious(page: Page, exclude?: string) {
+  const builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']);
+  if (exclude) builder.exclude(exclude);
+  const { violations } = await builder.analyze();
   return violations
     .filter((v) => v.impact === 'serious' || v.impact === 'critical')
     .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
@@ -31,6 +36,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
       const response = await page.goto(url);
       expect(response?.status(), url).toBe(200);
       expect(await serious(page), url).toEqual([]);
+    }
+    for (const url of proPages) {
+      const response = await page.goto(url);
+      expect(response?.status(), url).toBe(200);
+      expect(await serious(page, 'iframe'), url).toEqual([]);
     }
   });
 
@@ -101,4 +111,10 @@ test('the side column shows the page you are on', async ({ page }) => {
   await page.goto('/components/hero/');
   const active = page.locator('[data-docs-nav] [aria-current="page"]');
   await expect(active).toBeInViewport();
+});
+
+test('Pro pages frame the private Pro site and point at its registry', async ({ page }) => {
+  await page.goto('/pro/hero-showcase/');
+  await expect(page.locator('[data-preview-frame]')).toHaveAttribute('src', /^https:\/\/pro\.ui\.deployvelocity\.com\/preview\/hero-showcase\/$/);
+  await expect(page.getByText('add pro/hero-showcase')).toBeVisible();
 });
