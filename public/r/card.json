@@ -1,0 +1,81 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:ui",
+  "title": "Card",
+  "description": "Surface container with variants and padding; becomes a block link when given href.",
+  "categories": [
+    "data-display"
+  ],
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/data-display/Card/Card.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Card/Card.astro",
+      "content": "---\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { cardVariants } from './card.variants';\n\ninterface Props extends HTMLAttributes<'div'> {\n  variant?: 'default' | 'solid' | 'outline' | 'ghost' | 'elevated';\n  padding?: 'none' | 'sm' | 'md' | 'lg';\n  hover?: boolean;\n  href?: string;\n}\n\nconst {\n  variant = 'default',\n  padding = 'md',\n  hover = false,\n  href,\n  class: className,\n  ...attrs\n} = Astro.props;\n\nconst Element = href ? 'a' : 'div';\n\nconst cardStyles = cn(\n  cardVariants({ variant, padding, hover }),\n  href && 'block',\n  className\n);\n---\n\n<Element class={cardStyles} href={href} {...attrs}>\n  <slot />\n</Element>\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Card/Card.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Card/Card.tsx",
+      "content": "import { type HTMLAttributes, type Ref, type ReactNode } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { cardVariants, type CardVariants } from './card.variants';\n\ntype CardShadow = 'none' | 'sm' | 'md' | 'lg';\n\ninterface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ref'> {\n  ref?: Ref<HTMLDivElement>;\n  padding?: CardVariants['padding'];\n  shadow?: CardShadow;\n  hover?: boolean;\n  /** Visual style variant */\n  variant?: CardVariants['variant'];\n  /** Icon element to display in the card header */\n  icon?: ReactNode;\n  /** Card title */\n  title?: string;\n  /** Card subtitle/byline */\n  subtitle?: string;\n  /** Card description */\n  description?: string;\n  /** Whether to use the structured layout with icon/title/description */\n  structured?: boolean;\n}\n\nconst shadows: Record<CardShadow, string> = {\n  none: '',\n  sm: 'shadow-sm',\n  md: 'shadow-md',\n  lg: 'shadow-lg',\n};\n\nexport function Card({\n  ref,\n  padding = 'md',\n  shadow = 'none',\n  hover = false,\n  variant = 'default',\n  icon,\n  title,\n  subtitle,\n  description,\n  structured = false,\n  className,\n  children,\n  ...props\n}: CardProps) {\n  const cardStyles = cn(\n    cardVariants({ variant, padding, hover }),\n    shadows[shadow],\n    className\n  );\n\n  // If using structured layout with icon/title/description\n  if (structured || icon || title) {\n    return (\n      <div ref={ref} className={cardStyles} {...props}>\n        <div className=\"flex items-start gap-4\">\n          {icon && (\n            <div className=\"w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0\">\n              {icon}\n            </div>\n          )}\n          {(title || subtitle) && (\n            <div className=\"flex-1 min-w-0\">\n              {title && (\n                <h3 className=\"text-base font-bold text-foreground\">{title}</h3>\n              )}\n              {subtitle && (\n                <p className=\"text-xs text-foreground-subtle mt-0.5 font-medium\">{subtitle}</p>\n              )}\n            </div>\n          )}\n        </div>\n        {description && (\n          <div className=\"mt-4\">\n            <p className=\"text-sm text-foreground-muted leading-relaxed\">{description}</p>\n          </div>\n        )}\n        {children}\n      </div>\n    );\n  }\n\n  return (\n    <div ref={ref} className={cardStyles} {...props}>\n      {children}\n    </div>\n  );\n}\n\n// Card sub-components with refined spacing\ninterface CardSubComponentProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ref'> {\n  ref?: Ref<HTMLDivElement>;\n}\n\ninterface CardTitleProps extends Omit<HTMLAttributes<HTMLHeadingElement>, 'ref'> {\n  ref?: Ref<HTMLHeadingElement>;\n}\n\ninterface CardTextProps extends Omit<HTMLAttributes<HTMLParagraphElement>, 'ref'> {\n  ref?: Ref<HTMLParagraphElement>;\n}\n\nexport function CardHeader({ ref, className, ...props }: CardSubComponentProps) {\n  return <div ref={ref} className={cn('flex flex-col gap-1', className)} {...props} />;\n}\n\nexport function CardTitle({ ref, className, ...props }: CardTitleProps) {\n  return (\n    <h3\n      ref={ref}\n      className={cn(\n        'text-base font-black leading-tight tracking-tight text-foreground',\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function CardByline({ ref, className, ...props }: CardTextProps) {\n  return (\n    <p\n      ref={ref}\n      className={cn('text-xs text-foreground-subtle mt-0.5 font-medium', className)}\n      {...props}\n    />\n  );\n}\n\nexport function CardDescription({ ref, className, ...props }: CardTextProps) {\n  return (\n    <p\n      ref={ref}\n      className={cn('text-sm text-foreground-muted leading-relaxed mt-1.5', className)}\n      {...props}\n    />\n  );\n}\n\nexport function CardContent({ ref, className, ...props }: CardSubComponentProps) {\n  return <div ref={ref} className={cn('mt-4', className)} {...props} />;\n}\n\nexport function CardFooter({ ref, className, ...props }: CardSubComponentProps) {\n  return (\n    <div\n      ref={ref}\n      className={cn('flex items-center mt-4 pt-4 border-t border-border', className)}\n      {...props}\n    />\n  );\n}\n\nexport default Card;\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Card/card.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Card/card.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const cardVariants = cva(\n  ['rounded-xl', 'transition-all duration-200 ease-out'],\n  {\n    variants: {\n      variant: {\n        default: 'bg-card border border-card-border',\n        solid: 'bg-secondary border border-transparent',\n        outline: 'bg-transparent border-2 border-border',\n        ghost: 'bg-transparent border border-transparent',\n        elevated: 'bg-card border border-border shadow-lg',\n      },\n      padding: {\n        none: '',\n        sm: 'p-4',\n        md: 'p-6',\n        lg: 'p-8',\n      },\n      hover: {\n        true: 'hover:border-border-strong hover:shadow-md hover:-translate-y-0.5 cursor-pointer',\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n      padding: 'md',\n    },\n  }\n);\n\nexport type CardVariants = VariantProps<typeof cardVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Card/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Card/index.ts",
+      "content": "export { default } from './Card.astro';\nexport { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from './Card';\nexport { cardVariants, type CardVariants } from './card.variants';\n"
+    }
+  ],
+  "docs": "---\nimport Card from '@/components/ui/data-display/Card/Card.astro';\n---\n\n<Card variant=\"elevated\" padding=\"lg\" hover href=\"/blog\">\n  <h3 class=\"font-semibold text-foreground\">Read the blog</h3>\n  <p class=\"text-foreground-muted text-sm\">Guides and release notes.</p>\n</Card>",
+  "meta": {
+    "group": "data-display",
+    "react": true,
+    "props": [
+      {
+        "name": "variant",
+        "type": "'default' | 'solid' | 'outline' | 'ghost' | 'elevated'",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "padding",
+        "type": "'none' | 'sm' | 'md' | 'lg'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "hover",
+        "type": "boolean",
+        "required": false,
+        "doc": "",
+        "default": "false"
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Card with href for a clickable card, not a Card wrapped in <a>.",
+      "Use StatCard for a metric with a trend, and Section for page-level bands."
+    ]
+  }
+}

@@ -1,0 +1,2551 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "velocity",
+  "homepage": "https://ui.deployvelocity.com",
+  "items": [
+    {
+      "name": "init",
+      "type": "registry:item",
+      "title": "Velocity UI",
+      "description": "Everything Velocity UI components share: design tokens and two themes, the stylesheet (Tailwind v4 theme, dark mode, animations), cn and the other utilities, and translations for built-in labels. Add it first. Needs the @/* alias for src/* in tsconfig.json.",
+      "dependencies": [
+        "tailwindcss",
+        "@tailwindcss/vite",
+        "@tailwindcss/typography",
+        "clsx",
+        "tailwind-merge",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/lib/velocity-ui/cn.ts",
+          "type": "registry:lib",
+          "target": "src/lib/velocity-ui/cn.ts"
+        },
+        {
+          "path": "src/lib/velocity-ui/utils.ts",
+          "type": "registry:lib",
+          "target": "src/lib/velocity-ui/utils.ts"
+        },
+        {
+          "path": "src/lib/velocity-ui/anchor.ts",
+          "type": "registry:lib",
+          "target": "src/lib/velocity-ui/anchor.ts"
+        },
+        {
+          "path": "src/lib/velocity-ui/field-errors.ts",
+          "type": "registry:lib",
+          "target": "src/lib/velocity-ui/field-errors.ts"
+        },
+        {
+          "path": "src/lib/velocity-ui/strings.ts",
+          "type": "registry:lib",
+          "target": "src/lib/velocity-ui/strings.ts"
+        },
+        {
+          "path": "src/lib/velocity-ui/i18n.ts",
+          "type": "registry:lib",
+          "target": "src/lib/velocity-ui/i18n.ts"
+        },
+        {
+          "path": "src/styles/velocity-ui.css",
+          "type": "registry:file",
+          "target": "src/styles/velocity-ui.css"
+        },
+        {
+          "path": "src/styles/velocity/tokens/colors.css",
+          "type": "registry:file",
+          "target": "src/styles/velocity/tokens/colors.css"
+        },
+        {
+          "path": "src/styles/velocity/tokens/primitives.css",
+          "type": "registry:file",
+          "target": "src/styles/velocity/tokens/primitives.css"
+        },
+        {
+          "path": "src/styles/velocity/tokens/spacing.css",
+          "type": "registry:file",
+          "target": "src/styles/velocity/tokens/spacing.css"
+        },
+        {
+          "path": "src/styles/velocity/tokens/typography.css",
+          "type": "registry:file",
+          "target": "src/styles/velocity/tokens/typography.css"
+        },
+        {
+          "path": "src/styles/velocity/themes/default.css",
+          "type": "registry:file",
+          "target": "src/styles/velocity/themes/default.css"
+        },
+        {
+          "path": "src/styles/velocity/themes/midnight.css",
+          "type": "registry:file",
+          "target": "src/styles/velocity/themes/midnight.css"
+        },
+        {
+          "path": "src/styles/velocity/theme.css",
+          "type": "registry:file",
+          "target": "src/styles/velocity/theme.css"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Button or button-styled link with variants (brand, primary, secondary, outline, ghost, link, destructive), sizes, loading state and optional leading/trailing icons. With unstyled it drops its own look and takes yours from class.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/Button/Button.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Button/Button.astro"
+        },
+        {
+          "path": "src/components/ui/form/Button/Button.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Button/Button.tsx"
+        },
+        {
+          "path": "src/components/ui/form/Button/button.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Button/button.variants.ts"
+        },
+        {
+          "path": "src/components/ui/form/Button/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Button/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": true
+      }
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text input with built-in label, hint, error message and optional leading/trailing icons.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/Input/Input.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Input/Input.astro"
+        },
+        {
+          "path": "src/components/ui/form/Input/Input.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Input/Input.tsx"
+        },
+        {
+          "path": "src/components/ui/form/Input/input.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Input/input.variants.ts"
+        },
+        {
+          "path": "src/components/ui/form/Input/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Input/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": true
+      }
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line text field with built-in label, hint and error message; grows with its content where supported (autoResize).",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/Textarea/Textarea.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Textarea/Textarea.astro"
+        },
+        {
+          "path": "src/components/ui/form/Textarea/Textarea.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Textarea/Textarea.tsx"
+        },
+        {
+          "path": "src/components/ui/form/Textarea/textarea.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Textarea/textarea.variants.ts"
+        },
+        {
+          "path": "src/components/ui/form/Textarea/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Textarea/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": true
+      }
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Native <select> built from an options array, with label, placeholder, hint and error.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/Select/Select.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Select/Select.astro"
+        },
+        {
+          "path": "src/components/ui/form/Select/Select.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Select/Select.tsx"
+        },
+        {
+          "path": "src/components/ui/form/Select/select.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Select/select.variants.ts"
+        },
+        {
+          "path": "src/components/ui/form/Select/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Select/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": true
+      }
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Native checkbox with label, optional description and error message. A label with links or emphasis goes in the default slot.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/Checkbox/Checkbox.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Checkbox/Checkbox.astro"
+        },
+        {
+          "path": "src/components/ui/form/Checkbox/Checkbox.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Checkbox/Checkbox.tsx"
+        },
+        {
+          "path": "src/components/ui/form/Checkbox/checkbox.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Checkbox/checkbox.variants.ts"
+        },
+        {
+          "path": "src/components/ui/form/Checkbox/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Checkbox/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": true
+      }
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "Single native radio input with label and description; give a group the same name. The card variant renders a selectable card, with a media slot for a photo or icon and a default slot for extra content.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/Radio/Radio.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Radio/Radio.astro"
+        },
+        {
+          "path": "src/components/ui/form/Radio/Radio.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Radio/Radio.tsx"
+        },
+        {
+          "path": "src/components/ui/form/Radio/radio.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Radio/radio.variants.ts"
+        },
+        {
+          "path": "src/components/ui/form/Radio/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Radio/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": true
+      }
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Accessible on/off toggle (a checkbox with role=\"switch\") with label and description. Other attributes go to the input, so a switch without a visible label can take aria-label.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/Switch/Switch.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Switch/Switch.astro"
+        },
+        {
+          "path": "src/components/ui/form/Switch/Switch.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Switch/Switch.tsx"
+        },
+        {
+          "path": "src/components/ui/form/Switch/switch.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Switch/switch.variants.ts"
+        },
+        {
+          "path": "src/components/ui/form/Switch/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Switch/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": true
+      }
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "ToggleGroup",
+      "description": "A segmented control (one choice from a few, e.g. Monthly / Yearly) built from native radio inputs: works without JavaScript and submits with a form. An option can be disabled or carry its own attributes; inputAttrs go to every input.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/ToggleGroup/ToggleGroup.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/ToggleGroup/ToggleGroup.astro"
+        },
+        {
+          "path": "src/components/ui/form/ToggleGroup/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/ToggleGroup/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": false
+      }
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Surface container with variants and padding; becomes a block link when given href.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/data-display/Card/Card.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Card/Card.astro"
+        },
+        {
+          "path": "src/components/ui/data-display/Card/Card.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Card/Card.tsx"
+        },
+        {
+          "path": "src/components/ui/data-display/Card/card.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Card/card.variants.ts"
+        },
+        {
+          "path": "src/components/ui/data-display/Card/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Card/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "data-display",
+        "react": true
+      }
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Small inline label for status, tags or counts, with semantic color variants, a pill style and a pulsing dot.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/data-display/Badge/Badge.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Badge/Badge.astro"
+        },
+        {
+          "path": "src/components/ui/data-display/Badge/badge.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Badge/badge.variants.ts"
+        },
+        {
+          "path": "src/components/ui/data-display/Badge/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Badge/index.ts"
+        },
+        {
+          "path": "src/components/ui/data-display/Badge/Badge.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Badge/Badge.tsx"
+        }
+      ],
+      "meta": {
+        "group": "data-display",
+        "react": true
+      }
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Circular user image that falls back to initials (from fallback or alt) when there is no src.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/data-display/Avatar/Avatar.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Avatar/Avatar.astro"
+        },
+        {
+          "path": "src/components/ui/data-display/Avatar/avatar.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Avatar/avatar.variants.ts"
+        },
+        {
+          "path": "src/components/ui/data-display/Avatar/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Avatar/index.ts"
+        },
+        {
+          "path": "src/components/ui/data-display/Avatar/Avatar.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Avatar/Avatar.tsx"
+        }
+      ],
+      "meta": {
+        "group": "data-display",
+        "react": true
+      }
+    },
+    {
+      "name": "avatar-group",
+      "type": "registry:ui",
+      "title": "AvatarGroup",
+      "description": "Overlapping stack of Avatars that collapses extras into a \"+N\" count.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/data-display/AvatarGroup/AvatarGroup.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/AvatarGroup/AvatarGroup.astro"
+        },
+        {
+          "path": "src/components/ui/data-display/AvatarGroup/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/AvatarGroup/index.ts"
+        },
+        {
+          "path": "src/components/ui/data-display/AvatarGroup/AvatarGroup.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/AvatarGroup/AvatarGroup.tsx"
+        }
+      ],
+      "meta": {
+        "group": "data-display",
+        "react": true
+      }
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Responsive data table rendered from columns and rows arrays, with hover, striped and compact options, a caption for screen readers, row headers and icon cells.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/data-display/Table/Table.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Table/Table.astro"
+        },
+        {
+          "path": "src/components/ui/data-display/Table/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Table/index.ts"
+        },
+        {
+          "path": "src/components/ui/data-display/Table/Table.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Table/Table.tsx"
+        }
+      ],
+      "meta": {
+        "group": "data-display",
+        "react": true
+      }
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page navigation (<nav>) with previous/next links and a window of numbered pages built from baseUrl.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/data-display/Pagination/Pagination.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Pagination/Pagination.astro"
+        },
+        {
+          "path": "src/components/ui/data-display/Pagination/pagination.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Pagination/pagination.variants.ts"
+        },
+        {
+          "path": "src/components/ui/data-display/Pagination/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Pagination/index.ts"
+        },
+        {
+          "path": "src/components/ui/data-display/Pagination/Pagination.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Pagination/Pagination.tsx"
+        }
+      ],
+      "meta": {
+        "group": "data-display",
+        "react": true
+      }
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Progress bar with semantic color variants and optional percentage label; omit value for an indeterminate bar.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/data-display/Progress/Progress.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Progress/Progress.astro"
+        },
+        {
+          "path": "src/components/ui/data-display/Progress/progress.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Progress/progress.variants.ts"
+        },
+        {
+          "path": "src/components/ui/data-display/Progress/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Progress/index.ts"
+        },
+        {
+          "path": "src/components/ui/data-display/Progress/Progress.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Progress/Progress.tsx"
+        }
+      ],
+      "meta": {
+        "group": "data-display",
+        "react": true
+      }
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Animated placeholder block, circle or text line for content that is still loading.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/data-display/Skeleton/Skeleton.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Skeleton/Skeleton.astro"
+        },
+        {
+          "path": "src/components/ui/data-display/Skeleton/skeleton.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Skeleton/skeleton.variants.ts"
+        },
+        {
+          "path": "src/components/ui/data-display/Skeleton/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Skeleton/index.ts"
+        },
+        {
+          "path": "src/components/ui/data-display/Skeleton/Skeleton.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Skeleton/Skeleton.tsx"
+        }
+      ],
+      "meta": {
+        "group": "data-display",
+        "react": true
+      }
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A sideways-scrolling row of slides on CSS scroll snap (swipe, trackpad, keyboard) with previous / next buttons, a marker per position and a screen-reader status line; 1-4 slides in view.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json",
+        "https://ui.deployvelocity.com/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/data-display/Carousel/Carousel.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Carousel/Carousel.astro"
+        },
+        {
+          "path": "src/components/ui/data-display/Carousel/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/data-display/Carousel/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "data-display",
+        "react": false
+      }
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Inline message box (info, success, warning, error) with an icon, optional title and dismiss button.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/feedback/Alert/Alert.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Alert/Alert.astro"
+        },
+        {
+          "path": "src/components/ui/feedback/Alert/alert.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Alert/alert.variants.ts"
+        },
+        {
+          "path": "src/components/ui/feedback/Alert/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Alert/index.ts"
+        },
+        {
+          "path": "src/components/ui/feedback/Alert/Alert.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Alert/Alert.tsx"
+        }
+      ],
+      "meta": {
+        "group": "feedback",
+        "react": true
+      }
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "React toast notifications: ToastProvider renders the stack and useToast() returns toast()/dismiss(). Toast.astro mounts the provider as an island around its slot.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/feedback/Toast/Toast.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Toast/Toast.astro"
+        },
+        {
+          "path": "src/components/ui/feedback/Toast/Toast.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Toast/Toast.tsx"
+        },
+        {
+          "path": "src/components/ui/feedback/Toast/ToastDemo.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Toast/ToastDemo.tsx"
+        },
+        {
+          "path": "src/components/ui/feedback/Toast/toast.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Toast/toast.variants.ts"
+        },
+        {
+          "path": "src/components/ui/feedback/Toast/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Toast/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "feedback",
+        "react": true
+      }
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Text tooltip shown on hover and focus around a trigger passed in the default slot.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/feedback/Tooltip/Tooltip.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Tooltip/Tooltip.astro"
+        },
+        {
+          "path": "src/components/ui/feedback/Tooltip/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Tooltip/index.ts"
+        },
+        {
+          "path": "src/components/ui/feedback/Tooltip/Tooltip.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Tooltip/Tooltip.tsx"
+        }
+      ],
+      "meta": {
+        "group": "feedback",
+        "react": true
+      }
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A loading spinner that inherits the text colour, with a screen-reader label; stops with reduced motion.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/feedback/Spinner/Spinner.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Spinner/Spinner.astro"
+        },
+        {
+          "path": "src/components/ui/feedback/Spinner/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/feedback/Spinner/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "feedback",
+        "react": false
+      }
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Modal on the native <dialog> (showModal): focus containment, Escape, backdrop click and focus return come from the browser. Title, description and a footer slot. Open it with data-dialog-open=\"id\" or window.openDialog(id).",
+      "categories": [
+        "overlay"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json",
+        "https://ui.deployvelocity.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/overlay/Dialog/Dialog.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Dialog/Dialog.astro"
+        },
+        {
+          "path": "src/components/ui/overlay/Dialog/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Dialog/index.ts"
+        },
+        {
+          "path": "src/components/ui/overlay/Dialog/Dialog.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Dialog/Dialog.tsx"
+        }
+      ],
+      "meta": {
+        "group": "overlay",
+        "react": true
+      }
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in and out from the left, right or bottom (filters, cart, menu), on the native <dialog>: focus stays inside, Escape or a backdrop click closes it. Opened by any button with data-sheet-open.",
+      "categories": [
+        "overlay"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json",
+        "https://ui.deployvelocity.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/overlay/Sheet/Sheet.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Sheet/Sheet.astro"
+        },
+        {
+          "path": "src/components/ui/overlay/Sheet/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Sheet/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "overlay",
+        "react": false
+      }
+    },
+    {
+      "name": "dropdown",
+      "type": "registry:ui",
+      "title": "Dropdown",
+      "description": "Menu of links (with icons, separators and disabled items) opened from a trigger slot. A native popover in the top layer, anchored to its button, with arrow-key navigation.",
+      "categories": [
+        "overlay"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json",
+        "https://ui.deployvelocity.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/overlay/Dropdown/Dropdown.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Dropdown/Dropdown.astro"
+        },
+        {
+          "path": "src/components/ui/overlay/Dropdown/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Dropdown/index.ts"
+        },
+        {
+          "path": "src/components/ui/overlay/Dropdown/Dropdown.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Dropdown/Dropdown.tsx"
+        }
+      ],
+      "meta": {
+        "group": "overlay",
+        "react": true
+      }
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small panel anchored to its button (details, a few actions), on the native popover attribute: Escape and outside clicks close it with no script; CSS anchor positioning keeps it beside the button.",
+      "categories": [
+        "overlay"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/overlay/Popover/Popover.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Popover/Popover.astro"
+        },
+        {
+          "path": "src/components/ui/overlay/Popover/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Popover/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "overlay",
+        "react": false
+      }
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Horizontal tabs with keyboard navigation; panels are children marked data-tab-content=\"<tab id>\".",
+      "categories": [
+        "overlay"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/overlay/Tabs/Tabs.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Tabs/Tabs.astro"
+        },
+        {
+          "path": "src/components/ui/overlay/Tabs/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Tabs/index.ts"
+        },
+        {
+          "path": "src/components/ui/overlay/Tabs/Tabs.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Tabs/Tabs.tsx"
+        }
+      ],
+      "meta": {
+        "group": "overlay",
+        "react": true
+      }
+    },
+    {
+      "name": "vertical-tabs",
+      "type": "registry:ui",
+      "title": "VerticalTabs",
+      "description": "Side-list tabs with optional descriptions and icons that turn into a dropdown or bottom sheet on mobile; panels use data-tab-content.",
+      "categories": [
+        "overlay"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/overlay/VerticalTabs/VerticalTabs.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/VerticalTabs/VerticalTabs.astro"
+        },
+        {
+          "path": "src/components/ui/overlay/VerticalTabs/VerticalTabs.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/VerticalTabs/VerticalTabs.tsx"
+        },
+        {
+          "path": "src/components/ui/overlay/VerticalTabs/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/VerticalTabs/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "overlay",
+        "react": true
+      }
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Collapsible sections built on native <details>/<summary> (works without JS), with an exclusive single-open mode.",
+      "categories": [
+        "overlay"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/overlay/Accordion/Accordion.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Accordion/Accordion.astro"
+        },
+        {
+          "path": "src/components/ui/overlay/Accordion/accordion.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Accordion/accordion.variants.ts"
+        },
+        {
+          "path": "src/components/ui/overlay/Accordion/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Accordion/index.ts"
+        },
+        {
+          "path": "src/components/ui/overlay/Accordion/Accordion.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Accordion/Accordion.tsx"
+        }
+      ],
+      "meta": {
+        "group": "overlay",
+        "react": true
+      }
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Horizontal or vertical divider line, optionally with a centered label.",
+      "categories": [
+        "layout"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/layout/Separator/Separator.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/layout/Separator/Separator.astro"
+        },
+        {
+          "path": "src/components/ui/layout/Separator/separator.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/layout/Separator/separator.variants.ts"
+        },
+        {
+          "path": "src/components/ui/layout/Separator/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/layout/Separator/index.ts"
+        },
+        {
+          "path": "src/components/ui/layout/Separator/Separator.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/layout/Separator/Separator.tsx"
+        }
+      ],
+      "meta": {
+        "group": "layout",
+        "react": true
+      }
+    },
+    {
+      "name": "icon",
+      "type": "registry:ui",
+      "title": "Icon",
+      "description": "Inline SVG icon: any Lucide icon by its kebab-case name (lucide.dev/icons), drawn at build time, plus a few brand marks, sized by preset.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "lucide",
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/primitives/Icon/Icon.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/primitives/Icon/Icon.astro"
+        },
+        {
+          "path": "src/components/ui/primitives/Icon/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/primitives/Icon/index.ts"
+        },
+        {
+          "path": "src/components/ui/primitives/Icon/Icon.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/primitives/Icon/Icon.tsx"
+        },
+        {
+          "path": "src/components/ui/primitives/Icon/brand-icons.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/primitives/Icon/brand-icons.ts"
+        }
+      ],
+      "meta": {
+        "group": "primitives",
+        "react": true
+      }
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "CodeBlock",
+      "description": "Static code display with a window header, optional filename, line numbers and a copy button.",
+      "categories": [
+        "content"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/content/CodeBlock/CodeBlock.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/content/CodeBlock/CodeBlock.astro"
+        },
+        {
+          "path": "src/components/ui/content/CodeBlock/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/content/CodeBlock/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "content",
+        "react": false
+      }
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A keyboard key, or a combination such as ⌘ K from a keys array.",
+      "categories": [
+        "content"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/content/Kbd/Kbd.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/content/Kbd/Kbd.astro"
+        },
+        {
+          "path": "src/components/ui/content/Kbd/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/content/Kbd/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "content",
+        "react": false
+      }
+    },
+    {
+      "name": "npm-copy-button",
+      "type": "registry:ui",
+      "title": "NpmCopyButton",
+      "description": "Button that shows a shell command and copies it to the clipboard, with \"copied\" feedback.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro"
+        },
+        {
+          "path": "src/components/ui/marketing/NpmCopyButton/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/marketing/NpmCopyButton/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "marketing",
+        "react": false
+      }
+    },
+    {
+      "name": "social-proof",
+      "type": "registry:ui",
+      "title": "SocialProof",
+      "description": "Row of overlapping avatar circles (images or placeholders) next to a short trust line.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/marketing/SocialProof/SocialProof.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/marketing/SocialProof/SocialProof.astro"
+        },
+        {
+          "path": "src/components/ui/marketing/SocialProof/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/marketing/SocialProof/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "marketing",
+        "react": false
+      }
+    },
+    {
+      "name": "terminal-demo",
+      "type": "registry:ui",
+      "title": "TerminalDemo",
+      "description": "React island that animates a terminal replaying the create-velocity-astro CLI prompts. Takes no props.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/marketing/TerminalDemo/TerminalDemo.tsx",
+          "type": "registry:component",
+          "target": "src/components/ui/marketing/TerminalDemo/TerminalDemo.tsx"
+        },
+        {
+          "path": "src/components/ui/marketing/TerminalDemo/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/marketing/TerminalDemo/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "marketing",
+        "react": true
+      }
+    },
+    {
+      "name": "video-embed",
+      "type": "registry:ui",
+      "title": "VideoEmbed",
+      "description": "A YouTube or Vimeo video that loads only on play: until then a poster and no third-party request or cookies (youtube-nocookie, Vimeo dnt).",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/marketing/VideoEmbed/VideoEmbed.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/marketing/VideoEmbed/VideoEmbed.astro"
+        },
+        {
+          "path": "src/components/ui/marketing/VideoEmbed/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/marketing/VideoEmbed/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "marketing",
+        "react": false
+      }
+    },
+    {
+      "name": "announcement-bar",
+      "type": "registry:ui",
+      "title": "AnnouncementBar",
+      "description": "A strip above the header for a launch or notice: message, optional link and close button; a dismissed bar stays closed per id.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro"
+        },
+        {
+          "path": "src/components/ui/marketing/AnnouncementBar/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/marketing/AnnouncementBar/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "marketing",
+        "react": false
+      }
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "FormField",
+      "description": "Label, hint, error and required marker around a custom control passed in the input slot.",
+      "categories": [
+        "patterns"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/FormField.astro",
+          "type": "registry:component",
+          "target": "src/components/patterns/FormField.astro"
+        }
+      ],
+      "meta": {
+        "group": "patterns",
+        "react": false
+      }
+    },
+    {
+      "name": "search-input",
+      "type": "registry:ui",
+      "title": "SearchInput",
+      "description": "Search field (type=\"search\") built from Input with a leading search icon; used by the Pagefind search page.",
+      "categories": [
+        "patterns"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/SearchInput.astro",
+          "type": "registry:component",
+          "target": "src/components/patterns/SearchInput.astro"
+        }
+      ],
+      "meta": {
+        "group": "patterns",
+        "react": false
+      }
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "PasswordInput",
+      "description": "Password field built from Input with a show/hide toggle button.",
+      "categories": [
+        "patterns"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/input.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/PasswordInput.astro",
+          "type": "registry:component",
+          "target": "src/components/patterns/PasswordInput.astro"
+        }
+      ],
+      "meta": {
+        "group": "patterns",
+        "react": false
+      }
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "StatCard",
+      "description": "Metric card with label, value, optional icon and an up/down/neutral trend line.",
+      "categories": [
+        "patterns"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/card.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/StatCard.astro",
+          "type": "registry:component",
+          "target": "src/components/patterns/StatCard.astro"
+        }
+      ],
+      "meta": {
+        "group": "patterns",
+        "react": false
+      }
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "EmptyState",
+      "description": "Centered placeholder for empty lists or results: icon, title, description and an optional action button or slot.",
+      "categories": [
+        "patterns"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json",
+        "https://ui.deployvelocity.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/EmptyState.astro",
+          "type": "registry:component",
+          "target": "src/components/patterns/EmptyState.astro"
+        }
+      ],
+      "meta": {
+        "group": "patterns",
+        "react": false
+      }
+    },
+    {
+      "name": "hero",
+      "type": "registry:ui",
+      "title": "Hero",
+      "description": "Page-opening hero section, centered or split, with badge, title, description, actions and aside slots plus optional grid and blob backgrounds.",
+      "categories": [
+        "hero"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/badge.json",
+        "https://ui.deployvelocity.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/hero/Hero.astro",
+          "type": "registry:component",
+          "target": "src/components/hero/Hero.astro"
+        },
+        {
+          "path": "src/components/hero/hero.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/hero/hero.variants.ts"
+        },
+        {
+          "path": "src/components/hero/index.ts",
+          "type": "registry:component",
+          "target": "src/components/hero/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "hero",
+        "react": false
+      }
+    },
+    {
+      "name": "section",
+      "type": "registry:ui",
+      "title": "Section",
+      "description": "Page section with standard spacing and width, an optional eyebrow/title/lead heading block, action slot, and tone (default, secondary, invert, brand), width and pad. A thin wrapper over blocks/Band.",
+      "categories": [
+        "patterns"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/band.json",
+        "https://ui.deployvelocity.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/Section.astro",
+          "type": "registry:component",
+          "target": "src/components/patterns/Section.astro"
+        }
+      ],
+      "meta": {
+        "group": "patterns",
+        "react": false
+      }
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "PageHeader",
+      "description": "Opening band for inner pages with eyebrow, title and lead; holds the page's only <h1>.",
+      "categories": [
+        "patterns"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/PageHeader.astro",
+          "type": "registry:component",
+          "target": "src/components/patterns/PageHeader.astro"
+        }
+      ],
+      "meta": {
+        "group": "patterns",
+        "react": false
+      }
+    },
+    {
+      "name": "media-slot",
+      "type": "registry:ui",
+      "title": "MediaSlot",
+      "description": "Optimized image from src/assets/photos/<photo> at a fixed aspect ratio, or a labelled placeholder until the photo exists.",
+      "categories": [
+        "patterns"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/MediaSlot.astro",
+          "type": "registry:component",
+          "target": "src/components/patterns/MediaSlot.astro"
+        }
+      ],
+      "meta": {
+        "group": "patterns",
+        "react": false
+      }
+    },
+    {
+      "name": "band",
+      "type": "registry:ui",
+      "title": "Band",
+      "description": "Page band with tone (default, secondary, invert, brand), width (default, wide, narrow), padding, an optional eyebrow/title/lead heading and a background slot for a photo or texture layer. Every section renders one.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/Band.astro",
+          "type": "registry:component",
+          "target": "src/components/blocks/Band.astro"
+        },
+        {
+          "path": "src/components/blocks/band.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/blocks/band.variants.ts"
+        }
+      ],
+      "meta": {
+        "group": "sections",
+        "react": false
+      }
+    },
+    {
+      "name": "page-hero",
+      "type": "registry:ui",
+      "title": "PageHero",
+      "description": "Opening band for inner pages: the page's only <h1>, eyebrow, lead, tone, size, and slots for breadcrumbs, content after the title and a wide-screen aside.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/band.json",
+        "https://ui.deployvelocity.com/r/breadcrumb.json",
+        "https://ui.deployvelocity.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/PageHero.astro",
+          "type": "registry:component",
+          "target": "src/components/blocks/PageHero.astro"
+        }
+      ],
+      "meta": {
+        "group": "sections",
+        "react": false
+      }
+    },
+    {
+      "name": "cta-band",
+      "type": "registry:ui",
+      "title": "CtaBand",
+      "description": "Closing call-to-action panel with a heading, lead and your buttons, on a brand, invert or secondary tone.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/band.json",
+        "https://ui.deployvelocity.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/CtaBand.astro",
+          "type": "registry:component",
+          "target": "src/components/blocks/CtaBand.astro"
+        }
+      ],
+      "meta": {
+        "group": "sections",
+        "react": false
+      }
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Numbered how-it-works steps in columns or a list, in its own band or bare inside another layout.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/band.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/Steps.astro",
+          "type": "registry:component",
+          "target": "src/components/blocks/Steps.astro"
+        }
+      ],
+      "meta": {
+        "group": "sections",
+        "react": false
+      }
+    },
+    {
+      "name": "testimonials",
+      "type": "registry:ui",
+      "title": "Testimonials",
+      "description": "Customer quotes in a grid of cards with name, role, optional avatar and star rating.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/band.json",
+        "https://ui.deployvelocity.com/r/card.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/Testimonials.astro",
+          "type": "registry:component",
+          "target": "src/components/blocks/Testimonials.astro"
+        }
+      ],
+      "meta": {
+        "group": "sections",
+        "react": false
+      }
+    },
+    {
+      "name": "hours",
+      "type": "registry:ui",
+      "title": "Hours",
+      "description": "Opening hours table (days as row headers, times in tabular figures) with an optional note and per-row data attributes for a \"today\" highlight; in its own band or bare inside another layout.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/band.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/Hours.astro",
+          "type": "registry:component",
+          "target": "src/components/blocks/Hours.astro"
+        }
+      ],
+      "meta": {
+        "group": "sections",
+        "react": false
+      }
+    },
+    {
+      "name": "feature-grid",
+      "type": "registry:ui",
+      "title": "FeatureGrid",
+      "description": "Features in a 2, 3 or 4 column grid: icon, title and a line or two each, open or on cards; in its own band or bare.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/band.json",
+        "https://ui.deployvelocity.com/r/card.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/FeatureGrid.astro",
+          "type": "registry:component",
+          "target": "src/components/blocks/FeatureGrid.astro"
+        }
+      ],
+      "meta": {
+        "group": "sections",
+        "react": false
+      }
+    },
+    {
+      "name": "feature-split",
+      "type": "registry:ui",
+      "title": "FeatureSplit",
+      "description": "One feature beside a picture: eyebrow, title, lead, checked points and buttons, with a MediaSlot or your own media; reverse alternates sides.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/band.json",
+        "https://ui.deployvelocity.com/r/media-slot.json",
+        "https://ui.deployvelocity.com/r/icon.json",
+        "https://ui.deployvelocity.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/FeatureSplit.astro",
+          "type": "registry:component",
+          "target": "src/components/blocks/FeatureSplit.astro"
+        }
+      ],
+      "meta": {
+        "group": "sections",
+        "react": false
+      }
+    },
+    {
+      "name": "pricing",
+      "type": "registry:ui",
+      "title": "Pricing",
+      "description": "Plans side by side: name, price, description, included features and a button, with one plan highlighted and an optional badge.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/band.json",
+        "https://ui.deployvelocity.com/r/badge.json",
+        "https://ui.deployvelocity.com/r/card.json",
+        "https://ui.deployvelocity.com/r/button.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/Pricing.astro",
+          "type": "registry:component",
+          "target": "src/components/blocks/Pricing.astro"
+        }
+      ],
+      "meta": {
+        "group": "sections",
+        "react": false
+      }
+    },
+    {
+      "name": "logo-cloud",
+      "type": "registry:ui",
+      "title": "LogoCloud",
+      "description": "A row of customer or partner logos under a short label, muted until hovered; imported images or public/ paths.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/band.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/LogoCloud.astro",
+          "type": "registry:component",
+          "target": "src/components/blocks/LogoCloud.astro"
+        }
+      ],
+      "meta": {
+        "group": "sections",
+        "react": false
+      }
+    },
+    {
+      "name": "stats-band",
+      "type": "registry:ui",
+      "title": "StatsBand",
+      "description": "A band of headline numbers, set large over their labels or as StatCards with icons and trends.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/band.json",
+        "https://ui.deployvelocity.com/r/stat-card.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/StatsBand.astro",
+          "type": "registry:component",
+          "target": "src/components/blocks/StatsBand.astro"
+        }
+      ],
+      "meta": {
+        "group": "sections",
+        "react": false
+      }
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Dated events down a line (history, milestones): date, title and an optional line each; in its own band or bare.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/band.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/Timeline.astro",
+          "type": "registry:component",
+          "target": "src/components/blocks/Timeline.astro"
+        }
+      ],
+      "meta": {
+        "group": "sections",
+        "react": false
+      }
+    },
+    {
+      "name": "team",
+      "type": "registry:ui",
+      "title": "Team",
+      "description": "People in a grid: portrait (MediaSlot or placeholder), name, role, an optional line and icon links.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/band.json",
+        "https://ui.deployvelocity.com/r/media-slot.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/Team.astro",
+          "type": "registry:component",
+          "target": "src/components/blocks/Team.astro"
+        }
+      ],
+      "meta": {
+        "group": "sections",
+        "react": false
+      }
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Trail of links to the current page (aria-current=\"page\"), chevron or slash separators, optional icons, and maxItems to fold a long middle into an ellipsis.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/navigation/Breadcrumb/Breadcrumb.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/navigation/Breadcrumb/Breadcrumb.astro"
+        },
+        {
+          "path": "src/components/ui/navigation/Breadcrumb/breadcrumb.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/navigation/Breadcrumb/breadcrumb.variants.ts"
+        },
+        {
+          "path": "src/components/ui/navigation/Breadcrumb/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/navigation/Breadcrumb/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "navigation",
+        "react": false
+      }
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "NavigationMenu",
+      "description": "Main links where some open a panel of links with icons and descriptions (one or two columns, optional footer link). Native popovers anchored to their buttons; opens on hover with a mouse, arrow keys along the bar and through a panel.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/navigation/NavigationMenu/NavigationMenu.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/navigation/NavigationMenu/NavigationMenu.astro"
+        },
+        {
+          "path": "src/components/ui/navigation/NavigationMenu/navigation-menu.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/navigation/NavigationMenu/navigation-menu.variants.ts"
+        },
+        {
+          "path": "src/components/ui/navigation/NavigationMenu/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/navigation/NavigationMenu/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "navigation",
+        "react": false
+      }
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "ThemeToggle",
+      "description": "Light/dark switch that follows the site default until pressed, remembers the choice in localStorage and keeps every open tab in step.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/navigation/ThemeToggle/ThemeToggle.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/navigation/ThemeToggle/ThemeToggle.astro"
+        },
+        {
+          "path": "src/components/ui/navigation/ThemeToggle/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/navigation/ThemeToggle/index.ts"
+        },
+        {
+          "path": "src/components/layout/ThemeToggle.astro",
+          "type": "registry:component",
+          "target": "src/components/layout/ThemeToggle.astro"
+        }
+      ],
+      "meta": {
+        "group": "navigation",
+        "react": false
+      }
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "The label of a form control in the type every Velocity field uses, with a required asterisk hidden from screen readers.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/Label/Label.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Label/Label.astro"
+        },
+        {
+          "path": "src/components/ui/form/Label/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Label/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": false
+      }
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Native range input with label, live value (prefix/suffix, also read to screen readers), marks under the track and a brand-coloured fill. Submits with a form, full keyboard support.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/Slider/Slider.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Slider/Slider.astro"
+        },
+        {
+          "path": "src/components/ui/form/Slider/slider.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Slider/slider.variants.ts"
+        },
+        {
+          "path": "src/components/ui/form/Slider/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Slider/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": false
+      }
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable select: type to narrow a long list, arrow keys and Enter to pick, Escape to close then clear. ARIA combobox pattern; submits the chosen value, works with required and form reset.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json",
+        "https://ui.deployvelocity.com/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/Combobox/Combobox.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Combobox/Combobox.astro"
+        },
+        {
+          "path": "src/components/ui/form/Combobox/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Combobox/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": false
+      }
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed (aria-pressed), with icon, icon-only and outline variants; fires velocity:toggle and can send a value with a form while pressed.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/Toggle/Toggle.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Toggle/Toggle.astro"
+        },
+        {
+          "path": "src/components/ui/form/Toggle/toggle.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Toggle/toggle.variants.ts"
+        },
+        {
+          "path": "src/components/ui/form/Toggle/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/Toggle/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": false
+      }
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "ButtonGroup",
+      "description": "Joins related buttons into one bar (horizontal or vertical): shared borders merge, inner corners square, role=\"group\" with a label.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/ButtonGroup/ButtonGroup.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/ButtonGroup/ButtonGroup.astro"
+        },
+        {
+          "path": "src/components/ui/form/ButtonGroup/button-group.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/ButtonGroup/button-group.variants.ts"
+        },
+        {
+          "path": "src/components/ui/form/ButtonGroup/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/ButtonGroup/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": false
+      }
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "InputGroup",
+      "description": "An input with fixed text (prefix/suffix, read by screen readers), a leading icon, or a button in its start/end slots, inside one border and focus ring.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json",
+        "https://ui.deployvelocity.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/InputGroup/InputGroup.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/InputGroup/InputGroup.astro"
+        },
+        {
+          "path": "src/components/ui/form/InputGroup/input-group.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/InputGroup/input-group.variants.ts"
+        },
+        {
+          "path": "src/components/ui/form/InputGroup/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/InputGroup/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": false
+      }
+    },
+    {
+      "name": "checkbox-group",
+      "type": "registry:ui",
+      "title": "CheckboxGroup",
+      "description": "Several checkboxes under one question in a fieldset with a legend, in a list, a row or columns; required means at least one, enforced by the browser.",
+      "categories": [
+        "form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/checkbox.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form/CheckboxGroup/CheckboxGroup.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/form/CheckboxGroup/CheckboxGroup.astro"
+        },
+        {
+          "path": "src/components/ui/form/CheckboxGroup/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/form/CheckboxGroup/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "form",
+        "react": false
+      }
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "AlertDialog",
+      "description": "Asks before something that cannot be undone: role=\"alertdialog\", closed only by its buttons or Escape, Cancel focused first; confirms by closing with returnValue \"confirm\" or by posting to an action.",
+      "categories": [
+        "overlay"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/dialog.json",
+        "https://ui.deployvelocity.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/overlay/AlertDialog/AlertDialog.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/AlertDialog/AlertDialog.astro"
+        },
+        {
+          "path": "src/components/ui/overlay/AlertDialog/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/AlertDialog/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "overlay",
+        "react": false
+      }
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "HoverCard",
+      "description": "Preview card that opens while a link is hovered or focused (after a pause), stays while the pointer moves onto it, closes on Escape. A manual popover anchored to the link.",
+      "categories": [
+        "overlay"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/overlay/HoverCard/HoverCard.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/HoverCard/HoverCard.astro"
+        },
+        {
+          "path": "src/components/ui/overlay/HoverCard/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/HoverCard/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "overlay",
+        "react": false
+      }
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "ScrollArea",
+      "description": "A box that scrolls on its own with thin themed scrollbars, CSS-only edge fades where more content waits, and keyboard scrolling (a focusable, labelled region).",
+      "categories": [
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/layout/ScrollArea/ScrollArea.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/layout/ScrollArea/ScrollArea.astro"
+        },
+        {
+          "path": "src/components/ui/layout/ScrollArea/scroll-area.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/layout/ScrollArea/scroll-area.variants.ts"
+        },
+        {
+          "path": "src/components/ui/layout/ScrollArea/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/layout/ScrollArea/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "layout",
+        "react": false
+      }
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "AspectRatio",
+      "description": "Keeps a box at a fixed shape (16/9, 1, 4/3…) at any width; images and videos inside are cropped to cover, and the page does not jump as they load.",
+      "categories": [
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/layout/AspectRatio/AspectRatio.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/layout/AspectRatio/AspectRatio.astro"
+        },
+        {
+          "path": "src/components/ui/layout/AspectRatio/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/layout/AspectRatio/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "layout",
+        "react": false
+      }
+    },
+    {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Long-form text from Markdown, MDX or a CMS rich-text field in the theme type (display headings, brand links, tinted inline code, dark mode), in three sizes.",
+      "categories": [
+        "content"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.deployvelocity.com/r/init.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/content/Prose/Prose.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/content/Prose/Prose.astro"
+        },
+        {
+          "path": "src/components/ui/content/Prose/prose.variants.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/content/Prose/prose.variants.ts"
+        },
+        {
+          "path": "src/components/ui/content/Prose/index.ts",
+          "type": "registry:component",
+          "target": "src/components/ui/content/Prose/index.ts"
+        }
+      ],
+      "meta": {
+        "group": "content",
+        "react": false
+      }
+    }
+  ]
+}

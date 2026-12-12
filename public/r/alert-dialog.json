@@ -1,0 +1,104 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog",
+  "type": "registry:ui",
+  "title": "AlertDialog",
+  "description": "Asks before something that cannot be undone: role=\"alertdialog\", closed only by its buttons or Escape, Cancel focused first; confirms by closing with returnValue \"confirm\" or by posting to an action.",
+  "categories": [
+    "overlay"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/dialog.json",
+    "https://ui.deployvelocity.com/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/overlay/AlertDialog/AlertDialog.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/overlay/AlertDialog/AlertDialog.astro",
+      "content": "---\n/**\n * Asks before something that can't be undone, such as deleting an account.\n * A Dialog with role=\"alertdialog\" that only its buttons close: Escape cancels,\n * a click outside does nothing, and Cancel has focus first so Enter is safe.\n *\n * The confirm button submits the dialog's own form (method=\"dialog\"), so the\n * dialog closes with returnValue \"confirm\"; listen for its `close` event. To\n * post to the server instead, pass `action` and the confirm button submits\n * there, with any fields you put in the default slot.\n *\n *   <Button variant=\"destructive\" data-dialog-open=\"delete-site\">Delete site</Button>\n *   <AlertDialog id=\"delete-site\" title=\"Delete this site?\"\n *     description=\"Its pages, posts and images are removed for good.\"\n *     confirmLabel=\"Delete site\" cancelLabel=\"Keep it\" />\n */\nimport Dialog from '../Dialog/Dialog.astro';\nimport Button from '../../form/Button/Button.astro';\nimport type { ButtonVariants } from '../../form/Button/button.variants';\n\ninterface Props {\n  id: string;\n  title: string;\n  description?: string;\n  confirmLabel: string;\n  cancelLabel: string;\n  /** destructive (default) for a loss, primary or brand for anything else */\n  confirmVariant?: NonNullable<ButtonVariants['variant']>;\n  /** Post the confirmation to this address instead of just closing */\n  action?: string;\n  method?: 'post' | 'get';\n  size?: 'sm' | 'md';\n  class?: string;\n}\n\nconst {\n  id,\n  title,\n  description,\n  confirmLabel,\n  cancelLabel,\n  confirmVariant = 'destructive',\n  action,\n  method = 'post',\n  size = 'sm',\n  class: className,\n} = Astro.props;\n---\n\n<Dialog id={id} title={title} description={description} size={size} closedby=\"closerequest\" alert hideClose class={className}>\n  <form method={action ? method : 'dialog'} action={action} data-alert-dialog-form>\n    <slot />\n    <div class=\"flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end\">\n      <Button type=\"button\" variant=\"outline\" data-dialog-close={id} autofocus>{cancelLabel}</Button>\n      <Button type=\"submit\" variant={confirmVariant} value=\"confirm\">{confirmLabel}</Button>\n    </div>\n  </form>\n</Dialog>\n"
+    },
+    {
+      "path": "src/components/ui/overlay/AlertDialog/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/overlay/AlertDialog/index.ts",
+      "content": "export { default } from './AlertDialog.astro';\n"
+    }
+  ],
+  "docs": "---\nimport AlertDialog from '@/components/ui/overlay/AlertDialog/AlertDialog.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Button variant=\"destructive\" data-dialog-open=\"delete-site\">Delete site</Button>\n<AlertDialog id=\"delete-site\" title=\"Delete this site?\" description=\"Its pages and images are removed for good.\"\n  confirmLabel=\"Delete site\" cancelLabel=\"Keep it\" />",
+  "meta": {
+    "group": "overlay",
+    "react": false,
+    "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "confirmLabel",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "cancelLabel",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "confirmVariant",
+        "type": "NonNullable<ButtonVariants['variant']>",
+        "required": false,
+        "doc": "destructive (default) for a loss, primary or brand for anything else",
+        "default": "'destructive'"
+      },
+      {
+        "name": "action",
+        "type": "string",
+        "required": false,
+        "doc": "Post the confirmation to this address instead of just closing"
+      },
+      {
+        "name": "method",
+        "type": "'post' | 'get'",
+        "required": false,
+        "doc": "",
+        "default": "'post'"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md'",
+        "required": false,
+        "doc": "",
+        "default": "'sm'"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Dialog for anything that is not a yes-or-no question about a risky step."
+    ]
+  }
+}

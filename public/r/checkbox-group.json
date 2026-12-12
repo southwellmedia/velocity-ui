@@ -1,0 +1,106 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-group",
+  "type": "registry:ui",
+  "title": "CheckboxGroup",
+  "description": "Several checkboxes under one question in a fieldset with a legend, in a list, a row or columns; required means at least one, enforced by the browser.",
+  "categories": [
+    "form"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/checkbox.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form/CheckboxGroup/CheckboxGroup.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/form/CheckboxGroup/CheckboxGroup.astro",
+      "content": "---\n/**\n * Several choices under one question, any number of which can be ticked:\n * services wanted, days available, topics to follow. A fieldset with a legend,\n * so screen readers name the group, and every box sends its value under `name`.\n *\n * Mark `required` to ask for at least one tick: the first box carries the\n * browser's message until one is ticked, and the form won't send without it.\n *\n *   <CheckboxGroup name=\"services\" label=\"What do you need?\" required\n *     options={[{ value: 'design', label: 'Design' }, { value: 'build', label: 'Build', description: 'Astro and Tailwind' }]} />\n */\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { generateId } from '@/lib/velocity-ui/utils';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport Checkbox from '../Checkbox/Checkbox.astro';\n\ninterface Option {\n  value: string;\n  label: string;\n  description?: string;\n  disabled?: boolean;\n}\n\ninterface Props {\n  name: string;\n  label: string;\n  options: Option[];\n  /** Values ticked to start */\n  value?: string[];\n  hint?: string;\n  error?: string;\n  required?: boolean;\n  orientation?: 'vertical' | 'horizontal';\n  /** Lay the options out in columns from this width up */\n  columns?: 1 | 2 | 3;\n  class?: string;\n}\n\nconst {\n  name,\n  label,\n  options,\n  value = [],\n  hint,\n  error,\n  required = false,\n  orientation = 'vertical',\n  columns = 1,\n  class: className,\n} = Astro.props;\n\nconst t = useTranslations(getLocale(Astro));\nconst groupId = generateId('checkbox-group');\nconst describedBy = error ? `${groupId}-error` : hint ? `${groupId}-hint` : undefined;\nconst layout =\n  orientation === 'horizontal'\n    ? 'flex flex-wrap gap-x-6 gap-y-3'\n    : cn('grid gap-3', columns === 2 && 'sm:grid-cols-2', columns === 3 && 'sm:grid-cols-3');\n---\n\n<fieldset\n  class={cn('space-y-3', className)}\n  aria-describedby={describedBy}\n  aria-invalid={error ? 'true' : undefined}\n  data-checkbox-group={required ? 'required' : undefined}\n  data-required-message={required ? t('form.validation.required') : undefined}\n>\n  <legend class=\"text-foreground mb-3 text-sm font-medium\">\n    {label}\n    {required && <span class=\"text-destructive ml-0.5\" aria-hidden=\"true\">*</span>}\n  </legend>\n  <div class={layout}>\n    {\n      options.map((option) => (\n        <Checkbox\n          name={name}\n          value={option.value}\n          label={option.label}\n          description={option.description}\n          disabled={option.disabled}\n          checked={value.includes(option.value)}\n        />\n      ))\n    }\n  </div>\n  {error && <p id={`${groupId}-error`} class=\"text-destructive text-sm\">{error}</p>}\n  {hint && !error && <p id={`${groupId}-hint`} class=\"text-muted-foreground text-sm\">{hint}</p>}\n</fieldset>\n\n<script>\n  // \"At least one\": the first box holds a custom validity message until any\n  // box in the group is ticked, so the browser blocks the form and says why.\n  function check(group: HTMLFieldSetElement) {\n    // Disabled boxes are never submitted or validated, so only enabled ones count.\n    const boxes = Array.from(group.querySelectorAll<HTMLInputElement>('input[type=\"checkbox\"]'));\n    const enabled = boxes.filter((box) => !box.disabled);\n    const ticked = enabled.some((box) => box.checked);\n    boxes.forEach((box) => box.setCustomValidity(!ticked && box === enabled[0] ? (group.dataset.requiredMessage ?? '') : ''));\n  }\n\n  function initCheckboxGroups() {\n    document.querySelectorAll<HTMLFieldSetElement>('fieldset[data-checkbox-group=\"required\"]').forEach((group) => {\n      if (group.dataset.checkboxGroupInit) return;\n      group.dataset.checkboxGroupInit = 'true';\n      group.addEventListener('change', () => check(group));\n      group.closest('form')?.addEventListener('reset', () => requestAnimationFrame(() => check(group)));\n      check(group);\n    });\n  }\n\n  initCheckboxGroups();\n  document.addEventListener('astro:after-swap', initCheckboxGroups);\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/form/CheckboxGroup/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/CheckboxGroup/index.ts",
+      "content": "export { default } from './CheckboxGroup.astro';\n"
+    }
+  ],
+  "docs": "---\nimport CheckboxGroup from '@/components/ui/form/CheckboxGroup/CheckboxGroup.astro';\n---\n\n<CheckboxGroup name=\"services\" label=\"What do you need?\" required columns={2}\n  options={[{ value: 'design', label: 'Design' }, { value: 'build', label: 'Build' }, { value: 'seo', label: 'SEO' }]} />",
+  "meta": {
+    "group": "form",
+    "react": false,
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "options",
+        "type": "Option[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "type": "string[]",
+        "required": false,
+        "doc": "Values ticked to start",
+        "default": "[]"
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": false,
+        "doc": "",
+        "default": "false"
+      },
+      {
+        "name": "orientation",
+        "type": "'vertical' | 'horizontal'",
+        "required": false,
+        "doc": "",
+        "default": "'vertical'"
+      },
+      {
+        "name": "columns",
+        "type": "1 | 2 | 3",
+        "required": false,
+        "doc": "Lay the options out in columns from this width up",
+        "default": "1"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [
+      "interface Option {\n  value: string;\n  label: string;\n  description?: string;\n  disabled?: boolean;\n}"
+    ],
+    "tips": [
+      "Use Radio buttons or ToggleGroup when only one answer is allowed."
+    ]
+  }
+}

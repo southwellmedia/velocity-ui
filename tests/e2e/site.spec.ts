@@ -9,6 +9,7 @@ const names = (data.components as { name: string }[]).map((c) => c.name);
 /** Every preview: each component's registry example, then its hand-written examples. */
 const previews = [
   ...names,
+  ...(data.components as { name: string; sizes?: string[] }[]).flatMap((c) => (c.sizes ?? []).map((size) => `${c.name}/size-${size}`)),
   ...readdirSync('src/examples').flatMap((component) =>
     readdirSync(`src/examples/${component}`)
       .filter((file) => file.endsWith('.astro'))
@@ -64,10 +65,10 @@ test('a preview fits its frame, changes width and follows the theme', async ({ p
 test('an install command copies', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/components/button/');
-  const panel = page.locator('[data-code]').filter({ hasText: 'r/button.json' });
+  const panel = page.locator('[data-code]').filter({ hasText: '@velocity-astro/ui add button' });
   await panel.locator('[data-copy]').click();
   await expect(panel.locator('[data-copy]')).toHaveAttribute('aria-label', 'Copied');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('/r/button.json');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('npx @velocity-astro/ui add button');
 });
 
 test('the side column leads to every component', async ({ page }) => {
@@ -80,6 +81,24 @@ test('the Code tab shows the example source', async ({ page }) => {
   const preview = page.locator('[data-preview]').first();
   await preview.getByRole('button', { name: 'Code', exact: true }).click();
   await expect(preview.getByRole('button', { name: 'Code', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(preview.locator('[data-code]')).toBeVisible();
-  await expect(preview.locator('[data-code]')).toContainText('Button');
+  const code = preview.locator('[data-code-size]:not([hidden]) [data-code]');
+  await expect(code).toBeVisible();
+  await expect(code).toContainText('Button');
+});
+
+test('the size switch shows the component at each size, code too', async ({ page }) => {
+  await page.goto('/components/button/');
+  const preview = page.locator('[data-preview]').first();
+  await expect(preview.getByRole('button', { name: 'Size md' })).toHaveAttribute('aria-pressed', 'true');
+  await preview.getByRole('button', { name: 'Size lg' }).click();
+  await expect(preview.locator('[data-preview-frame]')).toHaveAttribute('src', '/preview/button/size-lg/');
+  await preview.getByRole('button', { name: 'Code', exact: true }).click();
+  await expect(preview.locator('[data-code-size="lg"]')).toContainText('size="lg"');
+});
+
+test('the side column shows the page you are on', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto('/components/hero/');
+  const active = page.locator('[data-docs-nav] [aria-current="page"]');
+  await expect(active).toBeInViewport();
 });

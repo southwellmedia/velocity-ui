@@ -1,0 +1,74 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logo-cloud",
+  "type": "registry:ui",
+  "title": "LogoCloud",
+  "description": "A row of customer or partner logos under a short label, muted until hovered; imported images or public/ paths.",
+  "categories": [
+    "sections"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/band.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/LogoCloud.astro",
+      "type": "registry:component",
+      "target": "src/components/blocks/LogoCloud.astro",
+      "content": "---\n/**\n * A row of customer or partner logos under a short label. Logos are images:\n * an imported file (optimised by Astro) or a path in public/. They are muted\n * until hovered, and each logo's `name` is its alt text.\n */\nimport type { ImageMetadata } from 'astro';\nimport { Image } from 'astro:assets';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Band from './Band.astro';\nimport type { BandTone } from './band.variants';\n\ninterface Logo {\n  name: string;\n  src: ImageMetadata | string;\n  href?: string;\n}\n\ninterface Props {\n  logos: Logo[];\n  /** A short line above the logos, e.g. \"Trusted by teams at\" */\n  label?: string;\n  tone?: BandTone;\n  /** Show logos in full colour instead of muted grey */\n  color?: boolean;\n  id?: string;\n  class?: string;\n}\n\nconst { logos, label, tone = 'default', color = false, id, class: className } = Astro.props;\nconst logoClass = cn(\n  'h-8 w-auto max-w-[9rem] object-contain transition-[filter,opacity] duration-200',\n  !color && 'opacity-60 grayscale hover:opacity-100 hover:grayscale-0'\n);\n---\n\n<Band id={id} tone={tone} pad=\"sm\" class={className}>\n  {label && <p class=\"text-foreground-muted mb-8 text-center text-sm font-medium\">{label}</p>}\n  <ul class=\"flex flex-wrap items-center justify-center gap-x-12 gap-y-8\">\n    {\n      logos.map((logo) => {\n        const img =\n          typeof logo.src === 'string' ? (\n            <img src={logo.src} alt={logo.name} class={logoClass} loading=\"lazy\" decoding=\"async\" />\n          ) : (\n            <Image src={logo.src} alt={logo.name} class={logoClass} height={64} />\n          );\n        return <li>{logo.href ? <a href={logo.href}>{img}</a> : img}</li>;\n      })\n    }\n  </ul>\n</Band>\n"
+    }
+  ],
+  "docs": "---\nimport LogoCloud from '@/components/blocks/LogoCloud.astro';\nimport acme from '@/assets/logos/acme.svg';\n---\n\n<LogoCloud\n  label=\"Trusted by teams at\"\n  logos={[\n    { name: 'Acme', src: acme },\n    { name: 'Globex', src: '/logos/globex.svg', href: 'https://example.com' },\n  ]}\n/>",
+  "meta": {
+    "group": "sections",
+    "react": false,
+    "props": [
+      {
+        "name": "logos",
+        "type": "Logo[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "doc": "A short line above the logos, e.g. \"Trusted by teams at\""
+      },
+      {
+        "name": "tone",
+        "type": "BandTone",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "color",
+        "type": "boolean",
+        "required": false,
+        "doc": "Show logos in full colour instead of muted grey",
+        "default": "false"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [
+      "interface Logo {\n  name: string;\n  src: ImageMetadata | string;\n  href?: string;\n}"
+    ],
+    "tips": [
+      "Use LogoCloud for \"trusted by\" logos instead of a hand-built image row."
+    ]
+  }
+}

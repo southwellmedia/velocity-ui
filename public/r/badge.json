@@ -1,0 +1,81 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Small inline label for status, tags or counts, with semantic color variants, a pill style and a pulsing dot.",
+  "categories": [
+    "data-display"
+  ],
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/data-display/Badge/Badge.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Badge/Badge.astro",
+      "content": "---\n/**\n * Badge Component\n * Displays a small status indicator or label with proper icon spacing\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { badgeVariants } from './badge.variants';\n\ninterface Props extends HTMLAttributes<'span'> {\n  variant?: 'default' | 'success' | 'warning' | 'error' | 'info' | 'brand';\n  size?: 'sm' | 'md';\n  /** Show a pulsing dot indicator */\n  pulse?: boolean;\n  /** Use pill styling (fully rounded with shadow) */\n  pill?: boolean;\n}\n\nconst { variant = 'default', size = 'md', pulse = false, pill = false, class: className, ...attrs } = Astro.props;\n---\n\n<span class={cn(badgeVariants({ variant, size, pill }), className)} {...attrs}>\n  {pulse && (\n    <span class=\"flex h-2 w-2 shrink-0 animate-pulse rounded-full bg-brand-500\" aria-hidden=\"true\" />\n  )}\n  <slot />\n</span>\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Badge/badge.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Badge/badge.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const badgeVariants = cva(\n  [\n    'inline-flex items-center font-medium border',\n    'transition-colors',\n    '[&>svg]:shrink-0 [&>svg]:h-3 [&>svg]:w-3',\n  ],\n  {\n    variants: {\n      variant: {\n        default: 'bg-secondary text-secondary-foreground border-border',\n        success:\n          'bg-[var(--success-light)] text-[var(--success-foreground)] border-[var(--success)]/20',\n        warning:\n          'bg-[var(--warning-light)] text-[var(--warning-foreground)] border-[var(--warning)]/20',\n        error:\n          'bg-[var(--error-light)] text-[var(--error-foreground)] border-[var(--error)]/20',\n        info: 'bg-[var(--info-light)] text-[var(--info-foreground)] border-[var(--info)]/20',\n        brand:\n          'bg-brand-500/10 text-brand-600 border-brand-500/20 dark:text-brand-400',\n      },\n      size: {\n        sm: 'text-[10px] px-2 py-0.5 gap-1',\n        md: 'text-xs px-2.5 py-1 gap-1.5',\n      },\n      pill: {\n        true: 'rounded-full shadow-sm',\n        false: 'rounded-md',\n      },\n    },\n    compoundVariants: [\n      { pill: true, size: 'sm', class: 'px-2.5' },\n      { pill: true, size: 'md', class: 'px-3' },\n    ],\n    defaultVariants: {\n      variant: 'default',\n      size: 'md',\n      pill: false,\n    },\n  }\n);\n\nexport type BadgeVariants = VariantProps<typeof badgeVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Badge/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Badge/index.ts",
+      "content": "export { default } from './Badge.astro';\nexport { Badge } from './Badge';\nexport { badgeVariants, type BadgeVariants } from './badge.variants';\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Badge/Badge.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Badge/Badge.tsx",
+      "content": "import { type HTMLAttributes, type Ref, type ReactNode } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { badgeVariants, type BadgeVariants } from './badge.variants';\n\ninterface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'ref'> {\n  ref?: Ref<HTMLSpanElement>;\n  variant?: BadgeVariants['variant'];\n  size?: BadgeVariants['size'];\n  pulse?: boolean;\n  pill?: boolean;\n  children?: ReactNode;\n}\n\nexport function Badge({ ref, variant = 'default', size = 'md', pulse = false, pill = false, className, children, ...rest }: BadgeProps) {\n  return (\n    <span ref={ref} className={cn(badgeVariants({ variant, size, pill }), className)} {...rest}>\n      {pulse && (\n        <span className=\"flex h-2 w-2 shrink-0 animate-pulse rounded-full bg-brand-500\" aria-hidden=\"true\" />\n      )}\n      {children}\n    </span>\n  );\n}\n\nexport default Badge;\n"
+    }
+  ],
+  "docs": "---\nimport Badge from '@/components/ui/data-display/Badge/Badge.astro';\n---\n\n<Badge variant=\"success\" size=\"sm\">Live</Badge>\n<Badge variant=\"brand\" pill pulse>New release</Badge>",
+  "meta": {
+    "group": "data-display",
+    "react": true,
+    "props": [
+      {
+        "name": "variant",
+        "type": "'default' | 'success' | 'warning' | 'error' | 'info' | 'brand'",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "pulse",
+        "type": "boolean",
+        "required": false,
+        "doc": "Show a pulsing dot indicator",
+        "default": "false"
+      },
+      {
+        "name": "pill",
+        "type": "boolean",
+        "required": false,
+        "doc": "Use pill styling (fully rounded with shadow)",
+        "default": "false"
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Badge for status and tags instead of a styled <span>; it is a <span>, so it can sit inside text."
+    ]
+  }
+}

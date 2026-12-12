@@ -1,0 +1,82 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-hero",
+  "type": "registry:ui",
+  "title": "PageHero",
+  "description": "Opening band for inner pages: the page's only <h1>, eyebrow, lead, tone, size, and slots for breadcrumbs, content after the title and a wide-screen aside.",
+  "categories": [
+    "sections"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/band.json",
+    "https://ui.deployvelocity.com/r/breadcrumb.json",
+    "https://ui.deployvelocity.com/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/PageHero.astro",
+      "type": "registry:component",
+      "target": "src/components/blocks/PageHero.astro",
+      "content": "---\n/**\n * The opening band of an inner page. Holds the page's only <h1>, with an optional\n * eyebrow and lead, a `breadcrumbs` slot above the title, the default slot after\n * it (chips, a search form, buttons) and an `aside` slot (a photo or MediaSlot)\n * beside it on wide screens.\n */\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { bandInnerVariants, bandVariants, type BandTone, type BandWidth } from './band.variants';\n\ninterface Props {\n  title: string;\n  eyebrow?: string;\n  lead?: string;\n  tone?: BandTone;\n  width?: BandWidth;\n  /** lg for pages that open with a statement (About, a landing page) */\n  size?: 'md' | 'lg';\n  class?: string;\n}\n\nconst {\n  title,\n  eyebrow,\n  lead,\n  tone = 'secondary',\n  width = 'default',\n  size = 'md',\n  class: className,\n} = Astro.props;\nconst hasAside = Astro.slots.has('aside');\nconst hasBreadcrumbs = Astro.slots.has('breadcrumbs');\nconst hasContent = Astro.slots.has('default');\n---\n\n<div\n  class={cn(\n    bandVariants({ tone, pad: 'none' }),\n    (tone === 'default' || tone === 'secondary') && 'border-border border-b',\n    size === 'lg' ? 'py-20 md:py-28' : 'py-14 md:py-20',\n    className\n  )}\n>\n  <div\n    class={cn(\n      bandInnerVariants({ width }),\n      hasAside && 'grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]'\n    )}\n  >\n    <div>\n      {hasBreadcrumbs && (\n        <div class=\"mb-6\">\n          <slot name=\"breadcrumbs\" />\n        </div>\n      )}\n      {eyebrow && (\n        <p class=\"text-primary mb-3 text-xs font-bold tracking-[0.12em] uppercase\">{eyebrow}</p>\n      )}\n      <h1\n        class={cn(\n          'font-display text-foreground max-w-3xl leading-[1.02] tracking-tight text-balance',\n          size === 'lg' ? 'text-5xl md:text-6xl' : 'text-5xl'\n        )}\n      >\n        {title}\n      </h1>\n      {lead && <p class=\"text-foreground-secondary mt-5 max-w-2xl text-lg\">{lead}</p>}\n      {hasContent && (\n        <div class=\"mt-8\">\n          <slot />\n        </div>\n      )}\n    </div>\n    {hasAside && (\n      <div class=\"hidden lg:block\">\n        <slot name=\"aside\" />\n      </div>\n    )}\n  </div>\n</div>\n"
+    }
+  ],
+  "docs": "---\nimport PageHero from '@/components/blocks/PageHero.astro';\nimport Breadcrumbs from '@/components/ui/navigation/Breadcrumb/Breadcrumb.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<PageHero eyebrow=\"Services\" title=\"Family medicine\" lead=\"Care for every age, same-week appointments.\">\n  <Breadcrumbs slot=\"breadcrumbs\" items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} />\n  <Button variant=\"brand\" size=\"lg\" href=\"/book\">Book a visit</Button>\n</PageHero>",
+  "meta": {
+    "group": "sections",
+    "react": false,
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "lead",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "tone",
+        "type": "BandTone",
+        "required": false,
+        "doc": "",
+        "default": "'secondary'"
+      },
+      {
+        "name": "width",
+        "type": "BandWidth",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "size",
+        "type": "'md' | 'lg'",
+        "required": false,
+        "doc": "lg for pages that open with a statement (About, a landing page)",
+        "default": "'md'"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use PageHero for inner pages that need breadcrumbs, buttons, a search form or an image; PageHeader is the plain version. Don't add another <h1>.",
+      "Put seo/Breadcrumbs in the breadcrumbs slot instead of building your own trail."
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group",
+  "type": "registry:ui",
+  "title": "InputGroup",
+  "description": "An input with fixed text (prefix/suffix, read by screen readers), a leading icon, or a button in its start/end slots, inside one border and focus ring.",
+  "categories": [
+    "form"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json",
+    "https://ui.deployvelocity.com/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form/InputGroup/InputGroup.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/form/InputGroup/InputGroup.astro",
+      "content": "---\n/**\n * An input with fixed text or a button attached: \"https://\" before a domain,\n * \"USD\" after a price, a Copy or Apply button at the end. The whole group\n * shows one border and one focus ring. Text add-ons are tied to the input\n * with aria-describedby, so screen readers read them too.\n *\n *   <InputGroup name=\"site\" label=\"Website\" prefix=\"https://\" placeholder=\"example.com\" />\n *   <InputGroup name=\"code\" label=\"Discount code\">\n *     <Button slot=\"end\" variant=\"secondary\" size=\"sm\">Apply</Button>\n *   </InputGroup>\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { generateId } from '@/lib/velocity-ui/utils';\nimport Icon from '../../primitives/Icon/Icon.astro';\nimport { inputGroupVariants, type InputGroupVariants } from './input-group.variants';\n\ninterface Props extends Omit<HTMLAttributes<'input'>, 'size' | 'prefix'> {\n  label?: string;\n  hint?: string;\n  error?: string;\n  /** Text shown before the input, such as \"https://\" or \"$\" */\n  prefix?: string;\n  /** Text shown after the input, such as \"USD\" or \".com\" */\n  suffix?: string;\n  /** A Lucide icon name shown before the input */\n  leadingIcon?: string;\n  size?: NonNullable<InputGroupVariants['size']>;\n}\n\nconst { label, hint, error, prefix, suffix, leadingIcon, size = 'md', class: className, id, ...attrs } = Astro.props;\nconst inputId = id || generateId('input-group');\nconst { 'aria-describedby': callerDescribedBy, ...inputAttrs } = attrs;\nconst describedBy =\n  [\n    prefix ? `${inputId}-prefix` : undefined,\n    suffix ? `${inputId}-suffix` : undefined,\n    error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined,\n    callerDescribedBy,\n  ]\n    .filter(Boolean)\n    .join(' ') || undefined;\nconst addon = 'text-foreground-muted flex shrink-0 items-center select-none';\n---\n\n<div class={cn('space-y-1.5', className)}>\n  {\n    label && (\n      <label for={inputId} class=\"text-foreground text-sm leading-none font-medium\">\n        {label}\n      </label>\n    )\n  }\n  <div class={cn(inputGroupVariants({ size }), error && 'border-destructive focus-within:ring-destructive')}>\n    {leadingIcon && <span class={addon}><Icon name={leadingIcon} size=\"sm\" /></span>}\n    {prefix && <span id={`${inputId}-prefix`} class={addon}>{prefix}</span>}\n    <slot name=\"start\" />\n    <input\n      id={inputId}\n      aria-invalid={error ? 'true' : undefined}\n      aria-describedby={describedBy}\n      class=\"placeholder:text-muted-foreground h-full min-w-0 flex-1 bg-transparent outline-none disabled:cursor-not-allowed\"\n      {...inputAttrs}\n    />\n    {suffix && <span id={`${inputId}-suffix`} class={addon}>{suffix}</span>}\n    <slot name=\"end\" />\n  </div>\n  {error && <p id={`${inputId}-error`} class=\"text-destructive text-sm\">{error}</p>}\n  {hint && !error && <p id={`${inputId}-hint`} class=\"text-muted-foreground text-sm\">{hint}</p>}\n</div>\n"
+    },
+    {
+      "path": "src/components/ui/form/InputGroup/input-group.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/InputGroup/input-group.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const inputGroupVariants = cva(\n  [\n    'flex w-full items-center gap-2 rounded-lg border bg-background border-border',\n    'transition-colors duration-(--transition-fast)',\n    'focus-within:ring-2 focus-within:ring-ring',\n    'has-[input:disabled]:opacity-50',\n    'has-[input:user-invalid]:border-destructive',\n  ],\n  {\n    variants: {\n      size: {\n        sm: 'h-8 px-2.5 text-sm',\n        md: 'h-10 px-3 text-sm',\n        lg: 'h-12 px-4 text-base',\n      },\n    },\n    defaultVariants: { size: 'md' },\n  }\n);\n\nexport type InputGroupVariants = VariantProps<typeof inputGroupVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/form/InputGroup/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/InputGroup/index.ts",
+      "content": "export { default } from './InputGroup.astro';\nexport { inputGroupVariants, type InputGroupVariants } from './input-group.variants';\n"
+    }
+  ],
+  "docs": "---\nimport InputGroup from '@/components/ui/form/InputGroup/InputGroup.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<InputGroup name=\"site\" label=\"Website\" prefix=\"https://\" placeholder=\"example.com\" />\n<InputGroup name=\"code\" label=\"Discount code\">\n  <Button slot=\"end\" variant=\"secondary\" size=\"sm\">Apply</Button>\n</InputGroup>",
+  "meta": {
+    "group": "form",
+    "react": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "prefix",
+        "type": "string",
+        "required": false,
+        "doc": "Text shown before the input, such as \"https://\" or \"$\""
+      },
+      {
+        "name": "suffix",
+        "type": "string",
+        "required": false,
+        "doc": "Text shown after the input, such as \"USD\" or \".com\""
+      },
+      {
+        "name": "leadingIcon",
+        "type": "string",
+        "required": false,
+        "doc": "A Lucide icon name shown before the input"
+      },
+      {
+        "name": "size",
+        "type": "NonNullable<InputGroupVariants['size']>",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Input with leadingIcon or trailingIcon when all you need is an icon inside the field."
+    ]
+  }
+}

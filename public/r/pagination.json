@@ -1,0 +1,86 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "type": "registry:ui",
+  "title": "Pagination",
+  "description": "Page navigation (<nav>) with previous/next links and a window of numbered pages built from baseUrl.",
+  "categories": [
+    "data-display"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/data-display/Pagination/Pagination.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Pagination/Pagination.astro",
+      "content": "---\n/**\n * Pagination Component\n * Page navigation with prev/next and numbered pages.\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport { paginationItemVariants } from './pagination.variants';\nimport Icon from '../../primitives/Icon/Icon.astro';\n\ninterface Props extends HTMLAttributes<'nav'> {\n  /** Current active page (1-indexed) */\n  currentPage: number;\n  /** Total number of pages */\n  totalPages: number;\n  /** Base URL for page links (page number appended) */\n  baseUrl?: string;\n  /** Maximum number of visible page buttons */\n  maxVisible?: number;\n  size?: 'sm' | 'md' | 'lg';\n}\n\nconst {\n  currentPage,\n  totalPages,\n  baseUrl = '?page=',\n  maxVisible = 5,\n  size = 'md',\n  class: className,\n  ...attrs\n} = Astro.props;\nconst t = useTranslations(getLocale(Astro));\n\n/**\n * Build the array of page numbers and ellipsis markers to render.\n *\n * @param current - The 1-indexed active page.\n * @param total   - Total number of pages.\n * @param max     - Size of the central sliding window. When `total <= max`,\n *                  every page is returned directly. Otherwise a window of\n *                  `max` pages is centered around `current`, and first/last\n *                  pages plus `'...'` ellipsis markers are added outside the\n *                  window as needed — so the returned array can contain more\n *                  than `max` entries.\n * @returns An array of page numbers and `'...'` separators.\n */\nfunction getPageRange(current: number, total: number, max: number): (number | '...')[] {\n  if (total <= max) {\n    return Array.from({ length: total }, (_, i) => i + 1);\n  }\n\n  const pages: (number | '...')[] = [];\n  const half = Math.floor(max / 2);\n  let start = Math.max(1, current - half);\n  let end = Math.min(total, start + max - 1);\n\n  if (end - start < max - 1) {\n    start = Math.max(1, end - max + 1);\n  }\n\n  if (start > 1) {\n    pages.push(1);\n    if (start > 2) pages.push('...');\n  }\n\n  for (let i = start; i <= end; i++) {\n    pages.push(i);\n  }\n\n  if (end < total) {\n    if (end < total - 1) pages.push('...');\n    pages.push(total);\n  }\n\n  return pages;\n}\n\nconst pages = getPageRange(currentPage, totalPages, maxVisible);\nconst prevUrl = currentPage > 1 ? `${baseUrl}${currentPage - 1}` : undefined;\nconst nextUrl = currentPage < totalPages ? `${baseUrl}${currentPage + 1}` : undefined;\n---\n\n<nav class={cn('flex items-center gap-1', className)} aria-label={t('a11y.pagination')} {...attrs}>\n  {/* Previous */}\n  {prevUrl ? (\n    <a\n      href={prevUrl}\n      class={cn(paginationItemVariants({ variant: 'default', size }))}\n      aria-label={t('a11y.previousPage')}\n    >\n      <Icon name=\"chevron-left\" size=\"sm\" />\n    </a>\n  ) : (\n    <span class={cn(paginationItemVariants({ variant: 'disabled', size }))} aria-disabled=\"true\">\n      <Icon name=\"chevron-left\" size=\"sm\" />\n    </span>\n  )}\n\n  {/* Page Numbers */}\n  {pages.map((page) =>\n    page === '...' ? (\n      <span class={cn(paginationItemVariants({ variant: 'default', size }), 'cursor-default hover:bg-transparent')} role=\"separator\" aria-label={t('a11y.morePages')}>\n        <span aria-hidden=\"true\">...</span>\n      </span>\n    ) : page === currentPage ? (\n      <span\n        class={cn(paginationItemVariants({ variant: 'active', size }))}\n        aria-current=\"page\"\n      >\n        {page}\n      </span>\n    ) : (\n      <a\n        href={`${baseUrl}${page}`}\n        class={cn(paginationItemVariants({ variant: 'default', size }))}\n      >\n        {page}\n      </a>\n    )\n  )}\n\n  {/* Next */}\n  {nextUrl ? (\n    <a\n      href={nextUrl}\n      class={cn(paginationItemVariants({ variant: 'default', size }))}\n      aria-label={t('a11y.nextPage')}\n    >\n      <Icon name=\"chevron-right\" size=\"sm\" />\n    </a>\n  ) : (\n    <span class={cn(paginationItemVariants({ variant: 'disabled', size }))} aria-disabled=\"true\">\n      <Icon name=\"chevron-right\" size=\"sm\" />\n    </span>\n  )}\n</nav>\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Pagination/pagination.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Pagination/pagination.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const paginationItemVariants = cva(\n  [\n    'inline-flex items-center justify-center rounded-md text-sm font-medium',\n    'transition-colors duration-150',\n    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',\n  ],\n  {\n    variants: {\n      variant: {\n        default: 'hover:bg-secondary text-foreground-muted hover:text-foreground',\n        active: 'bg-foreground text-background',\n        disabled: 'text-foreground-subtle cursor-not-allowed opacity-50',\n      },\n      size: {\n        sm: 'h-8 w-8 text-xs',\n        md: 'h-9 w-9 text-sm',\n        lg: 'h-10 w-10 text-base',\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n      size: 'md',\n    },\n  }\n);\n\nexport type PaginationVariants = VariantProps<typeof paginationItemVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Pagination/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Pagination/index.ts",
+      "content": "export { default } from './Pagination.astro';\nexport { Pagination } from './Pagination';\nexport { paginationItemVariants, type PaginationVariants } from './pagination.variants';\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Pagination/Pagination.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Pagination/Pagination.tsx",
+      "content": "/**\n * Pagination Component (React)\n * Page navigation with prev/next and numbered pages.\n */\nimport type { HTMLAttributes } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { ChevronLeft, ChevronRight } from 'lucide-react';\nimport { paginationItemVariants } from './pagination.variants';\n\ninterface PaginationProps extends HTMLAttributes<HTMLElement> {\n  /** Current active page (1-indexed) */\n  currentPage: number;\n  /** Total number of pages */\n  totalPages: number;\n  /** Callback when a page is selected */\n  onPageChange: (page: number) => void;\n  /** Maximum number of visible page buttons */\n  maxVisible?: number;\n  /** Button size variant */\n  size?: 'sm' | 'md' | 'lg';\n  /** Words for screen readers, for a site in another language */\n  labels?: Partial<PaginationLabels>;\n}\n\ninterface PaginationLabels {\n  nav: string;\n  previous: string;\n  next: string;\n  more: string;\n}\n\nconst defaultLabels: PaginationLabels = {\n  nav: 'Pagination',\n  previous: 'Previous page',\n  next: 'Next page',\n  more: 'More pages',\n};\n\n/**\n * Build the array of page numbers and ellipsis markers to render.\n *\n * @param current - The 1-indexed active page.\n * @param total   - Total number of pages.\n * @param max     - Size of the central sliding window. When `total <= max`,\n *                  every page is returned directly. Otherwise a window of\n *                  `max` pages is centered around `current`, and first/last\n *                  pages plus `'...'` ellipsis markers are added outside the\n *                  window as needed — so the returned array can contain more\n *                  than `max` entries.\n * @returns An array of page numbers and `'...'` separators.\n */\nfunction getPageRange(current: number, total: number, max: number): (number | '...')[] {\n  if (total <= max) {\n    return Array.from({ length: total }, (_, i) => i + 1);\n  }\n\n  const pages: (number | '...')[] = [];\n  const half = Math.floor(max / 2);\n  let start = Math.max(1, current - half);\n  const end = Math.min(total, start + max - 1);\n\n  if (end - start < max - 1) {\n    start = Math.max(1, end - max + 1);\n  }\n\n  if (start > 1) {\n    pages.push(1);\n    if (start > 2) pages.push('...');\n  }\n\n  for (let i = start; i <= end; i++) {\n    pages.push(i);\n  }\n\n  if (end < total) {\n    if (end < total - 1) pages.push('...');\n    pages.push(total);\n  }\n\n  return pages;\n}\n\nexport function Pagination({\n  currentPage,\n  totalPages,\n  onPageChange,\n  maxVisible = 5,\n  size = 'md',\n  labels: labelOverrides,\n  className,\n  ...attrs\n}: PaginationProps) {\n  const labels = { ...defaultLabels, ...labelOverrides };\n  const pages = getPageRange(currentPage, totalPages, maxVisible);\n  const hasPrev = currentPage > 1;\n  const hasNext = currentPage < totalPages;\n\n  return (\n    <nav className={cn('flex items-center gap-1', className)} aria-label={labels.nav} {...attrs}>\n      {/* Previous */}\n      {hasPrev ? (\n        <button\n          type=\"button\"\n          className={cn(paginationItemVariants({ variant: 'default', size }))}\n          aria-label={labels.previous}\n          onClick={() => onPageChange(currentPage - 1)}\n        >\n          <ChevronLeft className=\"h-4 w-4\" aria-hidden=\"true\" />\n        </button>\n      ) : (\n        <span\n          className={cn(paginationItemVariants({ variant: 'disabled', size }))}\n          aria-disabled=\"true\"\n        >\n          <ChevronLeft className=\"h-4 w-4\" aria-hidden=\"true\" />\n        </span>\n      )}\n\n      {/* Page Numbers */}\n      {pages.map((page, index) =>\n        page === '...' ? (\n          <span\n            key={`ellipsis-${index}`}\n            className={cn(\n              paginationItemVariants({ variant: 'default', size }),\n              'cursor-default hover:bg-transparent',\n            )}\n            role=\"separator\"\n            aria-label={labels.more}\n          >\n            <span aria-hidden=\"true\">...</span>\n          </span>\n        ) : page === currentPage ? (\n          <span\n            key={page}\n            className={cn(paginationItemVariants({ variant: 'active', size }))}\n            aria-current=\"page\"\n          >\n            {page}\n          </span>\n        ) : (\n          <button\n            key={page}\n            type=\"button\"\n            className={cn(paginationItemVariants({ variant: 'default', size }))}\n            onClick={() => onPageChange(page)}\n          >\n            {page}\n          </button>\n        ),\n      )}\n\n      {/* Next */}\n      {hasNext ? (\n        <button\n          type=\"button\"\n          className={cn(paginationItemVariants({ variant: 'default', size }))}\n          aria-label={labels.next}\n          onClick={() => onPageChange(currentPage + 1)}\n        >\n          <ChevronRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n        </button>\n      ) : (\n        <span\n          className={cn(paginationItemVariants({ variant: 'disabled', size }))}\n          aria-disabled=\"true\"\n        >\n          <ChevronRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n        </span>\n      )}\n    </nav>\n  );\n}\n\nexport default Pagination;\n"
+    }
+  ],
+  "docs": "---\nimport Pagination from '@/components/ui/data-display/Pagination/Pagination.astro';\n---\n\n<Pagination currentPage={2} totalPages={8} baseUrl=\"/blog/page/\" />",
+  "meta": {
+    "group": "data-display",
+    "react": true,
+    "props": [
+      {
+        "name": "currentPage",
+        "type": "number",
+        "required": true,
+        "doc": "Current active page (1-indexed)"
+      },
+      {
+        "name": "totalPages",
+        "type": "number",
+        "required": true,
+        "doc": "Total number of pages"
+      },
+      {
+        "name": "baseUrl",
+        "type": "string",
+        "required": false,
+        "doc": "Base URL for page links (page number appended)",
+        "default": "'?page='"
+      },
+      {
+        "name": "maxVisible",
+        "type": "number",
+        "required": false,
+        "doc": "Maximum number of visible page buttons",
+        "default": "5"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      }
+    ],
+    "types": [],
+    "tips": []
+  }
+}

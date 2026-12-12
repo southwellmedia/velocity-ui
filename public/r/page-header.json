@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "type": "registry:ui",
+  "title": "PageHeader",
+  "description": "Opening band for inner pages with eyebrow, title and lead; holds the page's only <h1>.",
+  "categories": [
+    "patterns"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/PageHeader.astro",
+      "type": "registry:component",
+      "target": "src/components/patterns/PageHeader.astro",
+      "content": "---\n/** Opening band for inner pages. Holds the page's only <h1>. */\ninterface Props {\n  eyebrow?: string;\n  title: string;\n  lead?: string;\n}\n\nconst { eyebrow, title, lead } = Astro.props;\n---\n\n<div class=\"bg-background-secondary border-border border-b py-14 md:py-20\">\n  <div class=\"mx-auto max-w-6xl px-6\">\n    {eyebrow && (\n      <p class=\"text-primary mb-3 text-xs font-bold tracking-[0.12em] uppercase\">{eyebrow}</p>\n    )}\n    <h1 class=\"font-display text-foreground max-w-3xl text-5xl leading-[1.02] tracking-tight\">\n      {title}\n    </h1>\n    {lead && <p class=\"text-foreground-secondary mt-5 max-w-2xl text-lg\">{lead}</p>}\n  </div>\n</div>\n"
+    }
+  ],
+  "docs": "---\nimport PageHeader from '@/components/patterns/PageHeader.astro';\n---\n\n<PageHeader eyebrow=\"Company\" title=\"About us\" lead=\"We build fast, accessible websites.\" />",
+  "meta": {
+    "group": "patterns",
+    "react": false,
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "lead",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Hero for landing pages and blocks/PageHero when the opening band needs breadcrumbs, buttons or an image. Do not add another <h1> to a page that uses PageHeader."
+    ]
+  }
+}

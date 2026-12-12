@@ -58,6 +58,4 @@ body {
 /* The dotted canvas a preview sits on. */
 .preview-canvas {
   background-color: var(--background);
-  background-image: radial-gradient(color-mix(in oklch, var(--foreground) 9%, transparent) 1px, transparent 1px);
-  background-size: 18px 18px;
 }

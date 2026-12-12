@@ -10,6 +10,9 @@ ui.deployvelocity.com: the docs for Velocity UI, the component kit of the Veloci
 
 ## What is the site's own
 
+- `public/r/`: the registry, served again from this site (synced; each item's dependencies point at ui.deployvelocity.com/r).
+- `cli/`: the `@velocity-astro/ui` command (`init`, `add`, `list`, `diff`), no dependencies, tested with `node --test` against a fake registry. The site shows only this command; never show another tool's install command.
+- `scripts/sizes.mjs`: which components get the S/M/L switch on their page and their example at each size (`src/previews/sizes/`, synced; `/preview/<name>/size-<size>/`).
 - `src/styles/site.css`: the site's look over Velocity UI's styles (the only file of `src/styles/` that is the site's): Geist and Geist Mono, a fixed type scale (14px body; Velocity's scale grows with the window and reads large here), Velocity orange deep enough for white text (`--brand-fill`, `--brand-ink`). Previews use it too.
 - `src/examples/<component>/<NN>-<slug>.astro`: hand-written examples, each variant on its own with a title from the slug, shown on the component's page with Preview and Code tabs and served at `/preview/<component>/<slug>/` (`src/lib/site/examples.ts`).
 - `src/components/site/Logomark.astro`: the real Velocity logomark (also `public/favicon.svg`). Never draw another mark.

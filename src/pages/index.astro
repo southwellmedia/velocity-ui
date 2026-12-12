@@ -16,13 +16,13 @@ import Alert from '@/components/ui/feedback/Alert/Alert.astro';
 import Kbd from '@/components/ui/content/Kbd/Kbd.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import StatCard from '@/components/patterns/StatCard.astro';
-import { REGISTRY, components, grouped } from '@/lib/site/docs';
+import { CLI, components, grouped } from '@/lib/site/docs';
 
 const facts = [
   { icon: 'copy', title: 'Copied in, yours to change', text: 'Components land in your project as source files. No package to update, no styles to override.' },
   { icon: 'accessibility', title: 'Accessible by default', text: 'Native dialogs and popovers, full keyboard support, every component checked with axe in light and dark.' },
   { icon: 'languages', title: 'Translated', text: 'Built-in labels in English, Spanish and French, read from the page’s language. Add your own in one file.' },
-  { icon: 'palette', title: 'Themed with tokens', text: 'OKLCH design tokens, light and dark themes, and shadcn’s token names, so your theme carries over.' },
+  { icon: 'palette', title: 'Themed with tokens', text: 'OKLCH design tokens and light and dark themes. Change a few variables and every component follows.' },
   { icon: 'zap', title: 'Astro first, React too', text: 'Zero-JavaScript Astro components, with React versions where an island needs one.' },
   { icon: 'blocks', title: 'Sections included', text: 'Heroes, feature grids, pricing, testimonials and more, built from the same parts.' },
 ];
@@ -30,7 +30,7 @@ const facts = [
 
 <Layout
   title="Velocity UI · Accessible components for Astro"
-  description={`${components.length} accessible, translated Astro components for Tailwind CSS v4. Copy them into any Astro site with the shadcn CLI. Free and MIT.`}
+  description={`${components.length} accessible, translated Astro components for Tailwind CSS v4. Copy them into any Astro site with one command. Free and MIT.`}
 >
   <SiteHeader current="home" />
   <main id="main">
@@ -46,14 +46,14 @@ const facts = [
           Components for Astro, built to ship.
         </h1>
         <p class="mx-auto mt-5 max-w-xl text-pretty text-lg text-foreground-muted">
-          Accessible, translated and themed components for Astro and Tailwind CSS v4. Copy them into your project with the shadcn CLI and make them yours.
+          Accessible, translated and themed components for Astro and Tailwind CSS v4. One command copies them into your project, and every line is yours.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <Button variant="brand" href="/components/" trailingIcon="arrow-right">Browse components</Button>
           <Button variant="outline" href="/docs/installation/">Get started</Button>
         </div>
         <div class="mx-auto mt-8 max-w-xl text-left">
-          <CodePanel code={`npx shadcn@latest add ${REGISTRY}/init.json`} lang="bash" command />
+          <CodePanel code={`${CLI} init`} lang="bash" command />
         </div>
       </div>
     </section>

@@ -1,0 +1,27 @@
+---
+// Hand-written preview: the registry example leaves the content to you.
+import ScrollArea from '@/components/ui/layout/ScrollArea/ScrollArea.astro';
+const notes = [
+  ['2.10', 'Velocity UI: every component installs into any Astro site.'],
+  ['2.9', 'Astro 7.5, faster builds and image fixes.'],
+  ['2.8', 'Site hooks for Velocity CMS.'],
+  ['2.7', 'Theme picker and a second theme, Midnight.'],
+  ['2.6', 'Page sections and every UI icon from Lucide.'],
+  ['2.5', 'Your own sections folder, kept on upgrade.'],
+  ['2.4', 'Search across every language.'],
+];
+---
+
+<ScrollArea label="Release notes" class="h-56 w-80 rounded-lg border border-border bg-card">
+  <div class="p-4">
+    <p class="mb-3 text-sm font-medium text-foreground">Release notes</p>
+    <ul class="space-y-3">
+      {notes.map(([version, text]) => (
+        <li class="border-t border-border pt-3 text-sm first:border-0 first:pt-0">
+          <span class="font-mono text-xs text-foreground-muted">v{version}</span>
+          <p class="mt-0.5 text-foreground">{text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</ScrollArea>

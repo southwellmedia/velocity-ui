@@ -1,0 +1,109 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "type": "registry:ui",
+  "title": "Dialog",
+  "description": "Modal on the native <dialog> (showModal): focus containment, Escape, backdrop click and focus return come from the browser. Title, description and a footer slot. Open it with data-dialog-open=\"id\" or window.openDialog(id).",
+  "categories": [
+    "overlay"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json",
+    "https://ui.deployvelocity.com/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/overlay/Dialog/Dialog.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/overlay/Dialog/Dialog.astro",
+      "content": "---\n/**\n * Dialog Component\n * A modal built on the native <dialog> element opened with showModal(), so the\n * browser handles focus containment, Escape, the back gesture, an inert page\n * and returning focus to the button that opened it. No focus-trap script.\n *\n * Open it from any button with data-dialog-open=\"<id>\" (or from script with\n * window.openDialog(id) or the element's own showModal()). Buttons inside with\n * data-dialog-close close it, as do Escape and a click on the backdrop.\n *\n *   <Button data-dialog-open=\"delete-dialog\">Delete</Button>\n *   <Dialog id=\"delete-dialog\" title=\"Delete project?\">…</Dialog>\n */\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport Icon from '../../primitives/Icon/Icon.astro';\n\ninterface Props {\n  id: string;\n  title?: string;\n  description?: string;\n  /** Accessible name when there is no visible title */\n  label?: string;\n  size?: 'sm' | 'md' | 'lg' | 'xl';\n  /** 'any': Escape and backdrop click close it (default). 'closerequest': Escape only. 'none': only your code closes it. */\n  closedby?: 'any' | 'closerequest' | 'none';\n  /** An urgent question that needs an answer (role=\"alertdialog\"); see AlertDialog */\n  alert?: boolean;\n  /** Hide the close button in the corner */\n  hideClose?: boolean;\n  class?: string;\n}\n\nconst { id, title, description, label, size = 'md', closedby = 'any', alert = false, hideClose = false, class: className } = Astro.props;\nconst t = useTranslations(getLocale(Astro));\n\nconst sizes = {\n  sm: 'max-w-sm',\n  md: 'max-w-lg',\n  lg: 'max-w-2xl',\n  xl: 'max-w-4xl',\n};\n---\n\n<dialog\n  id={id}\n  class={cn(\n    'velocity-dialog bg-background text-foreground border-border m-auto w-[calc(100%-2rem)] rounded-xl border p-0 shadow-xl',\n    sizes[size],\n    className\n  )}\n  closedby={closedby}\n  role={alert ? 'alertdialog' : undefined}\n  aria-labelledby={title ? `${id}-title` : undefined}\n  aria-label={!title ? label : undefined}\n  aria-describedby={description ? `${id}-description` : undefined}\n  data-dialog\n>\n  <!-- Close Button -->\n  {!hideClose && <button\n    type=\"button\"\n    class={cn(\n      'absolute top-4 right-4',\n      'text-foreground-muted hover:text-foreground',\n      'transition-colors',\n      'focus-visible:ring-ring rounded-md focus-visible:ring-2 focus-visible:outline-none'\n    )}\n    data-dialog-close\n    aria-label={t('a11y.close')}\n  >\n    <Icon name=\"x\" class=\"h-5 w-5\" />\n  </button>}\n\n  <!-- Header -->\n  {(title || description) && (\n    <div class=\"p-6 pb-0\">\n      {title && (\n        <h2 id={`${id}-title`} class=\"text-foreground m-0 pr-8 text-lg font-semibold\">\n          {title}\n        </h2>\n      )}\n      {description && (\n        <p id={`${id}-description`} class=\"text-foreground-muted mt-1 text-sm\">\n          {description}\n        </p>\n      )}\n    </div>\n  )}\n\n  <!-- Content -->\n  <div class=\"p-6\">\n    <slot />\n  </div>\n\n  <!-- Footer (optional) -->\n  <slot name=\"footer\" />\n</dialog>\n\n\n<script>\n  type DialogWindow = Window & {\n    openDialog?: (id: string) => void;\n    closeDialog?: (id: string) => void;\n  };\n  const w = window as DialogWindow;\n\n  function findDialog(id: string): HTMLDialogElement | null {\n    const el = document.getElementById(id);\n    return el instanceof HTMLDialogElement ? el : null;\n  }\n\n  // closedby=\"any\" is not in Safari yet. Close on a press and release that\n  // both land outside the panel, so a text selection dragged onto the\n  // backdrop does not dismiss it.\n  const supportsClosedBy = 'closedBy' in HTMLDialogElement.prototype;\n  function outside(event: PointerEvent, dialog: HTMLDialogElement) {\n    // Only the <dialog> itself is hit outside its box (that's the backdrop).\n    // Events from a descendant, such as a Popover panel that overflows the\n    // dialog, bubble through it and must not count.\n    if (event.target !== dialog) return false;\n    const r = dialog.getBoundingClientRect();\n    return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;\n  }\n\n  function initDialogs() {\n    if (!supportsClosedBy) {\n      // closedby=\"none\": only your code closes it. Without native support\n      // Escape would still close it, so cancel the close request.\n      document.querySelectorAll<HTMLDialogElement>('dialog[data-dialog][closedby=\"none\"]').forEach((dialog) => {\n        if (dialog.dataset.dialogInit) return;\n        dialog.dataset.dialogInit = 'true';\n        dialog.addEventListener('cancel', (e) => e.preventDefault());\n      });\n      document.querySelectorAll<HTMLDialogElement>('dialog[data-dialog][closedby=\"any\"]').forEach((dialog) => {\n        if (dialog.dataset.dialogInit) return;\n        dialog.dataset.dialogInit = 'true';\n        let pressedOutside = false;\n        dialog.addEventListener('pointerdown', (e) => {\n          pressedOutside = outside(e, dialog);\n        });\n        dialog.addEventListener('pointerup', (e) => {\n          if (pressedOutside && outside(e, dialog)) dialog.close();\n        });\n      });\n    }\n\n    if (document.documentElement.dataset.dialogsInit) return;\n\n    // A dialog keeps its last returnValue when closed without one (Cancel,\n    // Escape), so clear it on every opening: an earlier \"confirm\" must not be\n    // read as this opening's answer.\n    const show = (dialog: HTMLDialogElement | null | undefined) => {\n      if (!dialog || dialog.open) return;\n      dialog.returnValue = '';\n      dialog.showModal();\n    };\n    document.documentElement.dataset.dialogsInit = 'true';\n\n    document.addEventListener('click', (event) => {\n      const target = event.target as Element;\n      const opener = target.closest<HTMLElement>('[data-dialog-open]');\n      if (opener) {\n        show(findDialog(opener.dataset.dialogOpen ?? ''));\n        return;\n      }\n      const closer = target.closest<HTMLElement>('[data-dialog-close]');\n      if (closer) {\n        const dialog = closer.dataset.dialogClose ? findDialog(closer.dataset.dialogClose) : closer.closest('dialog');\n        dialog?.close();\n      }\n    });\n\n    w.openDialog = (id: string) => show(findDialog(id));\n    w.closeDialog = (id: string) => findDialog(id)?.close();\n  }\n\n  initDialogs();\n  document.addEventListener('astro:after-swap', initDialogs);\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/overlay/Dialog/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/overlay/Dialog/index.ts",
+      "content": "export { default } from './Dialog.astro';\nexport { Dialog } from './Dialog';\n"
+    },
+    {
+      "path": "src/components/ui/overlay/Dialog/Dialog.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/overlay/Dialog/Dialog.tsx",
+      "content": "import { useEffect, useId, useRef, type ReactNode } from 'react';\nimport { X } from 'lucide-react';\nimport { cn } from '@/lib/velocity-ui/cn';\n\nconst sizes = {\n  sm: 'max-w-sm',\n  md: 'max-w-lg',\n  lg: 'max-w-2xl',\n  xl: 'max-w-4xl',\n} as const;\n\ninterface DialogProps {\n  open: boolean;\n  /** Called however the dialog closes: Escape, the backdrop, the close button or the back gesture */\n  onClose: () => void;\n  title?: string;\n  description?: string;\n  /** Accessible name when there is no visible title */\n  label?: string;\n  /** Accessible name of the close button (pass a translated string) */\n  closeLabel?: string;\n  size?: keyof typeof sizes;\n  /** 'any': Escape and backdrop click close it (default). 'closerequest': Escape only. 'none': only your code closes it. */\n  closedby?: 'any' | 'closerequest' | 'none';\n  className?: string;\n  children: ReactNode;\n  footer?: ReactNode;\n}\n\nconst supportsClosedBy =\n  typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype;\n\nfunction outside(event: PointerEvent, dialog: HTMLDialogElement) {\n  // Only the <dialog> itself is hit outside its box (the backdrop); events from\n  // descendants such as an overflowing popover bubble through and don't count.\n  if (event.target !== dialog) return false;\n  const r = dialog.getBoundingClientRect();\n  return (\n    event.clientX < r.left ||\n    event.clientX > r.right ||\n    event.clientY < r.top ||\n    event.clientY > r.bottom\n  );\n}\n\n/**\n * A modal on the native <dialog> element, opened with showModal(). The browser\n * contains focus, makes the page inert, closes it on Escape and returns focus\n * to whatever opened it; shares its styles with Dialog.astro.\n */\nexport function Dialog({\n  open,\n  onClose,\n  title,\n  description,\n  label,\n  closeLabel = 'Close',\n  size = 'md',\n  closedby = 'any',\n  className,\n  children,\n  footer,\n}: DialogProps) {\n  const ref = useRef<HTMLDialogElement>(null);\n  const onCloseRef = useRef(onClose);\n  onCloseRef.current = onClose;\n  const id = useId();\n  const titleId = title ? `${id}-title` : undefined;\n  const descriptionId = description ? `${id}-description` : undefined;\n\n  // Mirror the `open` prop onto the element.\n  useEffect(() => {\n    const dialog = ref.current;\n    if (!dialog) return;\n    if (open && !dialog.open) dialog.showModal();\n    if (!open && dialog.open) dialog.close();\n  }, [open]);\n\n  // Report every close back to the parent, and add backdrop clicks where\n  // closedby isn't supported yet (Safari).\n  useEffect(() => {\n    const dialog = ref.current;\n    if (!dialog) return;\n    const controller = new AbortController();\n    const { signal } = controller;\n    dialog.addEventListener('close', () => onCloseRef.current(), { signal });\n    // Without native closedby, Escape would still close a closedby=\"none\" dialog.\n    if (closedby === 'none' && !supportsClosedBy) {\n      dialog.addEventListener('cancel', (e) => e.preventDefault(), { signal });\n    }\n    if (closedby === 'any' && !supportsClosedBy) {\n      let pressedOutside = false;\n      dialog.addEventListener('pointerdown', (e) => (pressedOutside = outside(e, dialog)), {\n        signal,\n      });\n      dialog.addEventListener(\n        'pointerup',\n        (e) => {\n          if (pressedOutside && outside(e, dialog)) dialog.close();\n        },\n        { signal }\n      );\n    }\n    return () => controller.abort();\n  }, [closedby]);\n\n  return (\n    <dialog\n      ref={ref}\n      className={cn(\n        'velocity-dialog bg-background text-foreground border-border m-auto w-[calc(100%-2rem)] rounded-xl border p-0 shadow-xl',\n        sizes[size],\n        className\n      )}\n      {...({ closedby } as Record<string, string>)}\n      aria-labelledby={titleId}\n      aria-label={!title ? label : undefined}\n      aria-describedby={descriptionId}\n    >\n      <button\n        type=\"button\"\n        className=\"text-foreground-muted hover:text-foreground focus-visible:ring-ring absolute top-4 right-4 rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none\"\n        onClick={() => ref.current?.close()}\n        aria-label={closeLabel}\n      >\n        <X className=\"h-5 w-5\" aria-hidden=\"true\" />\n      </button>\n\n      {(title || description) && (\n        <div className=\"p-6 pb-0\">\n          {title && (\n            <h2 id={titleId} className=\"text-foreground m-0 pr-8 text-lg font-semibold\">\n              {title}\n            </h2>\n          )}\n          {description && (\n            <p id={descriptionId} className=\"text-foreground-muted mt-1 text-sm\">\n              {description}\n            </p>\n          )}\n        </div>\n      )}\n\n      <div className=\"p-6\">{children}</div>\n\n      {footer}\n    </dialog>\n  );\n}\n\nexport default Dialog;\n"
+    }
+  ],
+  "docs": "---\nimport Dialog from '@/components/ui/overlay/Dialog/Dialog.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Button variant=\"destructive\" data-dialog-open=\"delete-dialog\">Delete project</Button>\n\n<Dialog id=\"delete-dialog\" title=\"Delete project?\" description=\"This can't be undone.\" size=\"sm\">\n  <p class=\"text-sm text-foreground-muted\">All deployments will be removed.</p>\n  <div slot=\"footer\" class=\"flex justify-end gap-3 px-6 pb-6\">\n    <Button variant=\"outline\" data-dialog-close>Cancel</Button>\n    <Button variant=\"destructive\" data-dialog-close>Delete</Button>\n  </div>\n</Dialog>",
+  "meta": {
+    "group": "overlay",
+    "react": true,
+    "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "doc": "Accessible name when there is no visible title"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg' | 'xl'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "closedby",
+        "type": "'any' | 'closerequest' | 'none'",
+        "required": false,
+        "doc": "'any': Escape and backdrop click close it (default). 'closerequest': Escape only. 'none': only your code closes it.",
+        "default": "'any'"
+      },
+      {
+        "name": "alert",
+        "type": "boolean",
+        "required": false,
+        "doc": "An urgent question that needs an answer (role=\"alertdialog\"); see AlertDialog",
+        "default": "false"
+      },
+      {
+        "name": "hideClose",
+        "type": "boolean",
+        "required": false,
+        "doc": "Hide the close button in the corner",
+        "default": "false"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Inline onclick is blocked by the CSP: open dialogs from any button with data-dialog-open=\"id\" (or a bundled <script> calling window.openDialog(id)). Elements with data-dialog-close inside the dialog close it.",
+      "Use Tooltip for hints and Alert for in-page messages; reserve Dialog for tasks that need focus."
+    ]
+  }
+}

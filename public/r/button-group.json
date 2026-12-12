@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group",
+  "type": "registry:ui",
+  "title": "ButtonGroup",
+  "description": "Joins related buttons into one bar (horizontal or vertical): shared borders merge, inner corners square, role=\"group\" with a label.",
+  "categories": [
+    "form"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form/ButtonGroup/ButtonGroup.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/form/ButtonGroup/ButtonGroup.astro",
+      "content": "---\n/**\n * Buttons that belong together, joined into one bar: Previous / Next, a split\n * button, Day / Week / Month actions. Neighbouring borders merge and only the\n * outer corners stay round. It is a role=\"group\", so give it a `label`.\n *\n *   <ButtonGroup label=\"Pages\">\n *     <Button variant=\"outline\" leadingIcon=\"chevron-left\">Previous</Button>\n *     <Button variant=\"outline\" trailingIcon=\"chevron-right\">Next</Button>\n *   </ButtonGroup>\n */\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { buttonGroupVariants, type ButtonGroupVariants } from './button-group.variants';\n\ninterface Props {\n  /** Names the group for screen readers */\n  label: string;\n  orientation?: NonNullable<ButtonGroupVariants['orientation']>;\n  class?: string;\n}\n\nconst { label, orientation = 'horizontal', class: className } = Astro.props;\n---\n\n<div role=\"group\" aria-label={label} class={cn(buttonGroupVariants({ orientation }), className)}>\n  <slot />\n</div>\n"
+    },
+    {
+      "path": "src/components/ui/form/ButtonGroup/button-group.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/ButtonGroup/button-group.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\n/** Children keep their own look; the group squares the inner corners and\n * overlaps the shared border, and the focused child is raised above its neighbours. */\nexport const buttonGroupVariants = cva('inline-flex isolate [&>*:focus-visible]:z-10 [&>*:hover]:z-[1]', {\n  variants: {\n    orientation: {\n      horizontal: [\n        'flex-row',\n        '[&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none',\n        '[&>*:not(:first-child)]:-ml-px',\n      ],\n      vertical: [\n        'flex-col',\n        '[&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none',\n        '[&>*:not(:first-child)]:-mt-px',\n      ],\n    },\n  },\n  defaultVariants: { orientation: 'horizontal' },\n});\n\nexport type ButtonGroupVariants = VariantProps<typeof buttonGroupVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/form/ButtonGroup/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/ButtonGroup/index.ts",
+      "content": "export { default } from './ButtonGroup.astro';\nexport { buttonGroupVariants, type ButtonGroupVariants } from './button-group.variants';\n"
+    }
+  ],
+  "docs": "---\nimport ButtonGroup from '@/components/ui/form/ButtonGroup/ButtonGroup.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<ButtonGroup label=\"Pages\">\n  <Button variant=\"outline\" leadingIcon=\"chevron-left\">Previous</Button>\n  <Button variant=\"outline\" trailingIcon=\"chevron-right\">Next</Button>\n</ButtonGroup>",
+  "meta": {
+    "group": "form",
+    "react": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "doc": "Names the group for screen readers"
+      },
+      {
+        "name": "orientation",
+        "type": "NonNullable<ButtonGroupVariants['orientation']>",
+        "required": false,
+        "doc": "",
+        "default": "'horizontal'"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": []
+  }
+}

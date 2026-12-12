@@ -1,0 +1,71 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "A small panel anchored to its button (details, a few actions), on the native popover attribute: Escape and outside clicks close it with no script; CSS anchor positioning keeps it beside the button.",
+  "categories": [
+    "overlay"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/overlay/Popover/Popover.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/overlay/Popover/Popover.astro",
+      "content": "---\n/**\n * A small panel anchored to a button: extra detail, a few actions, a share\n * menu. Built on the native popover attribute, so opening, closing on Escape or\n * an outside click, and keyboard focus need no script. CSS anchor positioning\n * keeps it next to its button (flipping at the viewport edge), with a few lines\n * of script where that isn't supported yet.\n *\n * Put the button's content in the `trigger` slot and the panel in the default slot.\n *\n *   <Popover label=\"Plan details\">\n *     <Fragment slot=\"trigger\"><Icon name=\"info\" size=\"sm\" /> Details</Fragment>\n *     <p>Billed yearly. Cancel any time.</p>\n *   </Popover>\n */\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Props {\n  /** Accessible name for the panel */\n  label: string;\n  /** Which side of the button the panel opens on */\n  placement?: 'bottom' | 'top';\n  align?: 'start' | 'end';\n  /** Classes for the trigger button */\n  triggerClass?: string;\n  class?: string;\n}\n\nconst { label, placement = 'bottom', align = 'start', triggerClass, class: className } = Astro.props;\nconst id = `popover-${Math.random().toString(36).slice(2, 9)}`;\n---\n\n<span class=\"inline-flex\">\n  <button\n    type=\"button\"\n    popovertarget={id}\n    class={cn(\n      'text-foreground hover:bg-secondary focus-visible:ring-ring inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none',\n      triggerClass\n    )}\n    data-popover-trigger\n  >\n    <slot name=\"trigger\" />\n  </button>\n  <div\n    id={id}\n    popover=\"auto\"\n    role=\"dialog\"\n    aria-label={label}\n    data-popover\n    data-placement={placement}\n    data-align={align}\n    class={cn(\n      'bg-card text-foreground border-border m-0 w-max max-w-[min(20rem,calc(100vw-2rem))] rounded-[var(--theme-radius-lg)] border p-4 text-sm shadow-lg',\n      className\n    )}\n  >\n    <slot />\n  </div>\n</span>\n\n<script>\n  import { anchorPopover } from '@/lib/velocity-ui/anchor';\n\n  function initPopovers() {\n    document.querySelectorAll<HTMLElement>('[data-popover]').forEach((panel) => {\n      if (panel.dataset.popoverInit) return;\n      panel.dataset.popoverInit = 'true';\n      let stop = () => {};\n      panel.addEventListener('toggle', (event) => {\n        const trigger = document.querySelector<HTMLElement>(`[popovertarget=\"${panel.id}\"]`);\n        if ((event as ToggleEvent).newState === 'open' && trigger) {\n          stop = anchorPopover(panel, trigger, {\n            placement: panel.dataset.placement === 'top' ? 'top' : 'bottom',\n            align: panel.dataset.align === 'end' ? 'end' : 'start',\n          });\n        } else {\n          stop();\n        }\n      });\n    });\n  }\n\n  initPopovers();\n  document.addEventListener('astro:after-swap', initPopovers);\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/overlay/Popover/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/overlay/Popover/index.ts",
+      "content": "export { default } from './Popover.astro';\n"
+    }
+  ],
+  "docs": "---\nimport Popover from '@/components/ui/overlay/Popover/Popover.astro';\n---\n\n<Popover label=\"Plan details\">\n  <Fragment slot=\"trigger\">Details</Fragment>\n  <p>Billed yearly. Cancel any time.</p>\n</Popover>",
+  "meta": {
+    "group": "overlay",
+    "react": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "doc": "Accessible name for the panel"
+      },
+      {
+        "name": "placement",
+        "type": "'bottom' | 'top'",
+        "required": false,
+        "doc": "Which side of the button the panel opens on",
+        "default": "'bottom'"
+      },
+      {
+        "name": "align",
+        "type": "'start' | 'end'",
+        "required": false,
+        "doc": "",
+        "default": "'start'"
+      },
+      {
+        "name": "triggerClass",
+        "type": "string",
+        "required": false,
+        "doc": "Classes for the trigger button"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Popover for interactive content next to a button; use Tooltip for a short read-only hint and Dropdown for a menu of actions."
+    ]
+  }
+}

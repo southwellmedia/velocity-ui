@@ -1,0 +1,108 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-split",
+  "type": "registry:ui",
+  "title": "FeatureSplit",
+  "description": "One feature beside a picture: eyebrow, title, lead, checked points and buttons, with a MediaSlot or your own media; reverse alternates sides.",
+  "categories": [
+    "sections"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/band.json",
+    "https://ui.deployvelocity.com/r/media-slot.json",
+    "https://ui.deployvelocity.com/r/icon.json",
+    "https://ui.deployvelocity.com/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/FeatureSplit.astro",
+      "type": "registry:component",
+      "target": "src/components/blocks/FeatureSplit.astro",
+      "content": "---\n/**\n * One feature told beside a picture: eyebrow, title, lead, an optional list of\n * points and buttons, with an image on the other side. `reverse` puts the\n * picture first; stack several with alternating `reverse` for a feature tour.\n *\n * The picture is a MediaSlot (`photo` names a file in src/assets/photos/, or it\n * shows a designed placeholder), or your own markup in the `media` slot.\n * Buttons go in the default slot.\n */\nimport MediaSlot from '@/components/patterns/MediaSlot.astro';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Band from './Band.astro';\nimport type { BandTone } from './band.variants';\n\ninterface Props {\n  title: string;\n  eyebrow?: string;\n  lead?: string;\n  points?: string[];\n  /** Photo file name in src/assets/photos/, without the extension */\n  photo?: string;\n  /** The photo's alt text, or what the placeholder should show */\n  alt?: string;\n  ratio?: '16/10' | '4/3' | '4/5';\n  /** Picture first (on the left from lg up) */\n  reverse?: boolean;\n  tone?: BandTone;\n  id?: string;\n  class?: string;\n}\n\nconst {\n  title,\n  eyebrow,\n  lead,\n  points = [],\n  photo,\n  alt = '',\n  ratio = '4/3',\n  reverse = false,\n  tone = 'default',\n  id,\n  class: className,\n} = Astro.props;\nconst hasMedia = Astro.slots.has('media');\n---\n\n<Band id={id} tone={tone} class={className}>\n  <div class=\"grid items-center gap-10 lg:grid-cols-2 lg:gap-16\">\n    <div class={cn('min-w-0', reverse && 'lg:order-2')}>\n      {eyebrow && <p class=\"text-primary mb-3 text-xs font-bold tracking-[0.12em] uppercase\">{eyebrow}</p>}\n      <h2 class=\"font-display text-foreground text-4xl leading-[1.05] tracking-tight text-balance\">{title}</h2>\n      {lead && <p class=\"text-foreground-secondary mt-4 text-lg\">{lead}</p>}\n      {points.length > 0 && (\n        <ul class=\"mt-6 flex flex-col gap-3\">\n          {points.map((point) => (\n            <li class=\"text-foreground-secondary flex gap-3\">\n              <Icon name=\"check\" size=\"sm\" class=\"text-primary mt-1\" />\n              <span>{point}</span>\n            </li>\n          ))}\n        </ul>\n      )}\n      {Astro.slots.has('default') && (\n        <div class=\"mt-8 flex flex-wrap gap-3\">\n          <slot />\n        </div>\n      )}\n    </div>\n    <div class={cn('min-w-0', reverse && 'lg:order-1')}>\n      {hasMedia ? (\n        <slot name=\"media\" />\n      ) : (\n        <MediaSlot photo={photo} alt={alt} label={alt} ratio={ratio} class=\"rounded-[var(--theme-radius-xl)]\" />\n      )}\n    </div>\n  </div>\n</Band>\n"
+    }
+  ],
+  "docs": "---\nimport FeatureSplit from '@/components/blocks/FeatureSplit.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<FeatureSplit\n  eyebrow=\"Themes\"\n  title=\"Change the whole look in one file\"\n  lead=\"Semantic tokens feed every component.\"\n  points={['Light and dark', 'OKLCH colours', 'One brand hue']}\n  photo=\"theme-preview\"\n  alt=\"The theme editor\"\n>\n  <Button href=\"/docs/themes\">Read the guide</Button>\n</FeatureSplit>",
+  "meta": {
+    "group": "sections",
+    "react": false,
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "lead",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "points",
+        "type": "string[]",
+        "required": false,
+        "doc": "",
+        "default": "[]"
+      },
+      {
+        "name": "photo",
+        "type": "string",
+        "required": false,
+        "doc": "Photo file name in src/assets/photos/, without the extension"
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "required": false,
+        "doc": "The photo's alt text, or what the placeholder should show",
+        "default": "''"
+      },
+      {
+        "name": "ratio",
+        "type": "'16/10' | '4/3' | '4/5'",
+        "required": false,
+        "doc": "",
+        "default": "'4/3'"
+      },
+      {
+        "name": "reverse",
+        "type": "boolean",
+        "required": false,
+        "doc": "Picture first (on the left from lg up)",
+        "default": "false"
+      },
+      {
+        "name": "tone",
+        "type": "BandTone",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use FeatureSplit for a text-and-image row instead of a hand-built two-column grid; alternate reverse for a feature tour."
+    ]
+  }
+}

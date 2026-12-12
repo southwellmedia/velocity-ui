@@ -1,0 +1,77 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "Animated placeholder block, circle or text line for content that is still loading.",
+  "categories": [
+    "data-display"
+  ],
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/data-display/Skeleton/Skeleton.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Skeleton/Skeleton.astro",
+      "content": "---\n/**\n * Skeleton Component\n * Loading placeholder with pulse animation\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { skeletonVariants } from './skeleton.variants';\n\ninterface Props extends HTMLAttributes<'div'> {\n  variant?: 'default' | 'circular' | 'text';\n  width?: string;\n  height?: string;\n  animated?: boolean;\n}\n\nconst {\n  variant = 'default',\n  width,\n  height,\n  animated = true,\n  class: className,\n  ...attrs\n} = Astro.props;\n\nconst style = [\n  width && `width: ${width}`,\n  height && `height: ${height}`,\n].filter(Boolean).join('; ');\n---\n\n<div\n  class={cn(skeletonVariants({ variant, animated }), className)}\n  style={style || undefined}\n  aria-hidden=\"true\"\n  role=\"presentation\"\n  {...attrs}\n/>\n\n<style>\n  @keyframes pulse {\n    0%, 100% {\n      opacity: 1;\n    }\n    50% {\n      opacity: 0.5;\n    }\n  }\n\n  .animate-pulse {\n    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;\n  }\n</style>\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Skeleton/skeleton.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Skeleton/skeleton.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const skeletonVariants = cva('bg-secondary', {\n  variants: {\n    variant: {\n      default: 'rounded-md',\n      circular: 'rounded-full',\n      text: 'rounded h-4',\n    },\n    animated: {\n      true: 'animate-pulse',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n    animated: true,\n  },\n});\n\nexport type SkeletonVariants = VariantProps<typeof skeletonVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Skeleton/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Skeleton/index.ts",
+      "content": "export { default } from './Skeleton.astro';\nexport { Skeleton } from './Skeleton';\nexport { skeletonVariants, type SkeletonVariants } from './skeleton.variants';\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Skeleton/Skeleton.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Skeleton/Skeleton.tsx",
+      "content": "import { type HTMLAttributes, type Ref } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { skeletonVariants, type SkeletonVariants } from './skeleton.variants';\n\ninterface SkeletonProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ref'> {\n  ref?: Ref<HTMLDivElement>;\n  variant?: SkeletonVariants['variant'];\n  width?: string;\n  height?: string;\n  animated?: boolean;\n}\n\nexport function Skeleton({ ref, variant = 'default', width, height, animated = true, className, style, ...rest }: SkeletonProps) {\n  return (\n    <div\n      ref={ref}\n      className={cn(skeletonVariants({ variant, animated }), className)}\n      style={{ ...style, width, height }}\n      aria-hidden=\"true\"\n      role=\"presentation\"\n      {...rest}\n    />\n  );\n}\n\nexport default Skeleton;\n"
+    }
+  ],
+  "docs": "---\nimport Skeleton from '@/components/ui/data-display/Skeleton/Skeleton.astro';\n---\n\n<div class=\"flex items-center gap-3\">\n  <Skeleton variant=\"circular\" width=\"40px\" height=\"40px\" />\n  <Skeleton variant=\"text\" width=\"60%\" />\n</div>",
+  "meta": {
+    "group": "data-display",
+    "react": true,
+    "props": [
+      {
+        "name": "variant",
+        "type": "'default' | 'circular' | 'text'",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "width",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "height",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "animated",
+        "type": "boolean",
+        "required": false,
+        "doc": "",
+        "default": "true"
+      }
+    ],
+    "types": [],
+    "tips": []
+  }
+}

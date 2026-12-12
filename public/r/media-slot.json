@@ -1,0 +1,86 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media-slot",
+  "type": "registry:ui",
+  "title": "MediaSlot",
+  "description": "Optimized image from src/assets/photos/<photo> at a fixed aspect ratio, or a labelled placeholder until the photo exists.",
+  "categories": [
+    "patterns"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/MediaSlot.astro",
+      "type": "registry:component",
+      "target": "src/components/patterns/MediaSlot.astro",
+      "content": "---\n/**\n * An image slot. Add a photo to src/assets/photos/ named after the `photo` prop and\n * it appears here. With no matching file it renders a placeholder at the right\n * aspect ratio, so a page looks finished before its photos exist.\n *\n *   <MediaSlot photo=\"team\" alt=\"Our team outside the office\" ratio=\"4/3\" />\n *   → src/assets/photos/team.jpg\n */\nimport type { ImageMetadata } from 'astro';\nimport { Image } from 'astro:assets';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\n\ninterface Props {\n  /** File name in src/assets/photos/, without the extension */\n  photo?: string;\n  alt?: string;\n  /** What belongs here, shown on the placeholder */\n  label?: string;\n  /** 'fill' covers the nearest positioned ancestor, so give that ancestor `relative` */\n  ratio?: '16/10' | '4/3' | '4/5' | 'fill';\n  icon?: string;\n  /** Load straight away. Use for the first image on a page. */\n  priority?: boolean;\n  /** Extra classes for the image, such as object position */\n  imageClass?: string;\n  class?: string;\n}\n\nconst {\n  photo,\n  alt = '',\n  label,\n  ratio = '4/3',\n  icon = 'image',\n  priority = false,\n  imageClass,\n  class: className,\n} = Astro.props;\nconst t = useTranslations(getLocale(Astro));\n\nconst photos = import.meta.glob<{ default: ImageMetadata }>(\n  '/src/assets/photos/*.{jpg,jpeg,png,webp,avif}',\n  {\n    eager: true,\n  }\n);\nconst src = Object.entries(photos).find(\n  ([file]) => file.split('/').pop()?.split('.')[0] === photo\n)?.[1].default;\n\nconst ratios = {\n  '16/10': 'aspect-[16/10]',\n  '4/3': 'aspect-[4/3]',\n  '4/5': 'aspect-[4/5]',\n  fill: 'absolute inset-0',\n};\nconst name = label ?? t('media.photo');\n---\n\n<div class={cn('relative overflow-hidden', ratios[ratio], className)}>\n  {src ? (\n    <Image\n      src={src}\n      alt={alt}\n      widths={[480, 800, 1200, 1920]}\n      sizes={ratio === 'fill' ? '100vw' : '(min-width: 1024px) 50vw, 100vw'}\n      class={cn('size-full object-cover', imageClass)}\n      loading={priority ? 'eager' : 'lazy'}\n      fetchpriority={priority ? 'high' : undefined}\n    />\n  ) : ratio === 'fill' ? (\n    <div\n      class=\"from-surface-invert-tertiary to-surface-invert size-full bg-linear-to-br\"\n      aria-hidden=\"true\"\n    />\n  ) : (\n    <div\n      role=\"img\"\n      aria-label={t('media.placeholder', { name })}\n      data-media-placeholder={name}\n      class=\"bg-muted text-foreground-muted flex size-full flex-col items-center justify-center gap-2 p-4 text-center\"\n    >\n      <Icon name={icon} size=\"lg\" />\n      <span class=\"text-xs font-semibold\" aria-hidden=\"true\">\n        {name}\n      </span>\n    </div>\n  )}\n</div>\n"
+    }
+  ],
+  "docs": "---\nimport MediaSlot from '@/components/patterns/MediaSlot.astro';\n---\n\n<MediaSlot photo=\"team\" alt=\"Our team outside the office\" label=\"Team photo\" ratio=\"4/3\" />",
+  "meta": {
+    "group": "patterns",
+    "react": false,
+    "props": [
+      {
+        "name": "photo",
+        "type": "string",
+        "required": false,
+        "doc": "File name in src/assets/photos/, without the extension"
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "required": false,
+        "doc": "",
+        "default": "''"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "doc": "What belongs here, shown on the placeholder"
+      },
+      {
+        "name": "ratio",
+        "type": "'16/10' | '4/3' | '4/5' | 'fill'",
+        "required": false,
+        "doc": "'fill' covers the nearest positioned ancestor, so give that ancestor `relative`",
+        "default": "'4/3'"
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "required": false,
+        "doc": "",
+        "default": "'image'"
+      },
+      {
+        "name": "priority",
+        "type": "boolean",
+        "required": false,
+        "doc": "Load straight away. Use for the first image on a page.",
+        "default": "false"
+      },
+      {
+        "name": "imageClass",
+        "type": "string",
+        "required": false,
+        "doc": "Extra classes for the image, such as object position"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use MediaSlot for page photos instead of a raw <img>; drop the file into src/assets/photos/ and it appears."
+    ]
+  }
+}

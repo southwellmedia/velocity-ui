@@ -1,0 +1,88 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials",
+  "type": "registry:ui",
+  "title": "Testimonials",
+  "description": "Customer quotes in a grid of cards with name, role, optional avatar and star rating.",
+  "categories": [
+    "sections"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/band.json",
+    "https://ui.deployvelocity.com/r/card.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/Testimonials.astro",
+      "type": "registry:component",
+      "target": "src/components/blocks/Testimonials.astro",
+      "content": "---\n/**\n * Quotes from customers in a grid of cards, with an optional star rating.\n * Only publish real testimonials you have permission to use.\n */\nimport Card from '@/components/ui/data-display/Card/Card.astro';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Band from './Band.astro';\nimport type { BandTone } from './band.variants';\n\ninterface Testimonial {\n  quote: string;\n  name: string;\n  role?: string;\n  /** Image URL for a small round portrait */\n  avatar?: string;\n  rating?: 1 | 2 | 3 | 4 | 5;\n}\n\ninterface Props {\n  items: Testimonial[];\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  /** Cards per row from lg up */\n  columns?: 2 | 3;\n  id?: string;\n  class?: string;\n}\n\nconst { items, eyebrow, title, lead, tone = 'default', columns = 3, id, class: className } = Astro.props;\nconst t = useTranslations(getLocale(Astro));\n---\n\n<Band id={id} eyebrow={eyebrow} title={title} lead={lead} tone={tone} class={className}>\n  <ul class={cn('grid gap-6 md:grid-cols-2', columns === 3 && 'lg:grid-cols-3')}>\n    {\n      items.map(({ quote, name, role, avatar, rating }) => (\n        <li>\n          <Card padding=\"lg\" class=\"h-full\">\n            <figure class=\"flex h-full flex-col gap-5\">\n              {rating && (\n                <span role=\"img\" aria-label={t('sections.rating', { rating })} class=\"text-primary flex gap-0.5\">\n                  {Array.from({ length: 5 }, (_, i) => (\n                    <Icon name=\"star\" size=\"sm\" class={i < rating ? 'fill-current' : 'opacity-30'} />\n                  ))}\n                </span>\n              )}\n              <blockquote class=\"text-foreground text-lg leading-snug\">“{quote}”</blockquote>\n              <figcaption class=\"mt-auto flex items-center gap-3\">\n                {avatar && (\n                  <img\n                    src={avatar}\n                    alt=\"\"\n                    width=\"40\"\n                    height=\"40\"\n                    loading=\"lazy\"\n                    class=\"h-10 w-10 rounded-full object-cover\"\n                  />\n                )}\n                <span class=\"text-sm\">\n                  <span class=\"text-foreground block font-semibold\">{name}</span>\n                  {role && <span class=\"text-foreground-muted block\">{role}</span>}\n                </span>\n              </figcaption>\n            </figure>\n          </Card>\n        </li>\n      ))\n    }\n  </ul>\n</Band>\n"
+    }
+  ],
+  "docs": "---\nimport Testimonials from '@/components/blocks/Testimonials.astro';\n---\n\n<Testimonials\n  title=\"What customers say\"\n  items={[\n    { quote: 'Fast, friendly and on time.', name: 'Ana Ruiz', role: 'Patient since 2021', rating: 5 },\n    { quote: 'The best decision we made this year.', name: 'Sam Lee', role: 'Owner, Lee & Co' },\n  ]}\n/>",
+  "meta": {
+    "group": "sections",
+    "react": false,
+    "props": [
+      {
+        "name": "items",
+        "type": "Testimonial[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "lead",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "tone",
+        "type": "BandTone",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "columns",
+        "type": "2 | 3",
+        "required": false,
+        "doc": "Cards per row from lg up",
+        "default": "3"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [
+      "interface Testimonial {\n  quote: string;\n  name: string;\n  role?: string;\n  /** Image URL for a small round portrait */\n  avatar?: string;\n  rating?: 1 | 2 | 3 | 4 | 5;\n}"
+    ],
+    "tips": [
+      "Use Testimonials for quotes and reviews instead of hand-built quote cards. Only publish real, permitted testimonials."
+    ]
+  }
+}

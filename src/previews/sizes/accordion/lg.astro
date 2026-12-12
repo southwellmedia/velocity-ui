@@ -1,0 +1,13 @@
+---
+// Made by scripts/sync.mjs from the registry example of "accordion". Don't edit: write src/previews/custom/accordion.astro instead.
+import Accordion from '@/components/ui/overlay/Accordion/Accordion.astro';
+---
+
+<Accordion size="lg"
+  variant="card"
+  exclusive
+  items={[
+    { title: 'Is it free?', content: 'Yes, Velocity is MIT licensed.', defaultOpen: true },
+    { title: 'Can I use React?', content: 'Yes, as islands.' },
+  ]}
+/>

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hours",
+  "type": "registry:ui",
+  "title": "Hours",
+  "description": "Opening hours table (days as row headers, times in tabular figures) with an optional note and per-row data attributes for a \"today\" highlight; in its own band or bare inside another layout.",
+  "categories": [
+    "sections"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/band.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/Hours.astro",
+      "type": "registry:component",
+      "target": "src/components/blocks/Hours.astro",
+      "content": "---\n/**\n * Opening hours as a small table: each row's days are a row header, times are\n * right-aligned in tabular figures. Renders in its own band, or `bare` inside\n * another layout. The hours are static; for a live \"open now\" status or a\n * highlighted \"today\" row, add a script that reads each row's `data` attributes.\n */\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Band from './Band.astro';\nimport type { BandTone } from './band.variants';\n\ninterface Row {\n  days: string;\n  time: string;\n  /** data-* attributes for the row, e.g. { from: '1', to: '5' } becomes data-from / data-to */\n  data?: Record<string, string | number>;\n}\n\ninterface Props {\n  rows: Row[];\n  note?: string;\n  /** Screen-reader caption for the table; defaults to \"Hours\" */\n  caption?: string;\n  /** Show the Day / Hours column headers (they're always there for screen readers) */\n  header?: boolean;\n  /** Column header text; defaults to the built-in \"Day\" and \"Hours\" */\n  dayLabel?: string;\n  timeLabel?: string;\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  /** Render only the table and note, without a band */\n  bare?: boolean;\n  id?: string;\n  class?: string;\n}\n\nconst {\n  rows,\n  note,\n  caption,\n  header = true,\n  dayLabel,\n  timeLabel,\n  eyebrow,\n  title,\n  lead,\n  tone = 'default',\n  bare = false,\n  id,\n  class: className,\n} = Astro.props;\nconst t = useTranslations(getLocale(Astro));\nconst dataAttrs = (data: Row['data']) =>\n  Object.fromEntries(Object.entries(data ?? {}).map(([key, value]) => [`data-${key}`, String(value)]));\n---\n\n{\n  bare ? (\n    <div class={cn('max-w-md', className)}>\n      <table class=\"w-full text-sm\">\n        <caption class=\"sr-only\">{caption ?? t('sections.hours')}</caption>\n        <thead class={cn(!header && 'sr-only')}>\n          <tr class=\"border-border text-foreground-muted border-b text-xs\">\n            <th scope=\"col\" class=\"py-2 pr-4 text-left font-medium\">\n              {dayLabel ?? t('sections.day')}\n            </th>\n            <th scope=\"col\" class=\"py-2 text-right font-medium\">\n              {timeLabel ?? t('sections.hours')}\n            </th>\n          </tr>\n        </thead>\n        <tbody>\n          {rows.map((row) => (\n            <tr class=\"border-border border-b last:border-b-0\" {...dataAttrs(row.data)}>\n              <th scope=\"row\" class=\"text-foreground py-2 pr-4 text-left font-semibold\">\n                {row.days}\n              </th>\n              <td class=\"text-foreground-secondary py-2 text-right tabular-nums\">{row.time}</td>\n            </tr>\n          ))}\n        </tbody>\n      </table>\n      {note && <p class=\"text-foreground-muted mt-4 text-sm\">{note}</p>}\n    </div>\n  ) : (\n    <Band id={id} eyebrow={eyebrow} title={title} lead={lead} tone={tone} class={className}>\n      <Astro.self rows={rows} note={note} caption={caption} header={header} dayLabel={dayLabel} timeLabel={timeLabel} bare />\n    </Band>\n  )\n}\n"
+    }
+  ],
+  "docs": "---\nimport Hours from '@/components/blocks/Hours.astro';\n---\n\n<Hours\n  bare\n  rows={[\n    { days: 'Mon–Fri', time: '8:00–18:00' },\n    { days: 'Sat', time: '9:00–13:00' },\n  ]}\n  note=\"Closed on public holidays.\"\n/>",
+  "meta": {
+    "group": "sections",
+    "react": false,
+    "props": [
+      {
+        "name": "rows",
+        "type": "Row[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "note",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "caption",
+        "type": "string",
+        "required": false,
+        "doc": "Screen-reader caption for the table; defaults to \"Hours\""
+      },
+      {
+        "name": "header",
+        "type": "boolean",
+        "required": false,
+        "doc": "Show the Day / Hours column headers (they're always there for screen readers)",
+        "default": "true"
+      },
+      {
+        "name": "dayLabel",
+        "type": "string",
+        "required": false,
+        "doc": "Column header text; defaults to the built-in \"Day\" and \"Hours\""
+      },
+      {
+        "name": "timeLabel",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "lead",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "tone",
+        "type": "BandTone",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "bare",
+        "type": "boolean",
+        "required": false,
+        "doc": "Render only the table and note, without a band",
+        "default": "false"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [
+      "interface Row {\n  days: string;\n  time: string;\n  /** data-* attributes for the row, e.g. { from: '1', to: '5' } becomes data-from / data-to */\n  data?: Record<string, string | number>;\n}"
+    ],
+    "tips": [
+      "Use Hours for opening times instead of a hand-built table or list."
+    ]
+  }
+}

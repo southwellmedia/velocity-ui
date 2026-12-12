@@ -12,7 +12,7 @@
     "sync:check": "node scripts/sync.mjs --check",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "validate": "astro check && vitest run && astro build"
+    "validate": "astro check && vitest run && node --test cli/test/*.test.mjs && astro build"
   },
   "dependencies": {
     "@astrojs/react": "7.1.10",

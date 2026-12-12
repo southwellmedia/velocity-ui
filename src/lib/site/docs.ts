@@ -3,6 +3,7 @@
  * scripts/sync.mjs from the Velocity UI registry).
  */
 import data from '@/data/registry.json';
+import { withSize } from '../../../scripts/sizes.mjs';
 
 export interface Prop {
   name: string;
@@ -26,10 +27,18 @@ export interface Component {
   files: string[];
   dependencies: string[];
   uses: string[];
+  /** The sizes its preview switches between, when it comes in sizes. */
+  sizes?: string[];
+  defaultSize?: string;
 }
 
+/** The registry example with every use of the component at one size. */
+export const exampleAt = (component: Component, size: string) => withSize(component.example, component.title, size);
+
 /** Where the registry is served; the install commands point here. */
-export const REGISTRY = 'https://demo.deployvelocity.com/r';
+export const REGISTRY = 'https://ui.deployvelocity.com/r';
+/** The command that installs components. */
+export const CLI = 'npx @velocity-astro/ui';
 export const GITHUB = 'https://github.com/southwellmedia/velocity';
 
 /** Groups of the side column, in order. */
@@ -65,11 +74,11 @@ export const grouped = GROUPS.map((group) => ({ ...group, components: components
   (group) => group.components.length > 0,
 );
 
-export const installCommand = (name: string) => `npx shadcn@latest add ${REGISTRY}/${name}.json`;
+export const installCommand = (name: string) => `${CLI} add ${name}`;
 
 /** Sections, heroes and bars fill the width; everything else is centred. */
 export const isWide = (c: Pick<Component, 'name' | 'group'>) =>
-  ['sections', 'hero'].includes(c.group) || c.name === 'announcement-bar';
+  (['sections', 'hero'].includes(c.group) && c.name !== 'hours') || c.name === 'announcement-bar';
 
 /** Words for a page's head: `<h1>` and the like as plain words. */
 export const plainText = (text: string) => text.replace(/<\/?([a-z][\w-]*)\s*\/?>/gi, '$1');

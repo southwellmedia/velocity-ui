@@ -1,0 +1,99 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "type": "registry:ui",
+  "title": "Toggle",
+  "description": "A button that stays pressed (aria-pressed), with icon, icon-only and outline variants; fires velocity:toggle and can send a value with a form while pressed.",
+  "categories": [
+    "form"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form/Toggle/Toggle.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Toggle/Toggle.astro",
+      "content": "---\n/**\n * A button that stays pressed: bold on or off, a filter, \"show only open\".\n * It is a <button aria-pressed>, so screen readers say pressed or not pressed.\n * Clicking flips it and fires a `velocity:toggle` event with `detail.pressed`.\n * For one choice out of several, use ToggleGroup.\n *\n *   <Toggle label=\"Bold\" icon=\"bold\" iconOnly />\n *   <Toggle pressed name=\"open\" value=\"1\">Open now</Toggle>\n *\n * With `name`, a hidden input sends `value` with a form while it is pressed.\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Icon from '../../primitives/Icon/Icon.astro';\nimport { toggleVariants, type ToggleVariants } from './toggle.variants';\n\ninterface Props extends Omit<HTMLAttributes<'button'>, 'name' | 'value'> {\n  pressed?: boolean;\n  /** A Lucide icon name */\n  icon?: string;\n  /** Show only the icon; `label` becomes its accessible name */\n  iconOnly?: boolean;\n  label?: string;\n  name?: string;\n  value?: string;\n  variant?: NonNullable<ToggleVariants['variant']>;\n  size?: NonNullable<ToggleVariants['size']>;\n}\n\nconst {\n  pressed = false,\n  icon,\n  iconOnly = false,\n  label,\n  name,\n  value = 'on',\n  variant = 'default',\n  size = 'md',\n  class: className,\n  ...attrs\n} = Astro.props;\n---\n\n<button\n  type=\"button\"\n  aria-pressed={pressed ? 'true' : 'false'}\n  aria-label={iconOnly ? label : undefined}\n  class={cn(toggleVariants({ variant, size, iconOnly }), className)}\n  data-toggle\n  data-pressed-initial={pressed ? 'true' : 'false'}\n  {...attrs}\n>\n  {icon && <Icon name={icon} size=\"sm\" />}\n  {!iconOnly && (Astro.slots.has('default') ? <slot /> : label)}\n  {\n    name && (\n      <input\n        type=\"hidden\"\n        name={name}\n        value={value}\n        form={attrs.form}\n        disabled={!pressed || Boolean(attrs.disabled)}\n        data-toggle-input\n      />\n    )\n  }\n</button>\n\n<script>\n  function initToggles() {\n    if (document.documentElement.dataset.togglesInit) return;\n    document.documentElement.dataset.togglesInit = 'true';\n    document.addEventListener('click', (event) => {\n      const button = (event.target as Element).closest<HTMLButtonElement>('button[data-toggle]');\n      if (!button || button.disabled) return;\n      const pressed = button.getAttribute('aria-pressed') !== 'true';\n      button.setAttribute('aria-pressed', String(pressed));\n      const input = button.querySelector<HTMLInputElement>('[data-toggle-input]');\n      if (input) input.disabled = !pressed;\n      button.dispatchEvent(new CustomEvent('velocity:toggle', { bubbles: true, detail: { pressed } }));\n    });\n    // A form reset puts each toggle back as the page drew it. The hidden input's\n    // disabled state is not something a native reset restores.\n    document.addEventListener('reset', (event) => {\n      const form = event.target as HTMLFormElement;\n      for (const button of Array.from(form.elements)) {\n        if (!(button instanceof HTMLButtonElement) || !button.matches('[data-toggle]')) continue;\n        const pressed = button.dataset.pressedInitial === 'true';\n        button.setAttribute('aria-pressed', String(pressed));\n        const input = button.querySelector<HTMLInputElement>('[data-toggle-input]');\n        if (input) input.disabled = !pressed || button.disabled;\n      }\n    });\n  }\n\n  initToggles();\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/form/Toggle/toggle.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Toggle/toggle.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const toggleVariants = cva(\n  [\n    'inline-flex items-center justify-center gap-1.5 font-medium transition-colors',\n    'rounded-[var(--theme-radius-md)]',\n    'focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none',\n    'disabled:pointer-events-none disabled:opacity-50',\n    'text-foreground-secondary hover:bg-secondary hover:text-foreground',\n    'aria-pressed:bg-secondary aria-pressed:text-foreground',\n  ],\n  {\n    variants: {\n      variant: {\n        default: 'bg-transparent',\n        outline: 'border-border border bg-transparent aria-pressed:border-border-strong',\n      },\n      size: {\n        sm: 'h-8 px-2.5 text-xs',\n        md: 'h-9 px-3 text-sm',\n        lg: 'h-10 px-3.5 text-sm',\n      },\n      iconOnly: { true: 'px-0' },\n    },\n    compoundVariants: [\n      { iconOnly: true, size: 'sm', class: 'w-8' },\n      { iconOnly: true, size: 'md', class: 'w-9' },\n      { iconOnly: true, size: 'lg', class: 'w-10' },\n    ],\n    defaultVariants: { variant: 'default', size: 'md' },\n  }\n);\n\nexport type ToggleVariants = VariantProps<typeof toggleVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/form/Toggle/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Toggle/index.ts",
+      "content": "export { default } from './Toggle.astro';\nexport { toggleVariants, type ToggleVariants } from './toggle.variants';\n"
+    }
+  ],
+  "docs": "---\nimport Toggle from '@/components/ui/form/Toggle/Toggle.astro';\n---\n\n<Toggle label=\"Bold\" icon=\"bold\" iconOnly />\n<Toggle name=\"open\" value=\"1\" variant=\"outline\">Open now</Toggle>",
+  "meta": {
+    "group": "form",
+    "react": false,
+    "props": [
+      {
+        "name": "pressed",
+        "type": "boolean",
+        "required": false,
+        "doc": "",
+        "default": "false"
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "required": false,
+        "doc": "A Lucide icon name"
+      },
+      {
+        "name": "iconOnly",
+        "type": "boolean",
+        "required": false,
+        "doc": "Show only the icon; `label` becomes its accessible name",
+        "default": "false"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "doc": "",
+        "default": "'on'"
+      },
+      {
+        "name": "variant",
+        "type": "NonNullable<ToggleVariants['variant']>",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "size",
+        "type": "NonNullable<ToggleVariants['size']>",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use ToggleGroup for one choice out of several, and Switch for a setting that turns on or off."
+    ]
+  }
+}

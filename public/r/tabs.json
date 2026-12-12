@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Horizontal tabs with keyboard navigation; panels are children marked data-tab-content=\"<tab id>\".",
+  "categories": [
+    "overlay"
+  ],
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/overlay/Tabs/Tabs.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/overlay/Tabs/Tabs.astro",
+      "content": "---\n/**\n * Tabs Component\n * Accessible tabbed interface with keyboard navigation\n *\n * Usage:\n * <Tabs tabs={[{ id: 'tab1', label: 'Tab 1' }, { id: 'tab2', label: 'Tab 2' }]}>\n *   <div data-tab-content=\"tab1\">Content for tab 1</div>\n *   <div data-tab-content=\"tab2\">Content for tab 2</div>\n * </Tabs>\n */\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\n\ninterface Tab {\n  id: string;\n  label: string;\n}\n\ninterface Props {\n  tabs: Tab[];\n  defaultValue?: string;\n  class?: string;\n}\n\nconst { tabs, defaultValue = tabs[0]?.id, class: className } = Astro.props;\nconst t = useTranslations(getLocale(Astro));\n---\n\n<div class={cn('w-full', className)} data-tabs data-default={defaultValue}>\n  <!-- Tab List -->\n  <div class=\"flex border-b border-border\" role=\"tablist\" aria-label={t('a11y.tabs')}>\n    {tabs.map((tab) => (\n      <button\n        type=\"button\"\n        role=\"tab\"\n        id={`tab-${tab.id}`}\n        aria-selected={tab.id === defaultValue ? 'true' : 'false'}\n        aria-controls={`panel-${tab.id}`}\n        tabindex={tab.id === defaultValue ? 0 : -1}\n        class={cn(\n          'px-4 py-2.5 text-sm font-medium -mb-px border-b-2 transition-colors',\n          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',\n          tab.id === defaultValue\n            ? 'border-foreground text-foreground'\n            : 'border-transparent text-foreground-muted hover:text-foreground hover:border-border'\n        )}\n        data-tab-trigger={tab.id}\n      >\n        {tab.label}\n      </button>\n    ))}\n  </div>\n\n  <!-- Tab Panels Container -->\n  <div class=\"mt-4 tabs-content\">\n    <slot />\n  </div>\n</div>\n\n<script>\n  function initTabs() {\n    document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((container) => {\n      if (container.dataset.tabsInit) return;\n      container.dataset.tabsInit = 'true';\n\n      const triggers = container.querySelectorAll<HTMLButtonElement>('[data-tab-trigger]');\n      const contentElements = container.querySelectorAll<HTMLElement>('[data-tab-content]');\n      const defaultTab = container.getAttribute('data-default');\n\n      contentElements.forEach((el) => {\n        const tabId = el.getAttribute('data-tab-content');\n        if (tabId !== defaultTab) {\n          el.classList.add('hidden');\n        }\n        el.setAttribute('role', 'tabpanel');\n        el.setAttribute('id', `panel-${tabId}`);\n        el.setAttribute('aria-labelledby', `tab-${tabId}`);\n        el.setAttribute('tabindex', '0');\n      });\n\n      function activateTab(id: string) {\n        triggers.forEach((trigger) => {\n          const isActive = trigger.getAttribute('data-tab-trigger') === id;\n          trigger.setAttribute('aria-selected', String(isActive));\n          trigger.setAttribute('tabindex', isActive ? '0' : '-1');\n\n          if (isActive) {\n            trigger.classList.add('border-foreground', 'text-foreground');\n            trigger.classList.remove('border-transparent', 'text-foreground-muted');\n          } else {\n            trigger.classList.remove('border-foreground', 'text-foreground');\n            trigger.classList.add('border-transparent', 'text-foreground-muted');\n          }\n        });\n\n        contentElements.forEach((el) => {\n          const isActive = el.getAttribute('data-tab-content') === id;\n          if (isActive) {\n            el.classList.remove('hidden');\n            el.classList.add('animate-tab-enter');\n            el.addEventListener('animationend', () => {\n              el.classList.remove('animate-tab-enter');\n            }, { once: true });\n          } else {\n            el.classList.add('hidden');\n            el.classList.remove('animate-tab-enter');\n          }\n        });\n      }\n\n      triggers.forEach((trigger) => {\n        trigger.addEventListener('click', () => {\n          const id = trigger.getAttribute('data-tab-trigger');\n          if (id) activateTab(id);\n        });\n\n        trigger.addEventListener('keydown', (e) => {\n          const triggersArray = Array.from(triggers);\n          const currentIndex = triggersArray.indexOf(trigger);\n          let newIndex: number;\n\n          switch (e.key) {\n            case 'ArrowLeft':\n              newIndex = currentIndex > 0 ? currentIndex - 1 : triggersArray.length - 1;\n              break;\n            case 'ArrowRight':\n              newIndex = currentIndex < triggersArray.length - 1 ? currentIndex + 1 : 0;\n              break;\n            case 'Home':\n              newIndex = 0;\n              break;\n            case 'End':\n              newIndex = triggersArray.length - 1;\n              break;\n            default:\n              return;\n          }\n\n          e.preventDefault();\n          const newTrigger = triggersArray[newIndex];\n          const id = newTrigger.getAttribute('data-tab-trigger');\n          if (id) {\n            activateTab(id);\n            newTrigger.focus();\n          }\n        });\n      });\n    });\n  }\n\n  initTabs();\n  document.addEventListener('astro:page-load', initTabs);\n</script>\n\n<style>\n  .tabs-content > :global([data-tab-content]) {\n    outline: none;\n    border-radius: var(--radius-md);\n  }\n  .tabs-content > :global([data-tab-content]:focus-visible) {\n    outline: 2px solid var(--ring);\n    outline-offset: 2px;\n  }\n</style>\n"
+    },
+    {
+      "path": "src/components/ui/overlay/Tabs/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/overlay/Tabs/index.ts",
+      "content": "export { default } from './Tabs.astro';\nexport { Tabs } from './Tabs';\n"
+    },
+    {
+      "path": "src/components/ui/overlay/Tabs/Tabs.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/overlay/Tabs/Tabs.tsx",
+      "content": "import {\n  useState,\n  useId,\n  useCallback,\n  useRef,\n  Children,\n  isValidElement,\n  cloneElement,\n  type ReactNode,\n  type ReactElement,\n  type KeyboardEvent,\n} from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\n\nexport interface Tab {\n  id: string;\n  label: string;\n}\n\ninterface TabsProps {\n  /** Array of tab definitions */\n  tabs: Tab[];\n  /** Default selected tab ID (uncontrolled mode) */\n  defaultValue?: string;\n  /** Current selected tab ID (controlled mode) */\n  value?: string;\n  /** Callback when tab changes */\n  onChange?: (id: string) => void;\n  /** Additional CSS classes */\n  className?: string;\n  /** Accessible name of the tab list */\n  label?: string;\n  /** Tab panel content - use data-tab-content=\"id\" attribute on children */\n  children: ReactNode;\n}\n\n/**\n * Tabs Component\n *\n * Accessible horizontal tabbed interface with keyboard navigation.\n * Supports both controlled and uncontrolled modes.\n *\n * @example\n * <Tabs tabs={[{ id: 'tab1', label: 'Tab 1' }, { id: 'tab2', label: 'Tab 2' }]}>\n *   <div data-tab-content=\"tab1\">Content for tab 1</div>\n *   <div data-tab-content=\"tab2\">Content for tab 2</div>\n * </Tabs>\n */\nexport function Tabs({\n  tabs,\n  defaultValue,\n  value,\n  onChange,\n  className,\n  label = 'Tabs',\n  children,\n}: TabsProps) {\n  const generatedId = useId();\n  const isControlled = value !== undefined;\n  const [internalValue, setInternalValue] = useState(defaultValue ?? tabs[0]?.id ?? '');\n  const tablistRef = useRef<HTMLDivElement>(null);\n\n  const activeTabId = isControlled ? value : internalValue;\n\n  const handleTabChange = useCallback(\n    (id: string) => {\n      if (!isControlled) {\n        setInternalValue(id);\n      }\n      onChange?.(id);\n    },\n    [isControlled, onChange],\n  );\n\n  const handleKeyDown = useCallback(\n    (e: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {\n      let newIndex: number;\n\n      switch (e.key) {\n        case 'ArrowLeft':\n          newIndex = currentIndex > 0 ? currentIndex - 1 : tabs.length - 1;\n          break;\n        case 'ArrowRight':\n          newIndex = currentIndex < tabs.length - 1 ? currentIndex + 1 : 0;\n          break;\n        case 'Home':\n          newIndex = 0;\n          break;\n        case 'End':\n          newIndex = tabs.length - 1;\n          break;\n        default:\n          return;\n      }\n\n      e.preventDefault();\n\n      const newTab = tabs[newIndex];\n      if (newTab) {\n        handleTabChange(newTab.id);\n        const tabButton = document.getElementById(`tab-${generatedId}-${newTab.id}`);\n        tabButton?.focus();\n      }\n    },\n    [tabs, generatedId, handleTabChange],\n  );\n\n  // Process children to add panel attributes and visibility control\n  const contentPanels = Children.map(children, (child) => {\n    if (!isValidElement(child)) return null;\n\n    const tabContentId = (child.props as Record<string, unknown>)?.['data-tab-content'] as\n      | string\n      | undefined;\n    if (!tabContentId) return child;\n\n    const isActive = tabContentId === activeTabId;\n\n    return cloneElement(child as ReactElement<Record<string, unknown>>, {\n      role: 'tabpanel',\n      id: `panel-${generatedId}-${tabContentId}`,\n      'aria-labelledby': `tab-${generatedId}-${tabContentId}`,\n      tabIndex: 0,\n      hidden: isActive ? undefined : true,\n      className: cn(\n        (child.props as Record<string, string | undefined>)?.className,\n        'outline-none rounded-md',\n        'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',\n      ),\n    });\n  });\n\n  return (\n    <div className={cn('w-full', className)}>\n      {/* Tab List */}\n      <div\n        ref={tablistRef}\n        className=\"flex border-b border-border\"\n        role=\"tablist\"\n        aria-label={label}\n      >\n        {tabs.map((tab, index) => {\n          const isActive = tab.id === activeTabId;\n\n          return (\n            <button\n              key={tab.id}\n              id={`tab-${generatedId}-${tab.id}`}\n              type=\"button\"\n              role=\"tab\"\n              aria-selected={isActive}\n              aria-controls={`panel-${generatedId}-${tab.id}`}\n              tabIndex={isActive ? 0 : -1}\n              onClick={() => handleTabChange(tab.id)}\n              onKeyDown={(e) => handleKeyDown(e, index)}\n              className={cn(\n                'px-4 py-2.5 text-sm font-medium -mb-px border-b-2 transition-colors',\n                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',\n                isActive\n                  ? 'border-foreground text-foreground'\n                  : 'border-transparent text-foreground-muted hover:text-foreground hover:border-border',\n              )}\n            >\n              {tab.label}\n            </button>\n          );\n        })}\n      </div>\n\n      {/* Tab Panels Container */}\n      <div className=\"mt-4\">{contentPanels}</div>\n    </div>\n  );\n}\n\nexport default Tabs;\n"
+    }
+  ],
+  "docs": "---\nimport Tabs from '@/components/ui/overlay/Tabs/Tabs.astro';\n---\n\n<Tabs tabs={[{ id: 'overview', label: 'Overview' }, { id: 'pricing', label: 'Pricing' }]}>\n  <div data-tab-content=\"overview\">Overview content</div>\n  <div data-tab-content=\"pricing\">Pricing content</div>\n</Tabs>",
+  "meta": {
+    "group": "overlay",
+    "react": true,
+    "props": [
+      {
+        "name": "tabs",
+        "type": "Tab[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "doc": "",
+        "default": "tabs[0]?.id"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [
+      "interface Tab {\n  id: string;\n  label: string;\n}"
+    ],
+    "tips": [
+      "Use VerticalTabs for settings-style navigation with descriptions and icons, and Accordion for long stacked content."
+    ]
+  }
+}

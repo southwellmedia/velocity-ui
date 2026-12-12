@@ -1,0 +1,87 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stats-band",
+  "type": "registry:ui",
+  "title": "StatsBand",
+  "description": "A band of headline numbers, set large over their labels or as StatCards with icons and trends.",
+  "categories": [
+    "sections"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/band.json",
+    "https://ui.deployvelocity.com/r/stat-card.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/StatsBand.astro",
+      "type": "registry:component",
+      "target": "src/components/blocks/StatsBand.astro",
+      "content": "---\n/**\n * A band of headline numbers. `variant=\"plain\"` (default) sets each number\n * large over its label; `variant=\"cards\"` uses StatCard, with an optional icon\n * and trend line.\n */\nimport StatCard from '@/components/patterns/StatCard.astro';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Band from './Band.astro';\nimport type { BandTone } from './band.variants';\n\ninterface Stat {\n  value: string;\n  label: string;\n  /** A Lucide icon name (cards only) */\n  icon?: string;\n  trend?: 'up' | 'down' | 'neutral';\n  trendText?: string;\n}\n\ninterface Props {\n  stats: Stat[];\n  variant?: 'plain' | 'cards';\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  id?: string;\n  class?: string;\n}\n\nconst { stats, variant = 'plain', eyebrow, title, lead, tone = 'default', id, class: className } = Astro.props;\nconst columns = stats.length >= 4 ? 'lg:grid-cols-4' : stats.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2';\n---\n\n<Band id={id} eyebrow={eyebrow} title={title} lead={lead} tone={tone} class={className}>\n  {\n    variant === 'cards' ? (\n      <ul class={cn('grid gap-6 sm:grid-cols-2', columns)}>\n        {stats.map((stat) => (\n          <li>\n            <StatCard label={stat.label} value={stat.value} icon={stat.icon} trend={stat.trend} trendText={stat.trendText} />\n          </li>\n        ))}\n      </ul>\n    ) : (\n      <dl class={cn('grid gap-x-8 gap-y-10 sm:grid-cols-2', columns)}>\n        {stats.map((stat) => (\n          <div class=\"border-border flex flex-col-reverse gap-2 border-t pt-6\">\n            <dt class=\"text-foreground-secondary text-sm\">{stat.label}</dt>\n            <dd class=\"font-display text-foreground m-0 text-4xl font-bold tracking-tight tabular-nums sm:text-5xl\">\n              {stat.value}\n            </dd>\n          </div>\n        ))}\n      </dl>\n    )\n  }\n</Band>\n"
+    }
+  ],
+  "docs": "---\nimport StatsBand from '@/components/blocks/StatsBand.astro';\n---\n\n<StatsBand\n  tone=\"secondary\"\n  stats={[\n    { value: '100', label: 'Lighthouse performance' },\n    { value: '0 KB', label: 'JavaScript by default' },\n    { value: '3', label: 'Languages out of the box' },\n  ]}\n/>",
+  "meta": {
+    "group": "sections",
+    "react": false,
+    "props": [
+      {
+        "name": "stats",
+        "type": "Stat[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "variant",
+        "type": "'plain' | 'cards'",
+        "required": false,
+        "doc": "",
+        "default": "'plain'"
+      },
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "lead",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "tone",
+        "type": "BandTone",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [
+      "interface Stat {\n  value: string;\n  label: string;\n  /** A Lucide icon name (cards only) */\n  icon?: string;\n  trend?: 'up' | 'down' | 'neutral';\n  trendText?: string;\n}"
+    ],
+    "tips": [
+      "Use StatsBand for a row of headline figures; use StatCard alone for a single metric in a dashboard."
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "Inline message box (info, success, warning, error) with an icon, optional title and dismiss button.",
+  "categories": [
+    "feedback"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/feedback/Alert/Alert.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/feedback/Alert/Alert.astro",
+      "content": "---\n/**\n * Alert Component\n * Contextual feedback messages with refined design system integration\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport Icon from '../../primitives/Icon/Icon.astro';\nimport { alertVariants, alertIconColors, alertAccentColors } from './alert.variants';\n\ninterface Props extends HTMLAttributes<'div'> {\n  variant?: 'info' | 'success' | 'warning' | 'error';\n  title?: string;\n  dismissible?: boolean;\n}\n\nconst { variant = 'info', title, dismissible = false, class: className, ...attrs } = Astro.props;\nconst t = useTranslations(getLocale(Astro));\n\nconst icons: Record<string, 'info' | 'check-circle' | 'alert-triangle' | 'x-circle'> = {\n  info: 'info',\n  success: 'check-circle',\n  warning: 'alert-triangle',\n  error: 'x-circle',\n};\n---\n\n<div\n  class={cn(alertVariants({ variant }), className)}\n  role=\"alert\"\n  data-alert\n  {...attrs}\n>\n  {/* Accent bar */}\n  <div class={cn('absolute left-0 top-0 bottom-0 w-1', alertAccentColors[variant])} />\n\n  {/* Icon */}\n  <div class={cn('shrink-0 mt-0.5', alertIconColors[variant])}>\n    <Icon name={icons[variant]} class=\"w-5 h-5\" strokeWidth={2} />\n  </div>\n\n  {/* Content */}\n  <div class=\"flex-1 min-w-0 pl-1\">\n    {title && (\n      <h5 class=\"font-semibold text-sm mb-1 text-foreground\">\n        {title}\n      </h5>\n    )}\n    <div class=\"text-sm leading-relaxed text-foreground-muted\">\n      <slot />\n    </div>\n  </div>\n\n  {/* Dismiss button */}\n  {dismissible && (\n    <button\n      type=\"button\"\n      class=\"shrink-0 p-1 -mr-1 -mt-1 rounded-md text-foreground-muted hover:text-foreground hover:bg-secondary transition-colors\"\n      aria-label={t('a11y.dismiss')}\n      data-dismiss-alert\n    >\n      <Icon name=\"x\" class=\"w-4 h-4\" />\n    </button>\n  )}\n</div>\n\n{dismissible && (\n  <script>\n    function initAlerts() {\n      document.querySelectorAll('[data-dismiss-alert]').forEach((button) => {\n        button.addEventListener('click', () => {\n          const alert = button.closest('[data-alert]');\n          if (alert) {\n            alert.classList.add('opacity-0', 'scale-[0.98]');\n            setTimeout(() => alert.remove(), 150);\n          }\n        });\n      });\n    }\n\n    initAlerts();\n    document.addEventListener('astro:page-load', initAlerts);\n  </script>\n)}\n\n<style>\n  [data-alert] {\n    transition: opacity 150ms ease-out, transform 150ms ease-out;\n  }\n</style>\n"
+    },
+    {
+      "path": "src/components/ui/feedback/Alert/alert.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/feedback/Alert/alert.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const alertVariants = cva(\n  'relative flex gap-4 p-4 rounded-lg border overflow-hidden',\n  {\n    variants: {\n      variant: {\n        info: 'bg-background border-border',\n        success: 'bg-background border-[var(--success)]/30',\n        warning: 'bg-background border-[var(--warning)]/30',\n        error: 'bg-background border-[var(--error)]/30',\n      },\n    },\n    defaultVariants: {\n      variant: 'info',\n    },\n  }\n);\n\nexport const alertIconColors = {\n  info: 'text-foreground-muted',\n  success: 'text-[var(--success)]',\n  warning: 'text-[var(--warning)]',\n  error: 'text-[var(--error)]',\n} as const;\n\nexport const alertAccentColors = {\n  info: 'bg-foreground-muted',\n  success: 'bg-[var(--success)]',\n  warning: 'bg-[var(--warning)]',\n  error: 'bg-[var(--error)]',\n} as const;\n\nexport type AlertVariants = VariantProps<typeof alertVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/feedback/Alert/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/feedback/Alert/index.ts",
+      "content": "export { default } from './Alert.astro';\nexport { Alert } from './Alert';\nexport { alertVariants, alertIconColors, alertAccentColors, type AlertVariants } from './alert.variants';\n"
+    },
+    {
+      "path": "src/components/ui/feedback/Alert/Alert.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/feedback/Alert/Alert.tsx",
+      "content": "import { type HTMLAttributes, type Ref, type ReactNode, useState } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { CircleCheck, CircleX, Info, TriangleAlert, X } from 'lucide-react';\nimport { alertVariants, alertIconColors, alertAccentColors, type AlertVariants } from './alert.variants';\n\ninterface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ref' | 'title'> {\n  ref?: Ref<HTMLDivElement>;\n  variant?: NonNullable<AlertVariants['variant']>;\n  title?: string;\n  dismissible?: boolean;\n  onDismiss?: () => void;\n  /** Accessible name of the dismiss button */\n  dismissLabel?: string;\n  children?: ReactNode;\n}\n\nconst icons = {\n  info: Info,\n  success: CircleCheck,\n  warning: TriangleAlert,\n  error: CircleX,\n} as const;\n\nexport function Alert({ ref, variant = 'info', title, dismissible = false, onDismiss, dismissLabel = 'Dismiss', className, children, ...rest }: AlertProps) {\n  const [dismissed, setDismissed] = useState(false);\n  const [hiding, setHiding] = useState(false);\n\n  if (dismissed) return null;\n  const VariantIcon = icons[variant as keyof typeof icons] ?? Info;\n\n  const handleDismiss = () => {\n    setHiding(true);\n    setTimeout(() => {\n      setDismissed(true);\n      onDismiss?.();\n    }, 150);\n  };\n\n  return (\n    <div\n      ref={ref}\n      className={cn(\n        alertVariants({ variant }),\n        hiding && 'opacity-0 scale-[0.98]',\n        className\n      )}\n      style={{ transition: 'opacity 150ms ease-out, transform 150ms ease-out' }}\n      role=\"alert\"\n      {...rest}\n    >\n      <div className={cn('absolute left-0 top-0 bottom-0 w-1', alertAccentColors[variant])} />\n\n      <div className={cn('shrink-0 mt-0.5', alertIconColors[variant])}>\n        <VariantIcon className=\"w-5 h-5\" aria-hidden=\"true\" />\n      </div>\n\n      <div className=\"flex-1 min-w-0 pl-1\">\n        {title && (\n          <h5 className=\"font-semibold text-sm mb-1 text-foreground\">{title}</h5>\n        )}\n        <div className=\"text-sm leading-relaxed text-foreground-muted\">{children}</div>\n      </div>\n\n      {dismissible && (\n        <button\n          type=\"button\"\n          className=\"shrink-0 p-1 -mr-1 -mt-1 rounded-md text-foreground-muted hover:text-foreground hover:bg-secondary transition-colors\"\n          aria-label={dismissLabel}\n          onClick={handleDismiss}\n        >\n          <X className=\"w-4 h-4\" aria-hidden=\"true\" />\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default Alert;\n"
+    }
+  ],
+  "docs": "---\nimport Alert from '@/components/ui/feedback/Alert/Alert.astro';\n---\n\n<Alert variant=\"warning\" title=\"Scheduled maintenance\" dismissible>\n  The dashboard is read-only on Sunday from 02:00 to 04:00 UTC.\n</Alert>",
+  "meta": {
+    "group": "feedback",
+    "react": true,
+    "props": [
+      {
+        "name": "variant",
+        "type": "'info' | 'success' | 'warning' | 'error'",
+        "required": false,
+        "doc": "",
+        "default": "'info'"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "dismissible",
+        "type": "boolean",
+        "required": false,
+        "doc": "",
+        "default": "false"
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Toast for transient notifications triggered from a React island; Alert is static, in-page content."
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "type": "registry:ui",
+  "title": "Table",
+  "description": "Responsive data table rendered from columns and rows arrays, with hover, striped and compact options, a caption for screen readers, row headers and icon cells.",
+  "categories": [
+    "data-display"
+  ],
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/data-display/Table/Table.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Table/Table.astro",
+      "content": "---\n/**\n * Table Component\n * A styled data table with hover rows and responsive design.\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Icon from '../../primitives/Icon/Icon.astro';\n\ninterface Column {\n  key: string;\n  label: string;\n  align?: 'left' | 'center' | 'right';\n  class?: string;\n  /** This column names each row (rendered as <th scope=\"row\">) */\n  rowHeader?: boolean;\n}\n\n/**\n * A cell that is more than text: an icon, with `label` read to screen readers\n * in its place (a check for \"Included\"), or text with its own class.\n */\ninterface Cell {\n  icon?: string;\n  text?: string;\n  /** Read instead of the icon or text */\n  label?: string;\n  class?: string;\n}\n\ninterface Props extends HTMLAttributes<'div'> {\n  columns: Column[];\n  /** Each value is text, a number or a Cell */\n  rows: Record<string, unknown>[];\n  /** Names the table for screen readers */\n  caption?: string;\n  /** Enable row hover highlighting */\n  hoverable?: boolean;\n  /** Enable row striping */\n  striped?: boolean;\n  /** Make table compact */\n  compact?: boolean;\n}\n\nconst {\n  columns,\n  rows,\n  hoverable = true,\n  striped = false,\n  compact = false,\n  caption,\n  class: className,\n  ...attrs\n} = Astro.props;\n\nconst alignClasses = {\n  left: 'text-left',\n  center: 'text-center',\n  right: 'text-right',\n};\n\nconst cellPadding = compact ? 'px-3 py-2' : 'px-4 py-3';\nconst isCell = (value: unknown): value is Cell => typeof value === 'object' && value !== null;\n---\n\n<div class={cn('w-full overflow-auto rounded-lg border border-border', className)} {...attrs}>\n  <table class=\"w-full text-sm\">\n    {caption && <caption class=\"sr-only\">{caption}</caption>}\n    <thead>\n      <tr class=\"border-b border-border bg-secondary/50\">\n        {columns.map((col) => (\n          <th\n            scope=\"col\"\n            class={cn(\n              cellPadding,\n              'font-medium text-foreground-muted',\n              alignClasses[col.align || 'left'],\n              col.class\n            )}\n          >\n            {col.label}\n          </th>\n        ))}\n      </tr>\n    </thead>\n    <tbody>\n      {rows.map((row, i) => (\n        <tr\n          class={cn(\n            'border-b border-border last:border-b-0',\n            'transition-colors',\n            hoverable && 'hover:bg-secondary/30',\n            striped && i % 2 === 1 && 'bg-secondary/20'\n          )}\n        >\n          {columns.map((col) => {\n            const value = row[col.key];\n            const cell = isCell(value) ? value : undefined;\n            const Tag = col.rowHeader ? 'th' : 'td';\n            return (\n              <Tag\n                scope={col.rowHeader ? 'row' : undefined}\n                class={cn(\n                  cellPadding,\n                  'text-foreground',\n                  col.rowHeader && 'font-medium',\n                  alignClasses[col.align || 'left'],\n                  col.class,\n                  cell?.class\n                )}\n              >\n                {cell ? (\n                  <Fragment>\n                    {cell.icon && <Icon name={cell.icon} size=\"sm\" class=\"inline\" />}\n                    {cell.text && <span aria-hidden={cell.label ? 'true' : undefined}>{cell.text}</span>}\n                    {cell.label && <span class=\"sr-only\">{cell.label}</span>}\n                  </Fragment>\n                ) : (\n                  String(value ?? '')\n                )}\n              </Tag>\n            );\n          })}\n        </tr>\n      ))}\n    </tbody>\n  </table>\n</div>\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Table/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Table/index.ts",
+      "content": "export { default } from './Table.astro';\nexport { Table } from './Table';\n"
+    },
+    {
+      "path": "src/components/ui/data-display/Table/Table.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/Table/Table.tsx",
+      "content": "/**\n * Table Component (React)\n * A styled data table with hover rows and responsive design.\n */\nimport { isValidElement, type HTMLAttributes } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Column {\n  key: string;\n  label: string;\n  align?: 'left' | 'center' | 'right';\n  class?: string;\n  /** This column names each row (rendered as <th scope=\"row\">) */\n  rowHeader?: boolean;\n}\n\ninterface TableProps extends HTMLAttributes<HTMLDivElement> {\n  columns: Column[];\n  /** Each value is text, a number or a React element */\n  rows: Record<string, unknown>[];\n  /** Names the table for screen readers */\n  caption?: string;\n  /** Enable row hover highlighting */\n  hoverable?: boolean;\n  /** Enable row striping */\n  striped?: boolean;\n  /** Make table compact */\n  compact?: boolean;\n}\n\nconst alignClasses = {\n  left: 'text-left',\n  center: 'text-center',\n  right: 'text-right',\n};\n\nexport function Table({\n  columns,\n  rows,\n  hoverable = true,\n  striped = false,\n  compact = false,\n  caption,\n  className,\n  ...attrs\n}: TableProps) {\n  const cellPadding = compact ? 'px-3 py-2' : 'px-4 py-3';\n\n  return (\n    <div\n      className={cn('overflow-auto rounded-lg border border-border', className)}\n      {...attrs}\n    >\n      <table className=\"w-full text-sm\">\n        {caption && <caption className=\"sr-only\">{caption}</caption>}\n        <thead>\n          <tr className=\"border-b border-border bg-secondary/50\">\n            {columns.map((col) => (\n              <th\n                key={col.key}\n                scope=\"col\"\n                className={cn(\n                  cellPadding,\n                  'font-medium text-foreground-muted',\n                  alignClasses[col.align || 'left'],\n                  col.class,\n                )}\n              >\n                {col.label}\n              </th>\n            ))}\n          </tr>\n        </thead>\n        <tbody>\n          {rows.map((row, i) => (\n            <tr\n              key={i}\n              className={cn(\n                'border-b border-border last:border-b-0',\n                'transition-colors',\n                hoverable && 'hover:bg-secondary/30',\n                striped && i % 2 === 1 && 'bg-secondary/20',\n              )}\n            >\n              {columns.map((col) => {\n                const value = row[col.key];\n                const Tag = col.rowHeader ? 'th' : 'td';\n                return (\n                  <Tag\n                    key={col.key}\n                    scope={col.rowHeader ? 'row' : undefined}\n                    className={cn(\n                      cellPadding,\n                      'text-foreground',\n                      col.rowHeader && 'font-medium',\n                      alignClasses[col.align || 'left'],\n                      col.class,\n                    )}\n                  >\n                    {isValidElement(value) ? value : String(value ?? '')}\n                  </Tag>\n                );\n              })}\n            </tr>\n          ))}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n\nexport default Table;\n"
+    }
+  ],
+  "docs": "---\nimport Table from '@/components/ui/data-display/Table/Table.astro';\n---\n\n<Table\n  caption=\"What each plan includes\"\n  columns={[\n    { key: 'feature', label: 'Feature', rowHeader: true },\n    { key: 'starter', label: 'Starter', align: 'center' },\n    { key: 'pro', label: 'Pro', align: 'center' },\n  ]}\n  rows={[\n    { feature: 'Projects', starter: '3', pro: 'Unlimited' },\n    { feature: 'Priority support', starter: { text: '–', label: 'Not included' }, pro: { icon: 'check', label: 'Included' } },\n  ]}\n/>",
+  "meta": {
+    "group": "data-display",
+    "react": true,
+    "props": [
+      {
+        "name": "columns",
+        "type": "Column[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rows",
+        "type": "Record<string, unknown>[]",
+        "required": true,
+        "doc": "Each value is text, a number or a Cell"
+      },
+      {
+        "name": "caption",
+        "type": "string",
+        "required": false,
+        "doc": "Names the table for screen readers"
+      },
+      {
+        "name": "hoverable",
+        "type": "boolean",
+        "required": false,
+        "doc": "Enable row hover highlighting",
+        "default": "true"
+      },
+      {
+        "name": "striped",
+        "type": "boolean",
+        "required": false,
+        "doc": "Enable row striping",
+        "default": "false"
+      },
+      {
+        "name": "compact",
+        "type": "boolean",
+        "required": false,
+        "doc": "Make table compact",
+        "default": "false"
+      }
+    ],
+    "types": [
+      "interface Column {\n  key: string;\n  label: string;\n  align?: 'left' | 'center' | 'right';\n  class?: string;\n  /** This column names each row (rendered as <th scope=\"row\">) */\n  rowHeader?: boolean;\n}"
+    ],
+    "tips": [
+      "A cell is text, or { icon, label } for an icon read as its label (a check for \"Included\"), or { text, class }. For anything richer write a <table> with the same semantic classes."
+    ]
+  }
+}

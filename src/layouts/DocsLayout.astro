@@ -52,7 +52,7 @@ const heading = 'mb-1 px-2.5 text-xs font-medium text-foreground';
     </details>
 
     <aside class="hidden lg:block">
-      <nav aria-label="Docs" class="sticky top-14 -ml-2.5 max-h-[calc(100vh-3.5rem)] overflow-y-auto pb-10 pt-8 pr-3 [scrollbar-width:thin]">
+      <nav aria-label="Docs" data-docs-nav class="sticky top-14 -ml-2.5 max-h-[calc(100vh-3.5rem)] overflow-y-auto pb-10 pt-8 pr-3 [scrollbar-width:thin]">
         <p class={heading}>Getting started</p>
         <ul class="mb-6">
           {guides.map((g) => <li><a href={g.href} aria-current={current === g.id ? 'page' : undefined} class={link}>{g.label}</a></li>)}
@@ -80,7 +80,7 @@ const heading = 'mb-1 px-2.5 text-xs font-medium text-foreground';
           <p class="mb-3 text-xs font-medium text-foreground">On this page</p>
           <ul class="space-y-2 border-l border-border">
             {toc.map((item) => (
-              <li><a href={`#${item.id}`} class="-ml-px block border-l border-transparent pl-3 text-[0.8125rem] text-foreground-muted transition-colors hover:border-foreground hover:text-foreground">{item.label}</a></li>
+              <li><a href={`#${item.id}`} data-toc={item.id} class="-ml-px block border-l border-transparent pl-3 text-[0.8125rem] text-foreground-muted transition-colors hover:border-foreground hover:text-foreground aria-[current=true]:border-foreground aria-[current=true]:font-medium aria-[current=true]:text-foreground">{item.label}</a></li>
             ))}
           </ul>
         </nav>
@@ -88,4 +88,33 @@ const heading = 'mb-1 px-2.5 text-xs font-medium text-foreground';
     ) : <div class="hidden xl:block" />}
   </div>
   <SiteFooter />
+  <script>
+    // The side column keeps its place from page to page, and always shows the page you're on.
+    const nav = document.querySelector<HTMLElement>('[data-docs-nav]');
+    if (nav) {
+      const saved = Number(sessionStorage.getItem('velocity-ui:nav') ?? NaN);
+      if (Number.isFinite(saved)) nav.scrollTop = saved;
+      const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
+      if (active) {
+        const top = active.offsetTop - nav.offsetTop;
+        const outOfView = top < nav.scrollTop + 48 || top > nav.scrollTop + nav.clientHeight - 96;
+        if (outOfView) nav.scrollTop = top - nav.clientHeight / 3;
+      }
+      window.addEventListener('pagehide', () => sessionStorage.setItem('velocity-ui:nav', String(nav.scrollTop)));
+    }
+
+    // "On this page" marks the section being read.
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+    const sections = links.map((a) => document.getElementById(a.dataset.toc ?? '')).filter((el): el is HTMLElement => Boolean(el));
+    if (sections.length) {
+      const mark = () => {
+        const line = window.innerHeight * 0.3;
+        let current = sections[0];
+        for (const section of sections) if (section.getBoundingClientRect().top <= line) current = section;
+        for (const a of links) a.setAttribute('aria-current', String(a.dataset.toc === current.id));
+      };
+      mark();
+      window.addEventListener('scroll', mark, { passive: true });
+    }
+  </script>
 </Layout>

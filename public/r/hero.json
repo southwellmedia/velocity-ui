@@ -1,0 +1,82 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero",
+  "type": "registry:ui",
+  "title": "Hero",
+  "description": "Page-opening hero section, centered or split, with badge, title, description, actions and aside slots plus optional grid and blob backgrounds.",
+  "categories": [
+    "hero"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/badge.json",
+    "https://ui.deployvelocity.com/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/hero/Hero.astro",
+      "type": "registry:component",
+      "target": "src/components/hero/Hero.astro",
+      "content": "---\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { heroSectionVariants, heroBlobVariants } from './hero.variants';\n\ninterface Props extends HTMLAttributes<'section'> {\n  /** Layout mode: centered single column or split two-column */\n  layout?: 'centered' | 'split';\n  /** Vertical padding size */\n  size?: 'sm' | 'md' | 'lg' | 'xl';\n  /** Show background grid pattern */\n  showGrid?: boolean;\n  /** Show decorative gradient blob */\n  showBlob?: boolean;\n  /** Blob position (only applies when showBlob is true) */\n  blobPosition?: 'left' | 'right' | 'center';\n}\n\nconst {\n  layout = 'centered',\n  size = 'lg',\n  showGrid = false,\n  showBlob = false,\n  blobPosition = 'right',\n  class: className,\n  ...attrs\n} = Astro.props;\n\n// Check which slots are provided\nconst hasBadgeSlot = Astro.slots.has('badge');\nconst hasTitleSlot = Astro.slots.has('title');\nconst hasDescriptionSlot = Astro.slots.has('description');\nconst hasActionsSlot = Astro.slots.has('actions');\nconst hasAsideSlot = Astro.slots.has('aside');\n\n// Compute alignment based on layout\nconst alignment = layout === 'centered' ? 'text-center items-center' : 'text-left items-start';\n\n// Compute classes\nconst sectionClasses = cn(heroSectionVariants({ size }), className);\n\nconst contentClasses = cn(\n  'z-10 flex flex-col',\n  alignment\n);\n\nconst gridClasses = cn(\n  'mx-auto grid max-w-6xl grid-cols-1 items-center gap-[var(--space-section-gap)] px-6',\n  layout === 'split' && 'lg:grid-cols-2 lg:gap-[var(--space-section-gap)]'\n);\n---\n\n<section class={sectionClasses} {...attrs}>\n  {/* Background grid pattern */}\n  {showGrid && (\n    <div\n      class=\"bg-grid-pattern pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,white,transparent)] opacity-40\"\n      aria-hidden=\"true\"\n    />\n  )}\n\n  <div class={gridClasses}>\n    {/* Content Column */}\n    <div class={cn(contentClasses, 'order-1 lg:order-none')}>\n      {/* Badge Slot */}\n      {hasBadgeSlot && (\n        <div class=\"mb-[var(--space-heading-gap)]\">\n          <slot name=\"badge\" />\n        </div>\n      )}\n\n      {/* Title Slot */}\n      {hasTitleSlot && (\n        <div class={cn(\n          'mb-[var(--space-heading-gap)]',\n          '[&>h1]:font-display [&>h1]:text-5xl [&>h1]:leading-[1.1] [&>h1]:font-bold [&>h1]:tracking-tight [&>h1]:text-balance [&>h1]:text-foreground md:[&>h1]:text-6xl lg:[&>h1]:text-7xl',\n          '[&>h2]:font-display [&>h2]:text-4xl [&>h2]:leading-[1.1] [&>h2]:font-bold [&>h2]:tracking-tight [&>h2]:text-balance [&>h2]:text-foreground md:[&>h2]:text-5xl lg:[&>h2]:text-6xl'\n        )}>\n          <slot name=\"title\" />\n        </div>\n      )}\n\n      {/* Description Slot */}\n      {hasDescriptionSlot && (\n        <div class={cn(\n          'mb-[var(--space-stack-lg)] max-w-xl text-lg leading-relaxed text-foreground-muted',\n          '[&>p]:text-lg [&>p]:leading-relaxed [&>p]:text-foreground-muted',\n          layout === 'centered' && 'mx-auto'\n        )}>\n          <slot name=\"description\" />\n        </div>\n      )}\n\n      {/* Actions Slot */}\n      {hasActionsSlot && (\n        <div class={cn(\n          'flex w-full flex-col gap-4 sm:w-auto sm:flex-row',\n          layout === 'centered' && 'justify-center'\n        )}>\n          <slot name=\"actions\" />\n        </div>\n      )}\n\n      {/* Default slot for additional content (social proof, etc.) */}\n      <slot />\n    </div>\n\n    {/* Aside Column (for split layout) */}\n    {layout === 'split' && hasAsideSlot && (\n      <div class=\"relative z-10 w-full order-2 lg:order-none\">\n        <slot name=\"aside\" />\n        {/* Decorative blob for split layout */}\n        {showBlob && (\n          <div\n            class={heroBlobVariants({ position: blobPosition })}\n            aria-hidden=\"true\"\n          />\n        )}\n      </div>\n    )}\n\n    {/* Decorative blob for centered layout */}\n    {layout === 'centered' && showBlob && (\n      <div\n        class={heroBlobVariants({ position: blobPosition })}\n        aria-hidden=\"true\"\n      />\n    )}\n  </div>\n</section>\n"
+    },
+    {
+      "path": "src/components/hero/hero.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/hero/hero.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const heroSectionVariants = cva('relative overflow-hidden bg-background', {\n  variants: {\n    size: {\n      sm: 'pt-[var(--space-page-top-sm)] pb-[var(--space-section-sm)]',\n      md: 'pt-[var(--space-page-top)] pb-[var(--space-section-md)]',\n      lg: 'pt-[calc(var(--space-page-top)_+_var(--space-8))] pb-[var(--space-section-lg)]',\n      xl: 'pt-[calc(var(--space-page-top)_+_var(--space-16))] pb-[var(--space-section-xl)]',\n    },\n  },\n  defaultVariants: {\n    size: 'lg',\n  },\n});\n\nexport const heroBlobVariants = cva(\n  'bg-brand-200/20 pointer-events-none absolute h-64 w-64 rounded-full blur-3xl',\n  {\n    variants: {\n      position: {\n        left: '-left-20 -top-20',\n        right: '-right-20 -top-20',\n        center: 'left-1/2 -translate-x-1/2 -top-20',\n      },\n    },\n    defaultVariants: {\n      position: 'right',\n    },\n  }\n);\n\nexport type HeroSectionVariants = VariantProps<typeof heroSectionVariants>;\nexport type HeroBlobVariants = VariantProps<typeof heroBlobVariants>;\n"
+    },
+    {
+      "path": "src/components/hero/index.ts",
+      "type": "registry:component",
+      "target": "src/components/hero/index.ts",
+      "content": "export { default as Hero } from './Hero.astro';\nexport { heroSectionVariants, heroBlobVariants } from './hero.variants';\nexport type { HeroSectionVariants, HeroBlobVariants } from './hero.variants';\n"
+    }
+  ],
+  "docs": "---\nimport Hero from '@/components/hero/Hero.astro';\nimport Badge from '@/components/ui/data-display/Badge/Badge.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Hero layout=\"split\" size=\"lg\" showGrid showBlob>\n  <Badge slot=\"badge\" pill>New</Badge>\n  <h1 slot=\"title\">Build faster sites</h1>\n  <p slot=\"description\">A production-ready Astro starter.</p>\n  <div slot=\"actions\" class=\"flex gap-3\">\n    <Button size=\"lg\" href=\"/contact\">Get started</Button>\n  </div>\n  <img slot=\"aside\" src=\"/screenshot.png\" alt=\"Dashboard screenshot\" />\n</Hero>",
+  "meta": {
+    "group": "hero",
+    "react": false,
+    "props": [
+      {
+        "name": "layout",
+        "type": "'centered' | 'split'",
+        "required": false,
+        "doc": "Layout mode: centered single column or split two-column",
+        "default": "'centered'"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg' | 'xl'",
+        "required": false,
+        "doc": "Vertical padding size",
+        "default": "'lg'"
+      },
+      {
+        "name": "showGrid",
+        "type": "boolean",
+        "required": false,
+        "doc": "Show background grid pattern",
+        "default": "false"
+      },
+      {
+        "name": "showBlob",
+        "type": "boolean",
+        "required": false,
+        "doc": "Show decorative gradient blob",
+        "default": "false"
+      },
+      {
+        "name": "blobPosition",
+        "type": "'left' | 'right' | 'center'",
+        "required": false,
+        "doc": "Blob position (only applies when showBlob is true)",
+        "default": "'right'"
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use PageHeader for inner pages; Hero is for landing and home pages. Put the page's <h1> in the title slot."
+    ]
+  }
+}

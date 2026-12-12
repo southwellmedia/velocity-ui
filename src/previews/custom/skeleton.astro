@@ -1,0 +1,20 @@
+---
+// Hand-written preview: Skeleton as a card still loading, which is how it is used.
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Skeleton from '@/components/ui/data-display/Skeleton/Skeleton.astro';
+---
+
+<Card class="w-80" role="status" aria-busy="true" aria-label="Loading post">
+  <Skeleton height="9rem" class="rounded-lg" />
+  <div class="mt-4 flex items-center gap-3">
+    <Skeleton variant="circular" width="36px" height="36px" />
+    <div class="flex-1 space-y-2">
+      <Skeleton variant="text" width="70%" />
+      <Skeleton variant="text" width="45%" />
+    </div>
+  </div>
+  <div class="mt-4 space-y-2">
+    <Skeleton variant="text" />
+    <Skeleton variant="text" width="85%" />
+  </div>
+</Card>

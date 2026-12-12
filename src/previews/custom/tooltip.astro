@@ -1,0 +1,13 @@
+---
+// Hand-written preview: tooltips on an editor's icon buttons, where they earn their place.
+import Tooltip from '@/components/ui/feedback/Tooltip/Tooltip.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+---
+
+<div class="flex items-center gap-1 rounded-lg border border-border bg-card p-1 shadow-sm">
+  <Tooltip content="Bold" position="bottom"><Button variant="ghost" size="sm" icon leadingIcon="bold" aria-label="Bold" /></Tooltip>
+  <Tooltip content="Italic" position="bottom"><Button variant="ghost" size="sm" icon leadingIcon="italic" aria-label="Italic" /></Tooltip>
+  <Tooltip content="Add a link" position="bottom"><Button variant="ghost" size="sm" icon leadingIcon="link" aria-label="Add a link" /></Tooltip>
+  <span class="mx-1 h-5 w-px bg-border" aria-hidden="true"></span>
+  <Tooltip content="Copy to clipboard" position="bottom"><Button variant="ghost" size="sm" icon leadingIcon="copy" aria-label="Copy" /></Tooltip>
+</div>

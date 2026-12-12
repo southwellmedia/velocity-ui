@@ -1,0 +1,110 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "Accessible on/off toggle (a checkbox with role=\"switch\") with label and description. Other attributes go to the input, so a switch without a visible label can take aria-label.",
+  "categories": [
+    "form"
+  ],
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form/Switch/Switch.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Switch/Switch.astro",
+      "content": "---\n/**\n * Switch Component\n * A toggle switch for binary on/off states.\n * Uses a hidden checkbox for accessibility.\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { generateId } from '@/lib/velocity-ui/utils';\n\n// Other attributes (aria-label for a switch without a visible label, data-*,\n// form, required) go to the input.\ninterface Props extends Omit<HTMLAttributes<'input'>, 'size' | 'type' | 'role'> {\n  label?: string;\n  description?: string;\n  size?: 'sm' | 'md' | 'lg';\n  checked?: boolean;\n  disabled?: boolean;\n  name?: string;\n  value?: string;\n  class?: string;\n  id?: string;\n}\n\nconst {\n  label,\n  description,\n  size = 'md',\n  checked = false,\n  disabled = false,\n  name,\n  value,\n  class: className,\n  id,\n  ...attrs\n} = Astro.props;\n\nconst switchId = id || generateId('switch');\n\nconst trackSizes = {\n  sm: 'h-5 w-9',\n  md: 'h-6 w-11',\n  lg: 'h-7 w-[3.25rem]',\n};\n\nconst thumbSizes = {\n  sm: 'h-4 w-4',\n  md: 'h-5 w-5',\n  lg: 'h-6 w-6',\n};\n\n---\n\n<div class={cn('flex items-start gap-3', className)}>\n  <label\n    for={switchId}\n    class={cn(\n      'relative inline-flex shrink-0 cursor-pointer items-center',\n      disabled && 'cursor-not-allowed opacity-50'\n    )}\n  >\n    <input\n      type=\"checkbox\"\n      id={switchId}\n      class=\"peer sr-only\"\n      checked={checked}\n      disabled={disabled}\n      name={name}\n      value={value}\n      role=\"switch\"\n      aria-checked={checked ? 'true' : 'false'}\n      aria-describedby={description ? `${switchId}-description` : undefined}\n      {...attrs}\n    />\n    <!-- Track -->\n    <div\n      class={cn(\n        'rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out',\n        'bg-border-strong peer-checked:bg-foreground',\n        'peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background',\n        trackSizes[size]\n      )}\n    >\n      <!-- Thumb -->\n      <div\n        class={cn(\n          'rounded-full bg-background shadow-sm transition-transform duration-200 ease-in-out',\n          'translate-x-0',\n          thumbSizes[size]\n        )}\n        data-thumb\n        data-size={size}\n      />\n    </div>\n  </label>\n\n  {(label || description) && (\n    <div class=\"grid gap-0.5\">\n      {label && (\n        <label for={switchId} class={cn('text-sm font-medium text-foreground cursor-pointer', disabled && 'cursor-not-allowed')}>\n          {label}\n        </label>\n      )}\n      {description && (\n        <p id={`${switchId}-description`} class=\"text-xs text-foreground-subtle leading-normal\">{description}</p>\n      )}\n    </div>\n  )}\n</div>\n\n<style>\n  /* Use :has() for checked state since peer-checked can't reach nested thumb */\n  label:has(input:checked) [data-thumb][data-size=\"sm\"] {\n    --tw-translate-x: 1rem;    /* translate-x-4 */\n  }\n  label:has(input:checked) [data-thumb][data-size=\"md\"] {\n    --tw-translate-x: 1.25rem; /* translate-x-5 */\n  }\n  label:has(input:checked) [data-thumb][data-size=\"lg\"] {\n    --tw-translate-x: 1.5rem;  /* translate-x-6 */\n  }\n  label:has(input:checked) > div {\n    background-color: var(--foreground);\n  }\n</style>\n\n<script>\n  function initSwitches() {\n    document.querySelectorAll('[role=\"switch\"]').forEach((input) => {\n      if (input instanceof HTMLInputElement && !input.dataset.switchInit) {\n        input.dataset.switchInit = 'true';\n        input.addEventListener('change', () => {\n          input.setAttribute('aria-checked', input.checked ? 'true' : 'false');\n        });\n      }\n    });\n  }\n  initSwitches();\n  document.addEventListener('astro:page-load', initSwitches);\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/form/Switch/Switch.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Switch/Switch.tsx",
+      "content": "import { type Ref, useId, useState } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { switchTrackVariants, switchThumbVariants } from './switch.variants';\n\ninterface SwitchProps {\n  ref?: Ref<HTMLButtonElement>;\n  label?: string;\n  description?: string;\n  size?: 'sm' | 'md' | 'lg';\n  checked?: boolean;\n  defaultChecked?: boolean;\n  disabled?: boolean;\n  name?: string;\n  value?: string;\n  onCheckedChange?: (checked: boolean) => void;\n  className?: string;\n  id?: string;\n}\n\nexport function Switch({\n  ref,\n  label,\n  description,\n  size = 'md',\n  checked: controlledChecked,\n  defaultChecked = false,\n  disabled = false,\n  name,\n  value,\n  onCheckedChange,\n  className,\n  id,\n}: SwitchProps) {\n  const generatedId = useId();\n  const switchId = id || generatedId;\n  const [internalChecked, setInternalChecked] = useState(defaultChecked);\n\n  const isControlled = controlledChecked !== undefined;\n  const isChecked = isControlled ? controlledChecked : internalChecked;\n\n  const handleClick = () => {\n    if (disabled) return;\n    const newValue = !isChecked;\n    if (!isControlled) {\n      setInternalChecked(newValue);\n    }\n    onCheckedChange?.(newValue);\n  };\n\n  return (\n    <div className={cn('flex items-start gap-3', className)}>\n      <button\n        ref={ref}\n        type=\"button\"\n        role=\"switch\"\n        id={switchId}\n        aria-checked={isChecked}\n        aria-describedby={description ? `${switchId}-description` : undefined}\n        disabled={disabled}\n        onClick={handleClick}\n        className={cn(switchTrackVariants({ size, checked: isChecked }))}\n      >\n        <span className={cn(switchThumbVariants({ size, checked: isChecked }))} />\n      </button>\n\n      {/* Hidden input for form submission */}\n      {name && (\n        <input type=\"hidden\" name={name} value={isChecked ? (value || 'on') : ''} />\n      )}\n\n      {(label || description) && (\n        <div className=\"grid gap-0.5\">\n          {label && (\n            <label\n              htmlFor={switchId}\n              className={cn('text-sm font-medium text-foreground cursor-pointer', disabled && 'cursor-not-allowed')}\n            >\n              {label}\n            </label>\n          )}\n          {description && (\n            <p id={`${switchId}-description`} className=\"text-xs text-foreground-subtle leading-normal\">{description}</p>\n          )}\n        </div>\n      )}\n    </div>\n  );\n}\n\nexport default Switch;\n"
+    },
+    {
+      "path": "src/components/ui/form/Switch/switch.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Switch/switch.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const switchTrackVariants = cva(\n  [\n    'relative inline-flex shrink-0 cursor-pointer rounded-full',\n    'border-2 border-transparent',\n    'transition-colors duration-200 ease-in-out',\n    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',\n    'disabled:cursor-not-allowed disabled:opacity-50',\n  ],\n  {\n    variants: {\n      size: {\n        sm: 'h-5 w-9',\n        md: 'h-6 w-11',\n        lg: 'h-7 w-[3.25rem]',\n      },\n      checked: {\n        true: 'bg-foreground',\n        false: 'bg-border-strong',\n      },\n    },\n    defaultVariants: {\n      size: 'md',\n      checked: false,\n    },\n  }\n);\n\nexport const switchThumbVariants = cva(\n  [\n    'pointer-events-none inline-block rounded-full bg-background shadow-sm',\n    'ring-0 transition-transform duration-200 ease-in-out',\n  ],\n  {\n    variants: {\n      size: {\n        sm: 'h-4 w-4',\n        md: 'h-5 w-5',\n        lg: 'h-6 w-6',\n      },\n      checked: {\n        true: '',\n        false: 'translate-x-0',\n      },\n    },\n    compoundVariants: [\n      { checked: true, size: 'sm', class: 'translate-x-4' },\n      { checked: true, size: 'md', class: 'translate-x-5' },\n      { checked: true, size: 'lg', class: 'translate-x-6' },\n    ],\n    defaultVariants: {\n      size: 'md',\n      checked: false,\n    },\n  }\n);\n\nexport type SwitchVariants = VariantProps<typeof switchTrackVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/form/Switch/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Switch/index.ts",
+      "content": "export { default } from './Switch.astro';\nexport { Switch } from './Switch';\nexport { switchTrackVariants, switchThumbVariants, type SwitchVariants } from './switch.variants';\n"
+    }
+  ],
+  "docs": "---\nimport Switch from '@/components/ui/form/Switch/Switch.astro';\n---\n\n<Switch name=\"updates\" label=\"Product updates\" description=\"One email a month.\" checked />",
+  "meta": {
+    "group": "form",
+    "react": true,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "required": false,
+        "doc": "",
+        "default": "false"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "doc": "",
+        "default": "false"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Checkbox for agreeing to terms or picking several options in a form."
+    ]
+  }
+}

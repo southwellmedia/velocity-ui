@@ -1,0 +1,66 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "Horizontal or vertical divider line, optionally with a centered label.",
+  "categories": [
+    "layout"
+  ],
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/layout/Separator/Separator.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/layout/Separator/Separator.astro",
+      "content": "---\n/**\n * Separator Component\n * A visual divider between content sections\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { separatorVariants } from './separator.variants';\n\ninterface Props extends HTMLAttributes<'div'> {\n  orientation?: 'horizontal' | 'vertical';\n  /** Optional label displayed in the center of the separator */\n  label?: string;\n}\n\nconst { orientation = 'horizontal', label, class: className, ...attrs } = Astro.props;\n---\n\n{label ? (\n  <div\n    class={cn(\n      'flex items-center gap-3',\n      orientation === 'vertical' && 'flex-col h-full',\n      className\n    )}\n    role=\"separator\"\n    aria-orientation={orientation}\n    {...attrs}\n  >\n    <div class={cn(separatorVariants({ orientation }), 'flex-1')} />\n    <span class=\"text-xs font-medium text-muted-foreground whitespace-nowrap\">{label}</span>\n    <div class={cn(separatorVariants({ orientation }), 'flex-1')} />\n  </div>\n) : (\n  <div\n    class={cn(separatorVariants({ orientation }), className)}\n    role=\"separator\"\n    aria-orientation={orientation}\n    {...attrs}\n  />\n)}\n"
+    },
+    {
+      "path": "src/components/ui/layout/Separator/separator.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/layout/Separator/separator.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const separatorVariants = cva('shrink-0 bg-border', {\n  variants: {\n    orientation: {\n      horizontal: 'h-px w-full',\n      vertical: 'h-full w-px',\n    },\n    decorative: {\n      true: '',\n    },\n  },\n  defaultVariants: {\n    orientation: 'horizontal',\n  },\n});\n\nexport type SeparatorVariants = VariantProps<typeof separatorVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/layout/Separator/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/layout/Separator/index.ts",
+      "content": "export { default } from './Separator.astro';\nexport { Separator } from './Separator';\nexport { separatorVariants, type SeparatorVariants } from './separator.variants';\n"
+    },
+    {
+      "path": "src/components/ui/layout/Separator/Separator.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/layout/Separator/Separator.tsx",
+      "content": "import { type HTMLAttributes, type Ref } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { separatorVariants, type SeparatorVariants } from './separator.variants';\n\ninterface SeparatorProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ref'> {\n  ref?: Ref<HTMLDivElement>;\n  orientation?: NonNullable<SeparatorVariants['orientation']>;\n  label?: string;\n}\n\nexport function Separator({ ref, orientation = 'horizontal', label, className, ...rest }: SeparatorProps) {\n  if (label) {\n    return (\n      <div\n        ref={ref}\n        className={cn(\n          'flex items-center gap-3',\n          orientation === 'vertical' && 'flex-col h-full',\n          className\n        )}\n        role=\"separator\"\n        aria-orientation={orientation}\n        {...rest}\n      >\n        <div className={cn(separatorVariants({ orientation }), 'flex-1')} />\n        <span className=\"text-xs font-medium text-muted-foreground whitespace-nowrap\">{label}</span>\n        <div className={cn(separatorVariants({ orientation }), 'flex-1')} />\n      </div>\n    );\n  }\n\n  return (\n    <div\n      ref={ref}\n      className={cn(separatorVariants({ orientation }), className)}\n      role=\"separator\"\n      aria-orientation={orientation}\n      {...rest}\n    />\n  );\n}\n\nexport default Separator;\n"
+    }
+  ],
+  "docs": "---\nimport Separator from '@/components/ui/layout/Separator/Separator.astro';\n---\n\n<Separator label=\"or\" />\n<div class=\"flex h-6 items-center gap-3\">Docs <Separator orientation=\"vertical\" /> Blog</div>",
+  "meta": {
+    "group": "layout",
+    "react": true,
+    "props": [
+      {
+        "name": "orientation",
+        "type": "'horizontal' | 'vertical'",
+        "required": false,
+        "doc": "",
+        "default": "'horizontal'"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "doc": "Optional label displayed in the center of the separator"
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Separator instead of a bare <hr> or bordered <div>."
+    ]
+  }
+}
