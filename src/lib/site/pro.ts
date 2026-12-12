@@ -250,4 +250,108 @@ import EstimateCalculator from '@/components/pro/EstimateCalculator/EstimateCalc
   action="/quote"
 />`,
   },
+  {
+    name: 'marquee',
+    title: 'Marquee',
+    description: 'A row of anything that scrolls on its own: tickers, ribbons, review cards. It stops for the pointer and keyboard, has a pause button where you want it, and wears any look: gap, fade, speed and a class for each part.',
+    motion: 'Endless scroll, edge fade, pause',
+    usage: `---
+import Marquee from '@/components/pro/Marquee/Marquee.astro';
+---
+
+<Marquee label="This week" duration={45} gap="1.5rem" fade="5%" toggle="below">
+  <li>Free shipping over $80</li>
+  <li>New: the Glen rain shell</li>
+  <li>Repairs for life</li>
+</Marquee>`,
+  },
+  {
+    name: 'step-form',
+    title: 'Step form',
+    description: 'A form asked one step at a time, in your own design: the steps are your markup, and it moves on, checks each step, jumps back, sends in place and works without JavaScript. The Premium templates\' booking flows are built on it.',
+    motion: 'Steps slide in, progress fills',
+    usage: `---
+import StepForm from '@/components/pro/StepForm/StepForm.astro';
+---
+
+<StepForm action="/api/cms/submit/booking" steps={['Visit', 'Day', 'Details']}
+  progress="Step {current} of {total}" back="Back" next="Continue" submit="Book it"
+  required="Choose one to continue." sending="Sending…">
+  <fieldset class="pro-step" data-step>
+    <legend class="pro-step-title" data-step-title tabindex="-1">What is it for?</legend>
+    <!-- your own fields -->
+  </fieldset>
+  <!-- one fieldset per step -->
+</StepForm>`,
+  },
+  {
+    name: 'pricing-seats',
+    title: 'Pricing with seats',
+    description: 'Plans with a monthly / annual switch and a seat calculator: each card shows the price per seat and what your team would pay. It wears your design through a class for each part, and reads right without JavaScript.',
+    motion: 'Prices and totals follow the switch and the slider',
+    usage: `---
+import PricingSeats from '@/components/pro/PricingSeats/PricingSeats.astro';
+---
+
+<PricingSeats
+  plans={plans}
+  currency="USD"
+  numberLocale="en-US"
+  annualMonthsFree={2}
+  seats={{ min: 1, max: 100, start: 12 }}
+  labels={labels}
+  cardClass="my-card"
+  featuredButtonClass="my-button-primary"
+/>`,
+  },
+  {
+    name: 'bento-demos',
+    title: 'Bento with live demos',
+    description: 'A bento grid of feature cards whose demos play themselves: words type out, rows step in, numbers count up, lines draw and a real switch flips, on scroll and again on hover or focus. The demos are your own markup, marked with a data attribute.',
+    motion: 'Typing, stepping, counting, drawing, pressing',
+    usage: `---
+import BentoDemos from '@/components/pro/BentoDemos/BentoDemos.astro';
+import BentoCard from '@/components/pro/BentoDemos/BentoCard.astro';
+---
+
+<BentoDemos>
+  <BentoCard span={4} title="Targeting" body="Serve a change to the right people.">
+    <p data-bento-type>plan = team</p>
+    <span data-bento-step>country = NL</span>
+  </BentoCard>
+  <BentoCard span={2} title="Growth" body="Visits this month.">
+    <p data-bento-count>12,480 visits</p>
+  </BentoCard>
+</BentoDemos>`,
+  },
+  {
+    name: 'testimonials',
+    title: 'Testimonials',
+    description: 'Testimonials in five layouts for any theme: a spotlight with the people as tabs, cards with the photo the review is about, a wall with a rating summary and filters, tall portraits with a quote over each, and a scrolling row.',
+    motion: 'Spotlight slides, wall filters, scrolling row',
+    usage: `---
+import Testimonials from '@/components/pro/Testimonials/Testimonials.astro';
+---
+
+<Testimonials
+  variant="wall"
+  items={reviews}
+  summary={{ value: 4.9, count: 8, countLabel: 'from 8 client reviews' }}
+  filters={[{ id: 'buying', label: 'Buying' }]}
+  labels={{ region: 'Client reviews', stars: '{value} out of 5 stars', all: 'All' }}
+>
+  <h2 slot="intro">What our clients say</h2>
+</Testimonials>`,
+  },
+  {
+    name: 'rating',
+    title: 'Rating',
+    description: 'Five stars with the value filled, half stars included, read as one image ("4.6 out of 5, 23 reviews"), in four sizes, with the value and count beside it if you like.',
+    motion: 'None: it is still',
+    usage: `---
+import Rating from '@/components/pro/Rating/Rating.astro';
+---
+
+<Rating value={4.6} count={23} label="4.6 out of 5" countLabel="23 reviews" size="sm" showValue />`,
+  },
 ];
