@@ -82,4 +82,95 @@ import LogoMarquee from '@/components/pro/LogoMarquee/LogoMarquee.astro';
   ]}
 />`,
   },
+  {
+    name: 'pricing-toggle',
+    title: 'Pricing toggle',
+    description: 'Plans side by side with a Monthly / Yearly switch: prices roll to their new value and the featured plan wears a turning border of light. No JavaScript.',
+    motion: 'Rolling prices, turning border light',
+    usage: `---
+import PricingToggle from '@/components/pro/PricingToggle/PricingToggle.astro';
+---
+
+<PricingToggle
+  title="One price per site, no surprises"
+  save="Save 20%"
+  plans={[
+    { name: 'Starter', monthly: 0, yearly: 0, features: ['1 site'], cta: { label: 'Start free', href: '/start' } },
+    { name: 'Studio', monthly: 29, yearly: 23, features: ['10 sites', 'Every Pro block'], cta: { label: 'Try Studio', href: '/studio' }, featured: true },
+    { name: 'Agency', monthly: 79, yearly: 63, features: ['Unlimited sites'], cta: { label: 'Talk to us', href: '/contact' } },
+  ]}
+/>`,
+  },
+  {
+    name: 'testimonial-wall',
+    title: 'Testimonial wall',
+    description: 'A wall of quotes in columns drifting up and down, fading at the edges, stopping for the pointer and keyboard, with a pause button.',
+    motion: 'Drifting columns, edge fade, pause',
+    usage: `---
+import TestimonialWall from '@/components/pro/TestimonialWall/TestimonialWall.astro';
+---
+
+<TestimonialWall
+  title="Agencies ship it to clients"
+  quotes={[
+    { quote: 'The editors haven’t called us since.', name: 'Priya Raman', role: 'Founder, Halden Studio', rating: 5 },
+    { quote: 'It looks like we hired a motion designer.', name: 'Tom Ellis', role: 'Developer' },
+    // nine or more fill three columns best
+  ]}
+/>`,
+  },
+  {
+    name: 'stats-count-up',
+    title: 'Stats count-up',
+    description: 'Big numbers that count up the first time they are seen, each over a line that draws itself. The real numbers stay on the page for search engines and screen readers.',
+    motion: 'Counting numbers, drawing lines',
+    usage: `---
+import StatsCountUp from '@/components/pro/StatsCountUp/StatsCountUp.astro';
+---
+
+<StatsCountUp
+  title="Fast sites, shipped faster"
+  stats={[
+    { value: 2400, prefix: '+', label: 'Sites shipped' },
+    { value: 99.9, decimals: 1, suffix: '%', label: 'Uptime', detail: 'Over the last 12 months' },
+    { value: 0, suffix: ' KB', label: 'JavaScript', detail: 'Shipped by default' },
+  ]}
+/>`,
+  },
+  {
+    name: 'feature-tabs',
+    title: 'Feature tabs',
+    description: 'Features beside one large picture that cross-fades as the tabs change; the chosen tab fills with progress and moves on by itself until someone takes over.',
+    motion: 'Cross-fade, progress line, auto-advance',
+    usage: `---
+import FeatureTabs from '@/components/pro/FeatureTabs/FeatureTabs.astro';
+import editor from '@/assets/editor.png';
+---
+
+<FeatureTabs
+  title="Your client runs the site. You keep the code."
+  features={[
+    { title: 'Edit on the page', text: 'Click a heading and type.', icon: 'mouse-pointer-click', image: { src: editor, alt: 'The visual editor' } },
+    { title: 'Forms that land somewhere', text: 'Every submission becomes a contact.', icon: 'inbox' },
+  ]}
+>
+  <div slot="panel-2">Anything for the second feature’s picture</div>
+</FeatureTabs>`,
+  },
+  {
+    name: 'faq-cta',
+    title: 'FAQ + call to action',
+    description: 'Questions that open smoothly one at a time beside a way to ask your own, and a closing call to action on a panel with drifting light.',
+    motion: 'Smooth open, drifting light',
+    usage: `---
+import FaqCta from '@/components/pro/FaqCta/FaqCta.astro';
+---
+
+<FaqCta
+  title="Questions, answered"
+  faqs={[{ question: 'Can I use it on client sites?', answer: 'Yes, on as many as you like.' }]}
+  contact={{ title: 'Still deciding?', label: 'Ask a question', href: '/contact' }}
+  cta={{ title: 'Make the next site feel expensive', actions: [{ label: 'Get started', href: '/start' }] }}
+/>`,
+  },
 ];
