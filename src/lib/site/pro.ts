@@ -173,4 +173,23 @@ import FaqCta from '@/components/pro/FaqCta/FaqCta.astro';
   cta={{ title: 'Make the next site feel expensive', actions: [{ label: 'Get started', href: '/start' }] }}
 />`,
   },
+  {
+    name: 'backdrops',
+    title: 'Backdrops',
+    description: 'Six moving backdrops for any section: aurora, beam grid, blueprint, contours, night sky and spotlight. One prop picks the look, so a client can choose it in the CMS. Drawn in the theme’s colours, CSS only.',
+    motion: 'Drifting light, running beams, scan, flowing lines, twinkling stars, sweeping cone',
+    usage: `---
+import Band from '@/components/blocks/Band.astro';
+import Backdrop from '@/components/pro/Backdrop/Backdrop.astro';
+---
+
+<!-- night and spotlight are dark: use them on tone="invert" -->
+<Band tone="invert" title="Launch night" centered>
+  <Backdrop slot="background" name="night" />
+</Band>
+
+<Band title="Built to plan" centered>
+  <Backdrop slot="background" name="blueprint" strength={0.8} />
+</Band>`,
+  },
 ];
