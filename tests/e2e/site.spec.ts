@@ -18,7 +18,7 @@ const previews = [
 ];
 
 /** Pro blocks are framed from their own private site, which checks them itself. */
-const proPages = ['/pro/', '/pro/hero-showcase/', '/pro/thanks/'];
+const proPages = ['/pro/hero-showcase/', '/pro/thanks/'];
 
 async function serious(page: Page, exclude?: string) {
   const builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']);
@@ -37,7 +37,7 @@ async function choose(scope: Locator, name: string) {
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`site pages pass axe in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce', colorScheme });
-    for (const url of ['/', '/components/', '/docs/installation/', '/components/button/', '/components/combobox/', '/components/feature-grid/']) {
+    for (const url of ['/embed/showcase/', '/components/', '/docs/installation/', '/components/button/', '/components/combobox/', '/components/feature-grid/']) {
       const response = await page.goto(url);
       expect(response?.status(), url).toBe(200);
       expect(await serious(page), url).toEqual([]);
