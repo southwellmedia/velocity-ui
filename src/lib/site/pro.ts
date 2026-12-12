@@ -211,4 +211,25 @@ import AuthSplit from '@/components/pro/AuthSplit/AuthSplit.astro';
   fullscreen
 />`,
   },
+  {
+    name: 'booking-flow',
+    title: 'Booking flow',
+    description: 'A booking asked one question at a time beside a ticket that fills in as it is answered and is stamped when it is sent. The steps are data, so it books a viewing, a table, a call or a visit; it posts to a CMS form or your own endpoint.',
+    motion: 'Step transitions, ticket fill, stamp, moving backdrop',
+    usage: `---
+import BookingFlow from '@/components/pro/BookingFlow/BookingFlow.astro';
+---
+
+<BookingFlow
+  title="Book a table"
+  action="/api/cms/submit/reservation"
+  ticketTitle="Your table"
+  steps={[
+    { kind: 'choice', name: 'guests', title: 'How many of you?', ticket: 'Guests', icon: 'users',
+      options: [{ value: '2', label: 'Two' }, { value: '4', label: 'Four' }, { value: '6', label: 'Six or more' }] },
+    { kind: 'when', title: 'When?', times: ['18:00', '19:30', '21:00'] },
+    { kind: 'details', title: 'Whose name?', phone: true },
+  ]}
+/>`,
+  },
 ];
