@@ -1,0 +1,80 @@
+---
+/**
+ * The live components in a grid, alone on a page, for the home page of ui.deployvelocity.com to
+ * frame. That page is drawn by the main deployvelocity.com site (its Pages, edited in Velocity CMS)
+ * and shown here through a rewrite (vercel.json), so its section "Live components" frames this.
+ * The frame takes its height and theme from here and from its page (src/lib/site/frame.ts).
+ */
+import Layout from '@/layouts/Layout.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import Input from '@/components/ui/form/Input/Input.astro';
+import Switch from '@/components/ui/form/Switch/Switch.astro';
+import Slider from '@/components/ui/form/Slider/Slider.astro';
+import ToggleGroup from '@/components/ui/form/ToggleGroup/ToggleGroup.astro';
+import Combobox from '@/components/ui/form/Combobox/Combobox.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import AvatarGroup from '@/components/ui/data-display/AvatarGroup/AvatarGroup.astro';
+import Alert from '@/components/ui/feedback/Alert/Alert.astro';
+import Kbd from '@/components/ui/content/Kbd/Kbd.astro';
+import StatCard from '@/components/patterns/StatCard.astro';
+---
+
+<Layout title="Velocity UI components, live" description="A look at Velocity UI's components." noindex>
+  <main class="p-px">
+      <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+      <div class="showcase-card lg:row-span-2">
+        <p class="showcase-label">Sign up</p>
+        <div class="space-y-5">
+          <Input name="showcase-email" type="email" label="Work email" placeholder="you@company.com" leadingIcon="mail" />
+          <Combobox name="showcase-country" label="Country" placeholder="Search countries"
+            options={[{ value: 'ca', label: 'Canada' }, { value: 'de', label: 'Germany' }, { value: 'mx', label: 'Mexico' }, { value: 'us', label: 'United States' }]} />
+          <Switch name="showcase-updates" label="Product updates" description="One email a month." checked />
+          <Button variant="primary" fullWidth>Create account</Button>
+        </div>
+      </div>
+      <div class="showcase-card">
+        <p class="showcase-label">Plan</p>
+        <ToggleGroup name="showcase-billing" label="Billing period" value="yearly"
+          options={[{ value: 'monthly', label: 'Monthly' }, { value: 'yearly', label: 'Yearly' }]} />
+        <div class="mt-5">
+          <Slider name="showcase-budget" label="Seats" min={1} max={50} step={1} value={12} />
+        </div>
+      </div>
+      <div class="showcase-card">
+        <p class="showcase-label">Analytics</p>
+        <StatCard label="Monthly visitors" value="48.2k" trend="up" trendText="+12% from last month" icon="users" />
+      </div>
+      <div class="showcase-card">
+        <p class="showcase-label">Status</p>
+        <Alert variant="success" title="Deploy finished">Your site went live in 14 seconds.</Alert>
+      </div>
+      <div class="showcase-card">
+        <p class="showcase-label">Team</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <AvatarGroup max={3} avatars={[{ alt: 'Ada Lovelace' }, { alt: 'Grace Hopper' }, { fallback: 'AT' }, { alt: 'Alan Kay' }]} />
+          <Badge variant="success" pill pulse>Online</Badge>
+        </div>
+        <p class="mt-5 text-[0.8125rem] text-foreground-muted">Press <Kbd keys={['⌘', 'K']} /> to search.</p>
+      </div>
+    </div>
+  </main>
+  <script>
+    import '@/lib/site/frame';
+  </script>
+</Layout>
+
+<style>
+  .showcase-card {
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--card);
+    padding: 1.5rem;
+    box-shadow: 0 1px 2px color-mix(in oklch, var(--foreground) 4%, transparent);
+  }
+  .showcase-label {
+    margin-bottom: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--foreground-muted);
+  }
+</style>
