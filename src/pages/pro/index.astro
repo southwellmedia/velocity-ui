@@ -1,4 +1,5 @@
 ---
+export const prerender = false;
 /** Velocity UI Pro: what it is, the blocks, and where to get it. */
 import DocsLayout from '@/layouts/DocsLayout.astro';
 import Badge from '@/components/ui/data-display/Badge/Badge.astro';
@@ -6,9 +7,10 @@ import Card from '@/components/ui/data-display/Card/Card.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { PRO_ORIGIN, proBlocks } from '@/lib/site/pro';
-import { getWords } from '@/lib/site/words';
+import { LIVE_CACHE, getWords } from '@/lib/site/words';
 
 const w = await getWords();
+Astro.response.headers.set('Cache-Control', LIVE_CACHE);
 ---
 
 <DocsLayout title="Velocity UI Pro" description={w.proPageDescription} current="pro" section="pro">

@@ -1,4 +1,5 @@
 ---
+export const prerender = false;
 /** ui.deployvelocity.com: what Velocity UI is, a live look at it, and how to start. */
 import Layout from '@/layouts/Layout.astro';
 import SiteHeader from '@/components/site/SiteHeader.astro';
@@ -18,9 +19,10 @@ import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import StatCard from '@/components/patterns/StatCard.astro';
 import { CLI, components, grouped } from '@/lib/site/docs';
 import { proBlocks } from '@/lib/site/pro';
-import { getWords } from '@/lib/site/words';
+import { LIVE_CACHE, getWords } from '@/lib/site/words';
 
 const w = await getWords();
+Astro.response.headers.set('Cache-Control', LIVE_CACHE);
 ---
 
 <Layout
