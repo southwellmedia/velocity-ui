@@ -176,20 +176,20 @@ import FaqCta from '@/components/pro/FaqCta/FaqCta.astro';
   {
     name: 'backdrops',
     title: 'Backdrops',
-    description: 'Six moving backdrops for any section: aurora, beam grid, blueprint, contours, night sky and spotlight. One prop picks the look, so a client can choose it in the CMS. Drawn in the theme’s colours, CSS only.',
-    motion: 'Drifting light, running beams, scan, flowing lines, twinkling stars, sweeping cone',
+    description: 'Six living surfaces drawn on the GPU behind any section: silk, topography, halftone, nebula, embers and light rays. Each takes the theme’s colours, leans toward the pointer and ripples on a click, runs only on screen, and holds still for anyone who asks for less motion. One prop picks the look, so a client can choose it in the CMS.',
+    motion: 'WebGL surfaces that follow the pointer and ripple on a click',
     usage: `---
 import Band from '@/components/blocks/Band.astro';
 import Backdrop from '@/components/pro/Backdrop/Backdrop.astro';
 ---
 
-<!-- night and spotlight are dark: use them on tone="invert" -->
+<!-- nebula, embers and rays are dark: use them on tone="invert" -->
 <Band tone="invert" title="Launch night" centered>
-  <Backdrop slot="background" name="night" />
+  <Backdrop slot="background" name="nebula" />
 </Band>
 
-<Band title="Built to plan" centered>
-  <Backdrop slot="background" name="blueprint" strength={0.8} />
+<Band title="Built on solid ground" centered>
+  <Backdrop slot="background" name="topography" strength={0.9} />
 </Band>`,
   },
   {
@@ -206,7 +206,7 @@ import AuthSplit from '@/components/pro/AuthSplit/AuthSplit.astro';
   action={{ signin: '/api/auth/sign-in', signup: '/api/auth/sign-up' }}
   providers={[{ label: 'Continue with GitHub', href: '/api/auth/github', icon: 'github' }]}
   forgotHref="/reset-password"
-  backdrop="night"
+  backdrop="nebula"
   panel={{ quote: 'Nobody has asked us how to edit a page since.', name: 'Maya Chen', role: 'Founder' }}
   fullscreen
 />`,
