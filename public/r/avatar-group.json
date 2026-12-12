@@ -1,0 +1,70 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-group",
+  "type": "registry:ui",
+  "title": "AvatarGroup",
+  "description": "Overlapping stack of Avatars that collapses extras into a \"+N\" count.",
+  "categories": [
+    "data-display"
+  ],
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/avatar.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/data-display/AvatarGroup/AvatarGroup.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/AvatarGroup/AvatarGroup.astro",
+      "content": "---\n/**\n * AvatarGroup Component\n * Displays stacked avatars with an optional \"+N\" overflow indicator.\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Avatar from '../Avatar/Avatar.astro';\n\ninterface AvatarItem {\n  src?: string;\n  alt?: string;\n  fallback?: string;\n}\n\ninterface Props extends HTMLAttributes<'div'> {\n  avatars: AvatarItem[];\n  /** Maximum number of avatars to show before \"+N\" */\n  max?: number;\n  size?: 'xs' | 'sm' | 'md' | 'lg';\n}\n\nconst {\n  avatars,\n  max = 4,\n  size = 'md',\n  class: className,\n  ...attrs\n} = Astro.props;\n\nconst visibleAvatars = avatars.slice(0, max);\nconst overflowCount = Math.max(0, avatars.length - max);\n\nconst overflowSizes = {\n  xs: 'w-6 h-6 text-[8px]',\n  sm: 'w-8 h-8 text-[10px]',\n  md: 'w-10 h-10 text-xs',\n  lg: 'w-12 h-12 text-sm',\n};\n---\n\n<div class={cn('flex -space-x-2', className)} {...attrs}>\n  {visibleAvatars.map((avatar) => (\n    <Avatar\n      src={avatar.src}\n      alt={avatar.alt || ''}\n      fallback={avatar.fallback}\n      size={size}\n      class=\"ring-2 ring-background\"\n    />\n  ))}\n  {overflowCount > 0 && (\n    <div\n      class={cn(\n        'relative inline-flex items-center justify-center',\n        'rounded-full overflow-hidden',\n        'bg-secondary text-foreground-muted font-semibold',\n        'ring-2 ring-background',\n        overflowSizes[size]\n      )}\n      aria-label={`${overflowCount} more`}\n    >\n      +{overflowCount}\n    </div>\n  )}\n</div>\n"
+    },
+    {
+      "path": "src/components/ui/data-display/AvatarGroup/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/AvatarGroup/index.ts",
+      "content": "export { default } from './AvatarGroup.astro';\nexport { AvatarGroup } from './AvatarGroup';\n"
+    },
+    {
+      "path": "src/components/ui/data-display/AvatarGroup/AvatarGroup.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/data-display/AvatarGroup/AvatarGroup.tsx",
+      "content": "import { type HTMLAttributes, type Ref } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { Avatar } from '../Avatar/Avatar';\nimport type { AvatarVariants } from '../Avatar/avatar.variants';\n\ninterface AvatarItem {\n  src?: string;\n  alt?: string;\n  fallback?: string;\n}\n\ninterface AvatarGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ref'> {\n  ref?: Ref<HTMLDivElement>;\n  avatars: AvatarItem[];\n  max?: number;\n  size?: NonNullable<AvatarVariants['size']>;\n}\n\nconst overflowSizes: Record<string, string> = {\n  xs: 'w-6 h-6 text-[8px]',\n  sm: 'w-8 h-8 text-[10px]',\n  md: 'w-10 h-10 text-xs',\n  lg: 'w-12 h-12 text-sm',\n  xl: 'w-14 h-14 text-base',\n};\n\nexport function AvatarGroup({ ref, avatars, max = 4, size = 'md', className, ...rest }: AvatarGroupProps) {\n  const visibleAvatars = avatars.slice(0, max);\n  const overflowCount = Math.max(0, avatars.length - max);\n\n  return (\n    <div ref={ref} className={cn('flex -space-x-2', className)} {...rest}>\n      {visibleAvatars.map((avatar, i) => (\n        <Avatar\n          key={i}\n          src={avatar.src}\n          alt={avatar.alt || ''}\n          fallback={avatar.fallback}\n          size={size}\n          className=\"ring-2 ring-background\"\n        />\n      ))}\n      {overflowCount > 0 && (\n        <div\n          className={cn(\n            'relative inline-flex items-center justify-center',\n            'rounded-full overflow-hidden',\n            'bg-secondary text-foreground-muted font-semibold',\n            'ring-2 ring-background',\n            overflowSizes[size]\n          )}\n          aria-label={`${overflowCount} more`}\n        >\n          +{overflowCount}\n        </div>\n      )}\n    </div>\n  );\n}\n\nexport default AvatarGroup;\n"
+    }
+  ],
+  "docs": "---\nimport AvatarGroup from '@/components/ui/data-display/AvatarGroup/AvatarGroup.astro';\n---\n\n<AvatarGroup\n  max={4}\n  avatars={[\n    { fallback: 'AR', alt: 'Ana Ruiz' },\n    { fallback: 'SL', alt: 'Sam Lee' },\n    { fallback: 'PN', alt: 'Priya Natarajan' },\n    { fallback: 'JB', alt: 'Jordan Blake' },\n    { fallback: 'MK', alt: 'Mia Kim' },\n    { fallback: 'TO', alt: 'Tomás Ortiz' },\n  ]}\n/>",
+  "meta": {
+    "group": "data-display",
+    "react": true,
+    "props": [
+      {
+        "name": "avatars",
+        "type": "AvatarItem[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "doc": "Maximum number of avatars to show before \"+N\"",
+        "default": "4"
+      },
+      {
+        "name": "size",
+        "type": "'xs' | 'sm' | 'md' | 'lg'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      }
+    ],
+    "types": [
+      "interface AvatarItem {\n  src?: string;\n  alt?: string;\n  fallback?: string;\n}"
+    ],
+    "tips": [
+      "Use SocialProof for avatars next to a short trust line on marketing pages."
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "type": "registry:ui",
+  "title": "Timeline",
+  "description": "Dated events down a line (history, milestones): date, title and an optional line each; in its own band or bare.",
+  "categories": [
+    "sections"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/band.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/Timeline.astro",
+      "type": "registry:component",
+      "target": "src/components/blocks/Timeline.astro",
+      "content": "---\n/**\n * Dated events down a line: a company's history, a product's milestones, a\n * changelog summary. Each item has a date (any display text: \"2024\", \"March\n * 2026\"), a title and an optional line. List them in the order to read them.\n * Renders in its own band, or `bare` inside another layout.\n */\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Band from './Band.astro';\nimport type { BandTone } from './band.variants';\n\ninterface Event {\n  date: string;\n  title: string;\n  body?: string;\n}\n\ninterface Props {\n  items: Event[];\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  /** Render only the timeline, without a band */\n  bare?: boolean;\n  id?: string;\n  class?: string;\n}\n\nconst { items, eyebrow, title, lead, tone = 'default', bare = false, id, class: className } = Astro.props;\n---\n\n{\n  bare ? (\n    <ol class={cn('border-border relative ml-1.5 border-l', className)}>\n      {items.map((item) => (\n        <li class=\"relative pb-10 pl-8 last:pb-0\">\n          <span class=\"bg-primary ring-background absolute top-1.5 -left-[5px] size-2.5 rounded-full ring-4\" aria-hidden=\"true\"></span>\n          <p class=\"text-primary m-0 text-xs font-bold tracking-[0.12em] uppercase\">{item.date}</p>\n          <h3 class=\"font-display text-foreground mt-1.5 mb-0 text-lg font-bold\">{item.title}</h3>\n          {item.body && <p class=\"text-foreground-secondary mt-1 mb-0 max-w-2xl text-[0.9375rem]\">{item.body}</p>}\n        </li>\n      ))}\n    </ol>\n  ) : (\n    <Band id={id} eyebrow={eyebrow} title={title} lead={lead} tone={tone} width=\"narrow\">\n      <Astro.self items={items} class={className} bare />\n    </Band>\n  )\n}\n"
+    }
+  ],
+  "docs": "---\nimport Timeline from '@/components/blocks/Timeline.astro';\n---\n\n<Timeline\n  title=\"Our story\"\n  items={[\n    { date: '2021', title: 'Founded in Dallas', body: 'Two people and a client list.' },\n    { date: '2024', title: 'Velocity 1.0' },\n    { date: '2026', title: 'Velocity 2.6', body: 'Page sections and every Lucide icon.' },\n  ]}\n/>",
+  "meta": {
+    "group": "sections",
+    "react": false,
+    "props": [
+      {
+        "name": "items",
+        "type": "Event[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "lead",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "tone",
+        "type": "BandTone",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "bare",
+        "type": "boolean",
+        "required": false,
+        "doc": "Render only the timeline, without a band",
+        "default": "false"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [
+      "interface Event {\n  date: string;\n  title: string;\n  body?: string;\n}"
+    ],
+    "tips": [
+      "Use Timeline for dated events in order; use Steps for a numbered process."
+    ]
+  }
+}

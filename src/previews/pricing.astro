@@ -1,0 +1,13 @@
+---
+// Made by scripts/sync.mjs from the registry example of "pricing". Don't edit: write src/previews/custom/pricing.astro instead.
+import Pricing from '@/components/blocks/Pricing.astro';
+---
+
+<Pricing
+  title="Simple pricing"
+  plans={[
+    { name: 'Starter', price: '$0', period: '/ month', features: ['1 site', 'Community support'], cta: { label: 'Start free', href: '#' } },
+    { name: 'Pro', price: '$29', period: '/ month', features: ['10 sites', 'Email support'], cta: { label: 'Go Pro', href: '#' }, highlighted: true, badge: 'Most popular' },
+  ]}
+  note="Prices exclude tax."
+/>

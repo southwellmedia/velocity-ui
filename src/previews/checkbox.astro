@@ -1,0 +1,11 @@
+---
+// Made by scripts/sync.mjs from the registry example of "checkbox". Don't edit: write src/previews/custom/checkbox.astro instead.
+import Checkbox from '@/components/ui/form/Checkbox/Checkbox.astro';
+---
+
+<div class="grid gap-4">
+  <Checkbox name="updates" label="Send me product updates" description="One email a month. Unsubscribe at any time." checked />
+  <Checkbox name="terms" required>
+    I agree to the <a href='#' class="underline underline-offset-2">terms</a>
+  </Checkbox>
+</div>

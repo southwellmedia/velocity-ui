@@ -1,0 +1,69 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "ScrollArea",
+  "description": "A box that scrolls on its own with thin themed scrollbars, CSS-only edge fades where more content waits, and keyboard scrolling (a focusable, labelled region).",
+  "categories": [
+    "layout"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/layout/ScrollArea/ScrollArea.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/layout/ScrollArea/ScrollArea.astro",
+      "content": "---\n/**\n * A box that scrolls on its own: a long list in a card, a wide table, a row of\n * chips. Thin scrollbars in the theme's colours, a fade at the edge where more\n * content waits (pure CSS, scroll-driven), and keyboard scrolling: the box\n * takes focus and is a labelled region, so arrow keys and screen readers reach\n * everything in it.\n *\n *   <ScrollArea label=\"Release notes\" class=\"h-72\">…</ScrollArea>\n *   <ScrollArea label=\"Tags\" orientation=\"horizontal\"><div class=\"flex gap-2 w-max\">…</div></ScrollArea>\n */\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { scrollAreaVariants, type ScrollAreaVariants } from './scroll-area.variants';\n\ninterface Props {\n  /** Names the region for screen readers */\n  label: string;\n  orientation?: NonNullable<ScrollAreaVariants['orientation']>;\n  /** Fade the edges where there is more to scroll */\n  fade?: boolean;\n  class?: string;\n}\n\nconst { label, orientation = 'vertical', fade = true, class: className } = Astro.props;\n---\n\n<div\n  role=\"region\"\n  aria-label={label}\n  tabindex=\"0\"\n  class={cn(scrollAreaVariants({ orientation, fade }), className)}\n>\n  <slot />\n</div>\n"
+    },
+    {
+      "path": "src/components/ui/layout/ScrollArea/scroll-area.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/layout/ScrollArea/scroll-area.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\n/** The fades are a mask driven by the box's own scroll position (velocity-scroll-fade-*\n * in global.css), so they need no script and vanish where the browser lacks\n * scroll-driven animations. */\nexport const scrollAreaVariants = cva(\n  [\n    'relative overscroll-contain rounded-[var(--theme-radius-md)]',\n    '[scrollbar-width:thin] [scrollbar-color:var(--color-border-strong)_transparent]',\n    'focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none',\n  ],\n  {\n    variants: {\n      orientation: {\n        vertical: 'overflow-y-auto overflow-x-hidden',\n        horizontal: 'overflow-x-auto overflow-y-hidden',\n        both: 'overflow-auto',\n      },\n      fade: { true: '', false: '' },\n    },\n    compoundVariants: [\n      { orientation: 'vertical', fade: true, class: 'velocity-scroll-fade-y' },\n      { orientation: 'horizontal', fade: true, class: 'velocity-scroll-fade-x' },\n    ],\n    defaultVariants: { orientation: 'vertical', fade: true },\n  }\n);\n\nexport type ScrollAreaVariants = VariantProps<typeof scrollAreaVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/layout/ScrollArea/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/layout/ScrollArea/index.ts",
+      "content": "export { default } from './ScrollArea.astro';\nexport { scrollAreaVariants, type ScrollAreaVariants } from './scroll-area.variants';\n"
+    }
+  ],
+  "docs": "---\nimport ScrollArea from '@/components/ui/layout/ScrollArea/ScrollArea.astro';\n---\n\n<ScrollArea label=\"Release notes\" class=\"h-72\">…</ScrollArea>",
+  "meta": {
+    "group": "layout",
+    "react": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "doc": "Names the region for screen readers"
+      },
+      {
+        "name": "orientation",
+        "type": "NonNullable<ScrollAreaVariants['orientation']>",
+        "required": false,
+        "doc": "",
+        "default": "'vertical'"
+      },
+      {
+        "name": "fade",
+        "type": "boolean",
+        "required": false,
+        "doc": "Fade the edges where there is more to scroll",
+        "default": "true"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": []
+  }
+}

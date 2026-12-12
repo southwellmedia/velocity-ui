@@ -1,0 +1,19 @@
+---
+// Hand-written preview: Progress in the card it usually sits in.
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Progress from '@/components/ui/data-display/Progress/Progress.astro';
+
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+}
+const { size = 'md' } = Astro.props;
+---
+
+<Card class="w-full max-w-sm">
+  <div class="mb-3 flex items-baseline justify-between">
+    <p id="upload-label" class="text-sm font-medium text-foreground">Uploading photos</p>
+    <p class="text-xs text-foreground-muted">18 of 28</p>
+  </div>
+  <Progress value={64} variant="brand" size={size} aria-labelledby="upload-label" />
+  <p class="mt-3 text-xs text-foreground-muted">About a minute left.</p>
+</Card>

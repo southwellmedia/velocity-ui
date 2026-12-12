@@ -1,0 +1,9 @@
+---
+import Radio from '@/components/ui/form/Radio/Radio.astro';
+---
+
+<fieldset class="grid w-full max-w-lg gap-3 sm:grid-cols-2">
+  <legend class="mb-2 text-sm font-medium text-foreground">Billing</legend>
+  <Radio name="billing" value="monthly" variant="card" label="Monthly" description="$12 a month" checked />
+  <Radio name="billing" value="yearly" variant="card" label="Yearly" description="$120 a year, two months free" />
+</fieldset>

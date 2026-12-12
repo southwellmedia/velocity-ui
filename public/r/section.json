@@ -1,0 +1,84 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section",
+  "type": "registry:ui",
+  "title": "Section",
+  "description": "Page section with standard spacing and width, an optional eyebrow/title/lead heading block, action slot, and tone (default, secondary, invert, brand), width and pad. A thin wrapper over blocks/Band.",
+  "categories": [
+    "patterns"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/band.json",
+    "https://ui.deployvelocity.com/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/Section.astro",
+      "type": "registry:component",
+      "target": "src/components/patterns/Section.astro",
+      "content": "---\n/**\n * Page section with standard spacing, width and an optional heading block.\n * A thin wrapper over blocks/Band, so it takes the same tone, width and pad.\n */\nimport Band from '@/components/blocks/Band.astro';\nimport type { BandPad, BandTone, BandWidth } from '@/components/blocks/band.variants';\n\ninterface Props {\n  id?: string;\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  /** secondary is tinted, invert is dark, brand is filled with the brand colour */\n  tone?: BandTone;\n  width?: BandWidth;\n  pad?: BandPad;\n  class?: string;\n}\n\nconst { id, eyebrow, title, lead, tone = 'default', width, pad, class: className } = Astro.props;\n---\n\n<Band id={id} eyebrow={eyebrow} title={title} lead={lead} tone={tone} width={width} pad={pad} class={className}>\n  <slot name=\"action\" slot=\"action\" />\n  <slot />\n</Band>\n"
+    }
+  ],
+  "docs": "---\nimport Section from '@/components/patterns/Section.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Section id=\"features\" eyebrow=\"Features\" title=\"Everything you need\" lead=\"Fast by default.\" tone=\"secondary\">\n  <Button slot=\"action\" variant=\"outline\" href=\"/docs\">Read the docs</Button>\n  <div class=\"grid gap-6 md:grid-cols-3\"><!-- cards --></div>\n</Section>",
+  "meta": {
+    "group": "patterns",
+    "react": false,
+    "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "lead",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "tone",
+        "type": "BandTone",
+        "required": false,
+        "doc": "secondary is tinted, invert is dark, brand is filled with the brand colour",
+        "default": "'default'"
+      },
+      {
+        "name": "width",
+        "type": "BandWidth",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "pad",
+        "type": "BandPad",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Section for every content band on a page instead of hand-rolled <section> padding and container classes."
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+---
+// Hand-written preview: a popover from a button, explaining a plan.
+import Popover from '@/components/ui/overlay/Popover/Popover.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+---
+
+<Popover label="Plan details" triggerClass="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground shadow-sm hover:bg-secondary">
+  <Fragment slot="trigger"><Icon name="info" size="sm" /> Plan details</Fragment>
+  <p class="font-medium text-foreground">Pro, billed yearly</p>
+  <p class="mt-1 text-sm text-foreground-muted">$290 a year for 10 sites. Cancel any time.</p>
+</Popover>

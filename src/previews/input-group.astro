@@ -1,0 +1,10 @@
+---
+// Made by scripts/sync.mjs from the registry example of "input-group". Don't edit: write src/previews/custom/input-group.astro instead.
+import InputGroup from '@/components/ui/form/InputGroup/InputGroup.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+---
+
+<InputGroup name="site" label="Website" prefix="https://" placeholder="example.com" />
+<InputGroup name="code" label="Discount code">
+  <Button slot="end" variant="secondary" size="sm">Apply</Button>
+</InputGroup>

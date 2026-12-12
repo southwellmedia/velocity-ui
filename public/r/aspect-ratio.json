@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio",
+  "type": "registry:ui",
+  "title": "AspectRatio",
+  "description": "Keeps a box at a fixed shape (16/9, 1, 4/3…) at any width; images and videos inside are cropped to cover, and the page does not jump as they load.",
+  "categories": [
+    "layout"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/layout/AspectRatio/AspectRatio.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/layout/AspectRatio/AspectRatio.astro",
+      "content": "---\n/**\n * Keeps a box at a fixed shape whatever its width: a video, a map, a photo\n * frame. What goes inside fills it; images and videos are cropped to cover.\n * Reserving the shape up front also stops the page jumping as media loads.\n *\n *   <AspectRatio ratio=\"16/9\"><img src={photo.src} alt=\"The dining room\" /></AspectRatio>\n */\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Props {\n  /** Width over height, as \"16/9\" or a number such as 1.5 */\n  ratio?: string | number;\n  class?: string;\n}\n\nconst { ratio = '16/9', class: className } = Astro.props;\n---\n\n<div\n  class={cn(\n    'bg-background-secondary relative w-full overflow-hidden',\n    '[&>*]:absolute [&>*]:inset-0 [&>*]:h-full [&>*]:w-full [&>img]:object-cover [&>picture>img]:h-full [&>picture>img]:w-full [&>picture>img]:object-cover [&>video]:object-cover',\n    className\n  )}\n  style={`aspect-ratio: ${ratio}`}\n>\n  <slot />\n</div>\n"
+    },
+    {
+      "path": "src/components/ui/layout/AspectRatio/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/layout/AspectRatio/index.ts",
+      "content": "export { default } from './AspectRatio.astro';\n"
+    }
+  ],
+  "docs": "---\nimport AspectRatio from '@/components/ui/layout/AspectRatio/AspectRatio.astro';\n---\n\n<AspectRatio ratio=\"4/3\"><img src=\"/photo.jpg\" alt=\"The dining room\" /></AspectRatio>",
+  "meta": {
+    "group": "layout",
+    "react": false,
+    "props": [
+      {
+        "name": "ratio",
+        "type": "string | number",
+        "required": false,
+        "doc": "Width over height, as \"16/9\" or a number such as 1.5",
+        "default": "'16/9'"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use MediaSlot when the image may be missing and needs a placeholder."
+    ]
+  }
+}

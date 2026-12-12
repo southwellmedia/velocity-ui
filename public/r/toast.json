@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "Toast",
+  "description": "React toast notifications: ToastProvider renders the stack and useToast() returns toast()/dismiss(). Toast.astro mounts the provider as an island around its slot.",
+  "categories": [
+    "feedback"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/feedback/Toast/Toast.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/feedback/Toast/Toast.astro",
+      "content": "---\n/**\n * Toast Astro Wrapper\n * Renders the ToastProvider with client:load so Astro pages\n * can include the toast system without React boilerplate.\n * Use useToast() inside React children to trigger toasts.\n */\nimport { ToastProvider } from './Toast';\n---\n\n<ToastProvider client:load>\n  <slot />\n</ToastProvider>\n"
+    },
+    {
+      "path": "src/components/ui/feedback/Toast/Toast.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/feedback/Toast/Toast.tsx",
+      "content": "import { useState, useCallback, useEffect, createContext, useContext, type ReactNode } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { CircleCheck, CircleX, Info, TriangleAlert, X } from 'lucide-react';\nimport { toastVariants, toastIconColors } from './toast.variants';\n\ntype ToastVariant = 'default' | 'success' | 'error' | 'warning' | 'info';\n\ninterface Toast {\n  id: string;\n  title?: string;\n  description?: string;\n  variant?: ToastVariant;\n  duration?: number;\n}\n\ninterface ToastContextValue {\n  toast: (options: Omit<Toast, 'id'>) => void;\n  dismiss: (id: string) => void;\n}\n\nconst ToastContext = createContext<ToastContextValue | null>(null);\n\nexport function useToast() {\n  const context = useContext(ToastContext);\n  if (!context) {\n    throw new Error('useToast must be used within a ToastProvider');\n  }\n  return context;\n}\n\nlet toastCount = 0;\n\nconst icons: Record<ToastVariant, ReactNode> = {\n  default: null,\n  success: (\n    <CircleCheck className=\"h-5 w-5 shrink-0\" aria-hidden=\"true\" />\n  ),\n  error: (\n    <CircleX className=\"h-5 w-5 shrink-0\" aria-hidden=\"true\" />\n  ),\n  warning: (\n    <TriangleAlert className=\"h-5 w-5 shrink-0\" aria-hidden=\"true\" />\n  ),\n  info: (\n    <Info className=\"h-5 w-5 shrink-0\" aria-hidden=\"true\" />\n  ),\n};\n\nfunction ToastItem({ toast, onDismiss, dismissLabel }: { toast: Toast; onDismiss: (id: string) => void; dismissLabel: string }) {\n  const [isExiting, setIsExiting] = useState(false);\n  const variant = toast.variant || 'default';\n\n  useEffect(() => {\n    const duration = toast.duration ?? 5000;\n    if (duration === Infinity) return;\n\n    const timer = setTimeout(() => {\n      setIsExiting(true);\n      setTimeout(() => onDismiss(toast.id), 300);\n    }, duration);\n\n    return () => clearTimeout(timer);\n  }, [toast.id, toast.duration, onDismiss]);\n\n  const handleDismiss = () => {\n    setIsExiting(true);\n    setTimeout(() => onDismiss(toast.id), 300);\n  };\n\n  return (\n    <div\n      className={cn(\n        toastVariants({ variant }),\n        'pointer-events-auto',\n        isExiting ? 'opacity-0 translate-x-full transition-all duration-300' : 'animate-toast-in'\n      )}\n      role=\"alert\"\n    >\n      {icons[variant] && (\n        <div className={cn('mt-0.5', toastIconColors[variant])}>\n          {icons[variant]}\n        </div>\n      )}\n      <div className=\"flex-1 min-w-0\">\n        {toast.title && (\n          <p className=\"text-sm font-semibold\">{toast.title}</p>\n        )}\n        {toast.description && (\n          <p className=\"text-sm text-foreground-muted mt-0.5\">{toast.description}</p>\n        )}\n      </div>\n      <button\n        type=\"button\"\n        className=\"shrink-0 p-1 -mr-1 -mt-1 rounded-md text-foreground-muted hover:text-foreground transition-colors\"\n        onClick={handleDismiss}\n        aria-label={dismissLabel}\n      >\n        <X className=\"h-4 w-4\" aria-hidden=\"true\" />\n      </button>\n    </div>\n  );\n}\n\nexport function ToastProvider({\n  children,\n  label = 'Notifications',\n  dismissLabel = 'Dismiss',\n}: {\n  children: ReactNode;\n  /** Accessible name of the notification region */\n  label?: string;\n  /** Accessible name of each toast's dismiss button */\n  dismissLabel?: string;\n}) {\n  const [toasts, setToasts] = useState<Toast[]>([]);\n\n  const toast = useCallback((options: Omit<Toast, 'id'>) => {\n    const id = `toast-${++toastCount}`;\n    setToasts((prev) => [...prev, { ...options, id }]);\n  }, []);\n\n  const dismiss = useCallback((id: string) => {\n    setToasts((prev) => prev.filter((t) => t.id !== id));\n  }, []);\n\n  return (\n    <ToastContext.Provider value={{ toast, dismiss }}>\n      {children}\n      {/* Toast container */}\n      <div\n        className=\"fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-[420px] w-full pointer-events-none\"\n        role=\"region\"\n        aria-live=\"polite\"\n        aria-label={label}\n      >\n        {toasts.map((t) => (\n          <ToastItem key={t.id} toast={t} onDismiss={dismiss} dismissLabel={dismissLabel} />\n        ))}\n      </div>\n    </ToastContext.Provider>\n  );\n}\n\nexport default ToastProvider;\n"
+    },
+    {
+      "path": "src/components/ui/feedback/Toast/ToastDemo.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/feedback/Toast/ToastDemo.tsx",
+      "content": "import { Bell, CircleAlert, CircleCheck, Info, TriangleAlert, type LucideIcon } from 'lucide-react';\nimport { ToastProvider, useToast } from './Toast';\nimport { toastIconColors } from './toast.variants';\n\ntype Variant = keyof typeof toastIconColors;\n\nconst samples: { variant: Variant; label: string; icon: LucideIcon; title: string; description: string }[] = [\n  { variant: 'default', label: 'Default', icon: Bell, title: 'Draft saved', description: 'Your page is saved as a draft.' },\n  { variant: 'success', label: 'Success', icon: CircleCheck, title: 'Changes published', description: 'Your site is live with the new version.' },\n  { variant: 'error', label: 'Error', icon: CircleAlert, title: 'Upload failed', description: 'The file is larger than 10 MB.' },\n  { variant: 'warning', label: 'Warning', icon: TriangleAlert, title: 'Session ending', description: 'You will be signed out in 5 minutes.' },\n  { variant: 'info', label: 'Info', icon: Info, title: 'Update available', description: 'Velocity 2.10 is ready to install.' },\n];\n\nfunction ToastButtons() {\n  const { toast } = useToast();\n\n  return (\n    <div className=\"flex flex-wrap justify-center gap-2\">\n      {samples.map(({ variant, label, icon: Icon, title, description }) => (\n        <button\n          key={variant}\n          type=\"button\"\n          className=\"border-border bg-background text-foreground hover:bg-secondary focus-visible:ring-ring inline-flex h-9 items-center justify-center gap-2 rounded-md border px-3.5 text-sm font-medium shadow-xs transition-colors focus-visible:ring-2 focus-visible:outline-none\"\n          onClick={() => toast({ variant, title, description })}\n        >\n          <Icon aria-hidden=\"true\" className={`size-4 ${toastIconColors[variant]}`} />\n          {label}\n        </button>\n      ))}\n    </div>\n  );\n}\n\nexport function ToastDemo() {\n  return (\n    <ToastProvider>\n      <ToastButtons />\n    </ToastProvider>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/ui/feedback/Toast/toast.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/feedback/Toast/toast.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const toastVariants = cva(\n  [\n    'pointer-events-auto relative flex items-start gap-3 overflow-hidden rounded-lg border p-4 shadow-lg',\n    'transition-all duration-300 ease-out',\n  ],\n  {\n    variants: {\n      variant: {\n        default: 'bg-card border-border text-foreground',\n        success: 'bg-card border-[var(--success)]/30 text-foreground',\n        error: 'bg-card border-[var(--error)]/30 text-foreground',\n        warning: 'bg-card border-[var(--warning)]/30 text-foreground',\n        info: 'bg-card border-[var(--info)]/30 text-foreground',\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n    },\n  }\n);\n\nexport const toastIconColors = {\n  default: 'text-foreground-muted',\n  success: 'text-[var(--success)]',\n  error: 'text-[var(--error)]',\n  warning: 'text-[var(--warning)]',\n  info: 'text-[var(--info)]',\n} as const;\n\nexport type ToastVariants = VariantProps<typeof toastVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/feedback/Toast/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/feedback/Toast/index.ts",
+      "content": "// Astro: import Toast from '@/components/ui/feedback/Toast/Toast.astro'\n// React: import { ToastProvider, useToast } from '@/components/ui/feedback/Toast'\nexport { ToastProvider, useToast } from './Toast';\nexport { ToastDemo } from './ToastDemo';\nexport { toastVariants, toastIconColors, type ToastVariants } from './toast.variants';\n"
+    }
+  ],
+  "docs": "---\n// src/components/SaveButton.tsx, a React island:\n//   import { ToastProvider, useToast } from '@/components/ui/feedback/Toast/Toast';\n//   function Save() { const { toast } = useToast(); return <button onClick={() => toast({ title: 'Saved', variant: 'success' })}>Save</button>; }\n//   export default function SaveButton() { return <ToastProvider><Save /></ToastProvider>; }\nimport SaveButton from '@/components/SaveButton';\n---\n\n<SaveButton client:load />",
+  "meta": {
+    "group": "feedback",
+    "react": true,
+    "props": [],
+    "types": [],
+    "tips": [
+      "Trigger toasts from a React component rendered inside ToastProvider in the same island; Astro islands passed into Toast.astro's slot hydrate separately and cannot reach its context.",
+      "Use Alert for static, in-page messages."
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+---
+/**
+ * A component shown live, with its code a click away: Preview and Code on one
+ * card. The preview is its own page (/preview/...) in a frame, so headings,
+ * ids and overlays stay its own; the bar switches the frame's width and opens
+ * the page on its own.
+ */
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import CodePanel from './CodePanel.astro';
+
+interface Props {
+  /** The preview page's path under /preview/, e.g. "button" or "button/variants". */
+  path: string;
+  title: string;
+  code: string;
+  wide?: boolean;
+  /** Sizes to switch between: each a preview page and the code it shows. */
+  sizes?: { size: string; path: string; code: string }[];
+  /** The size shown first. */
+  size?: string;
+  /** Where the preview pages are served, when not this site (Pro blocks: their own private build). */
+  base?: string;
+}
+
+const { path: firstPath, title, code: firstCode, wide = false, sizes = [], size, base = '' } = Astro.props;
+const first = sizes.find((s) => s.size === size) ?? sizes[0];
+const path = first?.path ?? firstPath;
+const codes = sizes.length ? sizes : [{ size: '', path, code: firstCode }];
+const sizeLabel = (s: string) => s.toUpperCase();
+const widths = [
+  { id: 'full', label: 'Desktop width', icon: 'monitor' },
+  { id: '768px', label: 'Tablet width', icon: 'tablet' },
+  { id: '390px', label: 'Phone width', icon: 'smartphone' },
+];
+const tab =
+  'h-7 rounded-md px-2.5 text-[0.8125rem] font-medium text-foreground-muted transition-colors hover:text-foreground aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+const tool =
+  'inline-flex size-7 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground aria-pressed:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+---
+
+<div class="overflow-hidden rounded-xl border border-border" data-preview>
+  <div class="flex items-center justify-between gap-3 border-b border-border px-2 py-2">
+    <div class="flex items-center gap-0.5 rounded-lg bg-secondary/70 p-0.5" role="group" aria-label="Show">
+      <button type="button" class={tab} aria-pressed="true" data-view="preview">Preview</button>
+      <button type="button" class={tab} aria-pressed="false" data-view="code">Code</button>
+    </div>
+    <div class="flex items-center gap-0.5">
+      {sizes.length > 0 && (
+        <>
+          <div class="flex items-center gap-0.5 rounded-lg bg-secondary/70 p-0.5" role="group" aria-label="Size">
+            {sizes.map((s) => (
+              <button type="button" class:list={[tab, 'min-w-8 px-2 font-mono text-xs']} aria-pressed={s === first ? 'true' : 'false'} aria-label={`Size ${s.size}`} data-size={s.size} data-path={`/preview/${s.path}/`}>
+                {sizeLabel(s.size)}
+              </button>
+            ))}
+          </div>
+          <span class="mx-1 hidden h-4 w-px bg-border sm:block" aria-hidden="true"></span>
+        </>
+      )}
+    <div class="flex items-center gap-0.5" data-preview-tools>
+      <div class="hidden items-center gap-0.5 sm:flex" role="group" aria-label="Preview width">
+        {widths.map((w, i) => (
+          <button type="button" class={tool} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={w.label} data-width={w.id}>
+            <Icon name={w.icon} size="sm" />
+          </button>
+        ))}
+      </div>
+      <span class="mx-1 hidden h-4 w-px bg-border sm:block" aria-hidden="true"></span>
+      <a href={`${base}/preview/${path}/`} data-open target="_blank" rel="noopener" class={tool} aria-label={`Open the ${title} preview in a new tab`}>
+        <Icon name="arrow-up-right" size="sm" />
+      </a>
+    </div>
+    </div>
+  </div>
+  <div data-pane="preview" class="flex justify-center bg-background-secondary/40">
+    <iframe
+      src={`${base}/preview/${path}/`}
+      title={`${title} preview`}
+      loading="lazy"
+      class:list={['block w-full bg-background transition-[max-width] duration-300', wide ? 'h-[32rem]' : 'h-[17rem]']}
+      data-preview-frame
+    ></iframe>
+  </div>
+  <div data-pane="code" hidden class="max-h-[32rem] overflow-auto">
+    {codes.map((c) => (
+      <div data-code-size={c.size} hidden={c !== codes.find((x) => x.size === (first?.size ?? ''))}>
+        <CodePanel code={c.code} flush />
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const theme = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  const frames = () => [...document.querySelectorAll<HTMLIFrameElement>('[data-preview-frame]')];
+  // A frame may be served from another origin (Pro previews): speak only to that one.
+  const originOf = (frame: HTMLIFrameElement) => new URL(frame.src, window.location.href).origin;
+  const tellTheme = (frame: HTMLIFrameElement) =>
+    frame.contentWindow?.postMessage({ type: 'velocity-ui:theme', theme: theme() }, originOf(frame));
+
+  window.addEventListener('message', (event) => {
+    if (event.data?.type !== 'velocity-ui:height') return;
+    const frame = frames().find((f) => f.contentWindow === event.source);
+    if (!frame || event.origin !== originOf(frame)) return;
+    const height = Number(event.data.height);
+    if (height > 0) frame.style.height = `${Math.max(height, 240)}px`;
+  });
+  for (const frame of frames()) frame.addEventListener('load', () => tellTheme(frame));
+  new MutationObserver(() => frames().forEach(tellTheme)).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-preview]').forEach((preview) => {
+    const frame = preview.querySelector<HTMLIFrameElement>('[data-preview-frame]');
+    const views = [...preview.querySelectorAll<HTMLButtonElement>('[data-view]')];
+    const tools = preview.querySelector<HTMLElement>('[data-preview-tools]');
+    for (const button of views) {
+      button.addEventListener('click', () => {
+        for (const b of views) b.setAttribute('aria-pressed', String(b === button));
+        for (const pane of preview.querySelectorAll<HTMLElement>('[data-pane]')) pane.hidden = pane.dataset.pane !== button.dataset.view;
+        if (tools) tools.style.visibility = button.dataset.view === 'preview' ? '' : 'hidden';
+      });
+    }
+    const sizes = [...preview.querySelectorAll<HTMLButtonElement>('[data-size]')];
+    const open = preview.querySelector<HTMLAnchorElement>('[data-open]');
+    for (const button of sizes) {
+      button.addEventListener('click', () => {
+        for (const b of sizes) b.setAttribute('aria-pressed', String(b === button));
+        for (const code of preview.querySelectorAll<HTMLElement>('[data-code-size]')) code.hidden = code.dataset.codeSize !== button.dataset.size;
+        const to = button.dataset.path ?? '';
+        if (frame && to && !frame.src.endsWith(to)) frame.src = to;
+        if (open && to) open.href = to;
+      });
+    }
+    const widths = [...preview.querySelectorAll<HTMLButtonElement>('[data-width]')];
+    for (const button of widths) {
+      button.addEventListener('click', () => {
+        for (const b of widths) b.setAttribute('aria-pressed', String(b === button));
+        if (frame) frame.style.maxWidth = button.dataset.width === 'full' ? '' : (button.dataset.width ?? '');
+      });
+    }
+  });
+</script>

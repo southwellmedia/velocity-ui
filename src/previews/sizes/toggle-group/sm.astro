@@ -1,0 +1,11 @@
+---
+// Made by scripts/sync.mjs from the registry example of "toggle-group". Don't edit: write src/previews/custom/toggle-group.astro instead.
+import ToggleGroup from '@/components/ui/form/ToggleGroup/ToggleGroup.astro';
+---
+
+<ToggleGroup size="sm"
+  name="billing"
+  label="Billing period"
+  value="monthly"
+  options={[{ value: 'monthly', label: 'Monthly' }, { value: 'yearly', label: 'Yearly' }]}
+/>

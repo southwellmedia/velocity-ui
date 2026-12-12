@@ -1,0 +1,77 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "video-embed",
+  "type": "registry:ui",
+  "title": "VideoEmbed",
+  "description": "A YouTube or Vimeo video that loads only on play: until then a poster and no third-party request or cookies (youtube-nocookie, Vimeo dnt).",
+  "categories": [
+    "marketing"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/marketing/VideoEmbed/VideoEmbed.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/marketing/VideoEmbed/VideoEmbed.astro",
+      "content": "---\n/**\n * A YouTube or Vimeo video that loads only when the visitor presses play.\n * Until then the page shows a poster (your image, or a plain frame with the\n * title) and makes no request to YouTube or Vimeo, so the page stays fast and\n * no third-party cookies are set before the visitor chooses to watch. YouTube\n * plays from youtube-nocookie.com; Vimeo with do-not-track on.\n *\n *   <VideoEmbed provider=\"youtube\" videoId=\"dQw4w9WgXcQ\" title=\"Product tour\" poster={tourPoster} />\n */\nimport type { ImageMetadata } from 'astro';\nimport { Image } from 'astro:assets';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Props {\n  provider: 'youtube' | 'vimeo';\n  /** The video's id: what follows v= on YouTube, or the number in a Vimeo URL */\n  videoId: string;\n  /** The video's title: the play button's label and the iframe's title */\n  title: string;\n  poster?: ImageMetadata | string;\n  ratio?: '16/9' | '4/3' | '1/1' | '9/16';\n  class?: string;\n}\n\nconst { provider, videoId, title, poster, ratio = '16/9', class: className } = Astro.props;\nconst t = useTranslations(getLocale(Astro));\nconst id = encodeURIComponent(videoId);\nconst src =\n  provider === 'youtube'\n    ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`\n    : `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`;\nconst providerName = provider === 'youtube' ? 'YouTube' : 'Vimeo';\nconst aspect = { '16/9': 'aspect-video', '4/3': 'aspect-[4/3]', '1/1': 'aspect-square', '9/16': 'aspect-[9/16]' };\n---\n\n<div\n  class={cn('bg-secondary relative w-full max-w-full overflow-hidden rounded-[var(--theme-radius-xl)]', aspect[ratio], className)}\n  data-video-embed\n  data-src={src}\n  data-title={title}\n>\n  <button type=\"button\" class=\"group absolute inset-0 size-full cursor-pointer\" data-video-play>\n    {\n      poster &&\n        (typeof poster === 'string' ? (\n          <img src={poster} alt=\"\" class=\"absolute inset-0 size-full object-cover\" loading=\"lazy\" decoding=\"async\" />\n        ) : (\n          <Image src={poster} alt=\"\" widths={[640, 960, 1280]} sizes=\"(min-width: 1024px) 60rem, 100vw\" class=\"absolute inset-0 size-full object-cover\" />\n        ))\n    }\n    <span class={cn('absolute inset-0', poster ? 'bg-black/30' : '')} aria-hidden=\"true\"></span>\n    <span class=\"relative flex size-full flex-col items-center justify-center gap-3 p-4 text-center\">\n      <span class=\"bg-primary text-primary-foreground grid size-16 place-items-center rounded-full shadow-lg transition-transform group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-ring\">\n        <Icon name=\"play\" size=\"lg\" class=\"ml-0.5 fill-current\" />\n      </span>\n      <span class={cn('text-sm font-medium', poster ? 'text-white' : 'text-foreground')}>\n        <span class=\"sr-only\">{t('media.play', { title })}</span>\n        <span aria-hidden=\"true\">{title}</span>\n      </span>\n      <span class={cn('text-xs', poster ? 'text-white/80' : 'text-foreground-muted')}>\n        {t('media.playsFrom', { provider: providerName })}\n      </span>\n    </span>\n  </button>\n</div>\n\n<script>\n  function initVideoEmbeds() {\n    document.querySelectorAll<HTMLElement>('[data-video-embed]').forEach((embed) => {\n      if (embed.dataset.videoInit) return;\n      embed.dataset.videoInit = 'true';\n      embed.querySelector('[data-video-play]')?.addEventListener(\n        'click',\n        () => {\n          const iframe = document.createElement('iframe');\n          iframe.src = embed.dataset.src ?? '';\n          iframe.title = embed.dataset.title ?? '';\n          iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';\n          iframe.allowFullscreen = true;\n          iframe.className = 'absolute inset-0 size-full border-0';\n          embed.replaceChildren(iframe);\n          iframe.focus();\n        },\n        { once: true }\n      );\n    });\n  }\n\n  initVideoEmbeds();\n  document.addEventListener('astro:after-swap', initVideoEmbeds);\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/marketing/VideoEmbed/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/marketing/VideoEmbed/index.ts",
+      "content": "export { default } from './VideoEmbed.astro';\n"
+    }
+  ],
+  "docs": "---\nimport VideoEmbed from '@/components/ui/marketing/VideoEmbed/VideoEmbed.astro';\n---\n\n<VideoEmbed provider=\"youtube\" videoId=\"dQw4w9WgXcQ\" title=\"Product tour\" />",
+  "meta": {
+    "group": "marketing",
+    "react": false,
+    "props": [
+      {
+        "name": "provider",
+        "type": "'youtube' | 'vimeo'",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "videoId",
+        "type": "string",
+        "required": true,
+        "doc": "The video's id: what follows v= on YouTube, or the number in a Vimeo URL"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "doc": "The video's title: the play button's label and the iframe's title"
+      },
+      {
+        "name": "poster",
+        "type": "ImageMetadata | string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "ratio",
+        "type": "'16/9' | '4/3' | '1/1' | '9/16'",
+        "required": false,
+        "doc": "",
+        "default": "'16/9'"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use VideoEmbed for any YouTube or Vimeo video instead of a raw <iframe>, which loads third-party scripts and cookies on page load."
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+---
+/** Every component, by group. */
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import { components, grouped } from '@/lib/site/docs';
+import { exampleCount } from '@/lib/site/examples';
+---
+
+<DocsLayout
+  title="Components · Velocity UI"
+  description={`All ${components.length} Velocity UI components for Astro and Tailwind CSS v4, by group.`}
+  current="all"
+  toc={grouped.map((g) => ({ id: `group-${g.id}`, label: g.label }))}
+>
+  <h1 class="text-3xl font-semibold tracking-tight text-foreground">Components</h1>
+  <p class="mt-2 max-w-2xl text-base text-foreground-muted">
+    {components.length} components, from a button to a pricing table. Accessible, translated and themed, and each one installs on its own.
+  </p>
+  {grouped.map((group) => (
+    <section class="mt-12" aria-labelledby={`group-${group.id}`}>
+      <h2 id={`group-${group.id}`} class="flex scroll-mt-20 items-baseline gap-2 text-sm font-medium text-foreground">
+        {group.label} <span class="font-mono text-xs font-normal text-foreground-muted">{group.components.length}</span>
+      </h2>
+      <ul class="mt-3 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 xl:grid-cols-3">
+        {group.components.map((c) => (
+          <li class="bg-background">
+            <a href={`/components/${c.name}/`} class="group flex h-full flex-col p-4 transition-colors hover:bg-secondary/50">
+              <span class="flex items-center justify-between gap-2 text-sm font-medium text-foreground">
+                {c.title}
+                {exampleCount(c.name) > 0 && (
+                  <span class="font-mono text-[0.6875rem] font-normal text-foreground-muted">{exampleCount(c.name) + 1} examples</span>
+                )}
+              </span>
+              <span class="mt-1 line-clamp-2 text-[0.8125rem] leading-relaxed text-foreground-muted">{c.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</DocsLayout>

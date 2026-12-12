@@ -1,0 +1,57 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prose",
+  "type": "registry:ui",
+  "title": "Prose",
+  "description": "Long-form text from Markdown, MDX or a CMS rich-text field in the theme type (display headings, brand links, tinted inline code, dark mode), in three sizes.",
+  "categories": [
+    "content"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/content/Prose/Prose.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/content/Prose/Prose.astro",
+      "content": "---\n/**\n * Long-form text from Markdown, MDX or a CMS rich-text field, set in the\n * theme's type: headings in the display font, links in the brand colour,\n * inline code as a tinted chip, and a dark version in dark mode. Built on\n * @tailwindcss/typography (already in global.css).\n *\n *   <Prose><Content /></Prose>\n *   <Prose size=\"sm\" as=\"article\" set:html={html} />\n *\n * Any other attribute (data-pagefind-body, id) goes on the element.\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { proseVariants, type ProseVariants } from './prose.variants';\n\ninterface Props extends HTMLAttributes<'div'> {\n  as?: 'div' | 'article' | 'section';\n  size?: NonNullable<ProseVariants['size']>;\n}\n\nconst { as: Tag = 'div', size = 'md', class: className, ...attrs } = Astro.props;\n---\n\n<Tag class={cn(proseVariants({ size }), className)} {...attrs}><slot /></Tag>\n"
+    },
+    {
+      "path": "src/components/ui/content/Prose/prose.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/content/Prose/prose.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const proseVariants = cva(\n  [\n    'prose max-w-none dark:prose-invert',\n    'prose-headings:font-display prose-headings:font-bold',\n    'prose-a:text-brand-600 hover:prose-a:text-brand-500 dark:prose-a:text-brand-400 dark:hover:prose-a:text-brand-300',\n    'prose-code:before:content-none prose-code:after:content-none',\n    '[&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-brand-50 [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-medium [&_:not(pre)>code]:text-brand-700',\n    'dark:[&_:not(pre)>code]:bg-brand-900/30 dark:[&_:not(pre)>code]:text-brand-300',\n    'prose-pre:border prose-pre:border-border',\n  ],\n  {\n    variants: {\n      size: {\n        sm: 'prose-sm',\n        md: 'prose-base',\n        lg: 'prose-lg',\n      },\n    },\n    defaultVariants: { size: 'md' },\n  }\n);\n\nexport type ProseVariants = VariantProps<typeof proseVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/content/Prose/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/content/Prose/index.ts",
+      "content": "export { default } from './Prose.astro';\nexport { proseVariants, type ProseVariants } from './prose.variants';\n"
+    }
+  ],
+  "docs": "---\nimport Prose from '@/components/ui/content/Prose/Prose.astro';\n---\n\n<Prose><Content /></Prose>",
+  "meta": {
+    "group": "content",
+    "react": false,
+    "props": [
+      {
+        "name": "as",
+        "type": "'div' | 'article' | 'section'",
+        "required": false,
+        "doc": "",
+        "default": "'div'"
+      },
+      {
+        "name": "size",
+        "type": "NonNullable<ProseVariants['size']>",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      }
+    ],
+    "types": [],
+    "tips": []
+  }
+}

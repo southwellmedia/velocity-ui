@@ -1,0 +1,79 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "type": "registry:ui",
+  "title": "Sheet",
+  "description": "A panel that slides in and out from the left, right or bottom (filters, cart, menu), on the native <dialog>: focus stays inside, Escape or a backdrop click closes it. Opened by any button with data-sheet-open.",
+  "categories": [
+    "overlay"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json",
+    "https://ui.deployvelocity.com/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/overlay/Sheet/Sheet.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/overlay/Sheet/Sheet.astro",
+      "content": "---\n/**\n * A panel that slides in from the side or the bottom: filters, a cart, a menu.\n * Built on the native <dialog> element, so focus stays inside, Escape closes it\n * and the page behind is inert, with no focus-trap script.\n *\n * Open it from any button with data-sheet-open=\"<id>\"; buttons inside with\n * data-sheet-close close it, as do Escape and a click on the backdrop.\n *\n *   <Button data-sheet-open=\"filters\">Filters</Button>\n *   <Sheet id=\"filters\" title=\"Filters\" side=\"right\">…</Sheet>\n */\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Props {\n  id: string;\n  title: string;\n  description?: string;\n  side?: 'left' | 'right' | 'bottom';\n  size?: 'sm' | 'md' | 'lg';\n  class?: string;\n}\n\nconst { id, title, description, side = 'right', size = 'md', class: className } = Astro.props;\nconst t = useTranslations(getLocale(Astro));\nconst widths = { sm: 'sm:max-w-sm', md: 'sm:max-w-md', lg: 'sm:max-w-xl' };\nconst placement = {\n  left: cn('mr-auto h-full max-h-none w-full', widths[size]),\n  right: cn('ml-auto h-full max-h-none w-full', widths[size]),\n  bottom: 'mt-auto w-full max-w-none max-h-[85vh] rounded-t-[var(--theme-radius-xl)]',\n};\n---\n\n<dialog\n  id={id}\n  class={cn('velocity-sheet bg-background text-foreground border-border m-0 border p-0 shadow-xl', placement[side], className)}\n  closedby=\"any\"\n  data-sheet\n  data-side={side}\n  aria-labelledby={`${id}-title`}\n  aria-describedby={description ? `${id}-description` : undefined}\n>\n  <div class=\"flex h-full max-h-[inherit] flex-col\">\n    <div class=\"border-border flex items-start justify-between gap-4 border-b px-6 py-4\">\n      <div>\n        <h2 id={`${id}-title`} class=\"text-foreground m-0 text-lg font-semibold\">{title}</h2>\n        {description && <p id={`${id}-description`} class=\"text-foreground-muted mt-1 text-sm\">{description}</p>}\n      </div>\n      <button\n        type=\"button\"\n        class=\"text-foreground-muted hover:text-foreground focus-visible:ring-ring -mr-2 grid size-9 place-items-center rounded-md focus-visible:ring-2 focus-visible:outline-none\"\n        data-sheet-close\n        aria-label={t('a11y.close')}\n      >\n        <Icon name=\"x\" size=\"md\" />\n      </button>\n    </div>\n    <div class=\"min-h-0 flex-1 overflow-y-auto px-6 py-5\">\n      <slot />\n    </div>\n    {Astro.slots.has('footer') && (\n      <div class=\"border-border border-t px-6 py-4\">\n        <slot name=\"footer\" />\n      </div>\n    )}\n  </div>\n</dialog>\n\n<style>\n  /* Keep scroll gestures from reaching the page behind the sheet. */\n  .velocity-sheet:modal {\n    overscroll-behavior: contain;\n  }\n  .velocity-sheet::backdrop {\n    overflow: hidden;\n    overscroll-behavior: contain;\n    background: color-mix(in oklch, var(--color-foreground) 45%, transparent);\n    opacity: 0;\n    transition:\n      opacity 220ms ease-out,\n      overlay 220ms ease-out allow-discrete,\n      display 220ms ease-out allow-discrete;\n  }\n  .velocity-sheet[open]::backdrop {\n    opacity: 1;\n  }\n\n  /* Slide in and out. The closed rule is the exit; @starting-style is the entry. */\n  .velocity-sheet {\n    transition:\n      translate 220ms ease-out,\n      overlay 220ms ease-out allow-discrete,\n      display 220ms ease-out allow-discrete;\n  }\n  .velocity-sheet[data-side='left'] {\n    translate: -100% 0;\n  }\n  .velocity-sheet[data-side='right'] {\n    translate: 100% 0;\n  }\n  .velocity-sheet[data-side='bottom'] {\n    translate: 0 100%;\n  }\n  .velocity-sheet[open] {\n    translate: 0 0;\n  }\n  @starting-style {\n    .velocity-sheet[open]::backdrop {\n      opacity: 0;\n    }\n    .velocity-sheet[data-side='left'][open] {\n      translate: -100% 0;\n    }\n    .velocity-sheet[data-side='right'][open] {\n      translate: 100% 0;\n    }\n    .velocity-sheet[data-side='bottom'][open] {\n      translate: 0 100%;\n    }\n  }\n</style>\n\n<script>\n  // closedby=\"any\" handles backdrop clicks natively; Safari doesn't support it\n  // yet, so there a press and release that both land outside the panel close it\n  // (a text selection dragged onto the backdrop does not).\n  const supportsClosedBy = 'closedBy' in HTMLDialogElement.prototype;\n  function outside(event: PointerEvent, dialog: HTMLDialogElement) {\n    // Only the <dialog> itself is hit outside its box (that's the backdrop).\n    // Events from a descendant, such as a Popover panel that overflows the\n    // dialog, bubble through it and must not count.\n    if (event.target !== dialog) return false;\n    const r = dialog.getBoundingClientRect();\n    return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;\n  }\n\n  function initSheets() {\n    if (!supportsClosedBy) {\n      document.querySelectorAll<HTMLDialogElement>('dialog[data-sheet]').forEach((sheet) => {\n        if (sheet.dataset.sheetInit) return;\n        sheet.dataset.sheetInit = 'true';\n        let pressedOutside = false;\n        sheet.addEventListener('pointerdown', (e) => {\n          pressedOutside = outside(e, sheet);\n        });\n        sheet.addEventListener('pointerup', (e) => {\n          if (pressedOutside && outside(e, sheet)) sheet.close();\n        });\n      });\n    }\n\n    if (document.documentElement.dataset.sheetsInit) return;\n    document.documentElement.dataset.sheetsInit = 'true';\n\n    document.addEventListener('click', (event) => {\n      const target = event.target as Element;\n      const opener = target.closest<HTMLElement>('[data-sheet-open]');\n      if (opener) {\n        const sheet = document.getElementById(opener.dataset.sheetOpen ?? '');\n        if (sheet instanceof HTMLDialogElement && !sheet.open) sheet.showModal();\n        return;\n      }\n      if (target.closest('[data-sheet-close]')) {\n        target.closest('dialog')?.close();\n      }\n    });\n  }\n\n  initSheets();\n  document.addEventListener('astro:after-swap', initSheets);\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/overlay/Sheet/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/overlay/Sheet/index.ts",
+      "content": "export { default } from './Sheet.astro';\n"
+    }
+  ],
+  "docs": "---\nimport Sheet from '@/components/ui/overlay/Sheet/Sheet.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Button data-sheet-open=\"filters\">Filters</Button>\n<Sheet id=\"filters\" title=\"Filters\" side=\"right\">\n  <p>Filter controls go here.</p>\n  <Button slot=\"footer\" data-sheet-close fullWidth>Show results</Button>\n</Sheet>",
+  "meta": {
+    "group": "overlay",
+    "react": false,
+    "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "side",
+        "type": "'left' | 'right' | 'bottom'",
+        "required": false,
+        "doc": "",
+        "default": "'right'"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Sheet for a side panel or bottom drawer; use Dialog for a centered modal."
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-input",
+  "type": "registry:ui",
+  "title": "SearchInput",
+  "description": "Search field (type=\"search\") built from Input with a leading search icon; used by the Pagefind search page.",
+  "categories": [
+    "patterns"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/SearchInput.astro",
+      "type": "registry:component",
+      "target": "src/components/patterns/SearchInput.astro",
+      "content": "---\n/**\n * SearchInput Pattern\n * Composition example: Input + Icon for a search field.\n * Demonstrates building on UI primitives. Used by /search (Pagefind).\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport Input from '@/components/ui/form/Input/Input.astro';\n\ninterface Props extends Omit<HTMLAttributes<'input'>, 'size' | 'type'> {\n  placeholder?: string;\n  size?: 'sm' | 'md' | 'lg';\n  class?: string;\n}\n\nconst {\n  placeholder = 'Search...',\n  size = 'md',\n  class: className,\n  ...attrs\n} = Astro.props;\n---\n\n<Input\n  {...attrs}\n  type=\"search\"\n  placeholder={placeholder}\n  size={size}\n  leadingIcon=\"search\"\n  class={className}\n/>\n"
+    }
+  ],
+  "docs": "---\nimport SearchInput from '@/components/patterns/SearchInput.astro';\n---\n\n<form action=\"/search\" role=\"search\">\n  <SearchInput name=\"q\" placeholder=\"Search the docs\" aria-label=\"Search\" />\n</form>",
+  "meta": {
+    "group": "patterns",
+    "react": false,
+    "props": [
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "doc": "",
+        "default": "'Search...'"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": []
+  }
+}

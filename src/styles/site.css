@@ -1,0 +1,61 @@
+/* =============================================================================
+   The site's own look, over Velocity UI's styles: Geist, a fixed type scale
+   for reading at a desk, white text on a deeper orange, and quieter surfaces.
+   Previews use it too, so components are shown the way this site is.
+   ============================================================================= */
+@import './velocity-ui.css';
+
+/* Fixed sizes: Velocity's scale grows with the window, which reads large on a
+   docs site. Unlayered :root, so it wins over Velocity's own :root tokens. */
+:root {
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.6rem;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.7rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1.05;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1.02;
+}
+
+:root,
+.dark {
+  --theme-font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --theme-font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --theme-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --theme-heading-tracking: -0.025em;
+
+  /* Velocity orange, deep enough that white text on it passes AA (4.6:1); the
+     starter's default is dark text on a lighter orange. */
+  --brand-fill: oklch(58.5% 0.215 36);
+  --brand-fill-hover: oklch(53% 0.2 36);
+  --brand-ink: oklch(100% 0 0);
+}
+
+/* Velocity's logomark: the side faces follow the text colour. */
+.logomark-side {
+  fill: var(--foreground);
+}
+
+body {
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* The dotted canvas a preview sits on. */
+.preview-canvas {
+  background-color: var(--background);
+}

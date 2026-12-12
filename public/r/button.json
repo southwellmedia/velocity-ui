@@ -1,0 +1,124 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "Button or button-styled link with variants (brand, primary, secondary, outline, ghost, link, destructive), sizes, loading state and optional leading/trailing icons. With unstyled it drops its own look and takes yours from class.",
+  "categories": [
+    "form"
+  ],
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form/Button/Button.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Button/Button.astro",
+      "content": "---\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { isExternalUrl } from '@/lib/velocity-ui/utils';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { buttonUnstyled, buttonVariants } from './button.variants';\n\ninterface Props extends HTMLAttributes<'button'> {\n  variant?: 'brand' | 'primary' | 'secondary' | 'outline' | 'ghost' | 'link' | 'destructive';\n  size?: 'sm' | 'md' | 'lg';\n  /**\n   * Drop Button's own look (colour, size, radius, weight, hover) and style it\n   * entirely with `class`. It stays a Button: link handling, loading, icons,\n   * the focus ring and the disabled state all still apply.\n   */\n  unstyled?: boolean;\n  loading?: boolean;\n  fullWidth?: boolean;\n  href?: string;\n  target?: string;\n  icon?: boolean;\n  /** Icon name shown before the label */\n  leadingIcon?: string;\n  /** Icon name shown after the label */\n  trailingIcon?: string;\n}\n\nconst {\n  variant = 'primary',\n  size = 'md',\n  unstyled = false,\n  loading = false,\n  fullWidth = false,\n  href,\n  target,\n  icon = false,\n  leadingIcon,\n  trailingIcon,\n  class: className,\n  disabled,\n  ...attrs\n} = Astro.props;\n\n// Auto-detect external URLs and apply appropriate attributes\nconst isExternal = href ? isExternalUrl(href) : false;\nconst linkTarget = target ?? (isExternal ? '_blank' : undefined);\nconst linkRel = isExternal ? 'noopener noreferrer' : undefined;\n\nconst Element = href ? 'a' : 'button';\nconst isDisabled = disabled || loading;\nconst isDisabledLink = href && isDisabled;\n\nconst classes = cn(\n  unstyled ? cn(buttonUnstyled, fullWidth && 'w-full') : buttonVariants({ variant, size, fullWidth, icon }),\n  isDisabledLink && 'pointer-events-none',\n  className\n);\n---\n\n<Element\n  class={classes}\n  disabled={!href ? isDisabled : undefined}\n  href={isDisabledLink ? undefined : href}\n  target={isDisabledLink ? undefined : linkTarget}\n  rel={isDisabledLink ? undefined : linkRel}\n  aria-disabled={isDisabledLink ? 'true' : undefined}\n  tabindex={isDisabledLink ? '-1' : undefined}\n  {...attrs}\n>\n  {\n    loading ? (\n      <svg\n        class=\"animate-spin\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width=\"16\"\n        height=\"16\"\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        stroke-width=\"2\"\n        stroke-linecap=\"round\"\n        stroke-linejoin=\"round\"\n        aria-hidden=\"true\"\n      >\n        <path d=\"M21 12a9 9 0 1 1-6.219-8.56\" />\n      </svg>\n    ) : null\n  }\n  {leadingIcon && <Icon name={leadingIcon} size=\"sm\" />}\n  <slot />\n  {trailingIcon && <Icon name={trailingIcon} size=\"sm\" />}\n</Element>\n"
+    },
+    {
+      "path": "src/components/ui/form/Button/Button.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Button/Button.tsx",
+      "content": "import { type ButtonHTMLAttributes, type AnchorHTMLAttributes, type Ref } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { isExternalUrl } from '@/lib/velocity-ui/utils';\nimport { buttonUnstyled, buttonVariants, type ButtonVariants } from './button.variants';\n\ninterface BaseProps {\n  ref?: Ref<HTMLButtonElement | HTMLAnchorElement>;\n  variant?: ButtonVariants['variant'];\n  size?: ButtonVariants['size'];\n  /** Drop Button's own look and style it entirely with `className` */\n  unstyled?: boolean;\n  loading?: boolean;\n  fullWidth?: boolean;\n  icon?: boolean;\n  disabled?: boolean;\n}\n\ntype ButtonAsButton = BaseProps &\n  Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'ref'> & {\n    href?: never;\n  };\n\ntype ButtonAsLink = BaseProps &\n  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'ref'> & {\n    href: string;\n  };\n\ntype ButtonProps = ButtonAsButton | ButtonAsLink;\n\nconst LoadingSpinner = () => (\n  <svg\n    className=\"animate-spin\"\n    xmlns=\"http://www.w3.org/2000/svg\"\n    fill=\"none\"\n    viewBox=\"0 0 24 24\"\n    aria-hidden=\"true\"\n  >\n    <circle className=\"opacity-25\" cx=\"12\" cy=\"12\" r=\"10\" stroke=\"currentColor\" strokeWidth=\"4\" />\n    <path\n      className=\"opacity-75\"\n      fill=\"currentColor\"\n      d=\"M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z\"\n    />\n  </svg>\n);\n\nexport function Button(props: ButtonProps) {\n  const {\n    ref,\n    variant = 'primary',\n    size = 'md',\n    unstyled = false,\n    loading = false,\n    fullWidth = false,\n    icon = false,\n    className,\n    children,\n    disabled,\n    ...rest\n  } = props;\n\n  const classes = cn(\n    unstyled ? cn(buttonUnstyled, fullWidth && 'w-full') : buttonVariants({ variant, size, fullWidth, icon }),\n    className\n  );\n\n  if ('href' in props && props.href) {\n    const isExternal = isExternalUrl(props.href);\n    const linkProps = rest as AnchorHTMLAttributes<HTMLAnchorElement>;\n\n    return (\n      <a\n        ref={ref as Ref<HTMLAnchorElement>}\n        className={classes}\n        target={linkProps.target ?? (isExternal ? '_blank' : undefined)}\n        rel={isExternal ? 'noopener noreferrer' : linkProps.rel}\n        {...linkProps}\n      >\n        {loading && <LoadingSpinner />}\n        {children}\n      </a>\n    );\n  }\n\n  return (\n    <button\n      ref={ref as Ref<HTMLButtonElement>}\n      className={classes}\n      disabled={disabled || loading}\n      {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}\n    >\n      {loading && <LoadingSpinner />}\n      {children}\n    </button>\n  );\n}\n\nexport default Button;\n"
+    },
+    {
+      "path": "src/components/ui/form/Button/button.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Button/button.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const buttonVariants = cva(\n  [\n    'inline-flex items-center justify-center gap-2',\n    'font-[number:var(--theme-button-weight,500)] rounded-[var(--theme-radius-button,var(--theme-radius-md))]',\n    'transition-all duration-150 ease-out',\n    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',\n    'disabled:pointer-events-none disabled:opacity-50',\n    '[&_svg]:pointer-events-none [&_svg]:shrink-0',\n  ],\n  {\n    variants: {\n      variant: {\n        brand:\n          'bg-brand-fill text-brand-ink hover:bg-brand-fill-hover focus-visible:ring-brand-600 active:scale-[0.98]',\n        primary:\n          'bg-primary text-primary-foreground hover:bg-primary/90 active:scale-[0.98]',\n        secondary:\n          'bg-secondary text-secondary-foreground border border-border hover:bg-secondary-hover hover:border-border-strong active:scale-[0.98]',\n        outline:\n          'border border-border bg-transparent text-foreground hover:bg-secondary hover:border-border-strong active:scale-[0.98]',\n        ghost:\n          'text-foreground-secondary hover:text-foreground hover:bg-secondary active:scale-[0.98]',\n        link: 'text-foreground-secondary hover:text-foreground underline-offset-4 hover:underline',\n        destructive:\n          'bg-destructive text-destructive-foreground hover:bg-destructive/90 active:scale-[0.98]',\n      },\n      size: {\n        sm: 'h-8 px-3 text-xs [&_svg]:h-4 [&_svg]:w-4',\n        md: 'h-10 px-4 text-sm [&_svg]:h-5 [&_svg]:w-5',\n        lg: 'h-12 px-5 text-base [&_svg]:h-5 [&_svg]:w-5',\n      },\n      fullWidth: {\n        true: 'w-full',\n      },\n      icon: {\n        true: 'rounded-[var(--theme-radius-button,var(--theme-radius-md))]',\n      },\n    },\n    compoundVariants: [\n      { icon: true, size: 'sm', class: 'h-8 w-8 px-0' },\n      { icon: true, size: 'md', class: 'h-10 w-10 px-0' },\n      { icon: true, size: 'lg', class: 'h-12 w-12 px-0' },\n    ],\n    defaultVariants: {\n      variant: 'primary',\n      size: 'md',\n    },\n  }\n);\n\n/**\n * What a button keeps when it brings its own look (`unstyled`): the layout, the\n * focus ring and the disabled state. No colour, size, radius, weight or hover.\n */\nexport const buttonUnstyled = [\n  'inline-flex items-center justify-center',\n  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',\n  'disabled:pointer-events-none disabled:opacity-50',\n  '[&_svg]:pointer-events-none [&_svg]:shrink-0',\n].join(' ');\n\nexport type ButtonVariants = VariantProps<typeof buttonVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/form/Button/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Button/index.ts",
+      "content": "export { default } from './Button.astro';\nexport { Button } from './Button';\nexport { buttonUnstyled, buttonVariants, type ButtonVariants } from './button.variants';\n"
+    }
+  ],
+  "docs": "---\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Button variant=\"brand\" size=\"lg\" trailingIcon=\"arrow-right\" href=\"/contact\">Get in touch</Button>\n<Button variant=\"outline\" type=\"submit\" loading>Saving</Button>",
+  "meta": {
+    "group": "form",
+    "react": true,
+    "props": [
+      {
+        "name": "variant",
+        "type": "'brand' | 'primary' | 'secondary' | 'outline' | 'ghost' | 'link' | 'destructive'",
+        "required": false,
+        "doc": "",
+        "default": "'primary'"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "required": false,
+        "doc": "Drop Button's own look (colour, size, radius, weight, hover) and style it entirely with `class`. It stays a Button: link handling, loading, icons, the focus ring and the disabled state all still apply.",
+        "default": "false"
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "required": false,
+        "doc": "",
+        "default": "false"
+      },
+      {
+        "name": "fullWidth",
+        "type": "boolean",
+        "required": false,
+        "doc": "",
+        "default": "false"
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "icon",
+        "type": "boolean",
+        "required": false,
+        "doc": "",
+        "default": "false"
+      },
+      {
+        "name": "leadingIcon",
+        "type": "string",
+        "required": false,
+        "doc": "Icon name shown before the label"
+      },
+      {
+        "name": "trailingIcon",
+        "type": "string",
+        "required": false,
+        "doc": "Icon name shown after the label"
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Button with href for links styled as buttons, not a styled <a>; external URLs get target=\"_blank\" and rel automatically.",
+      "Use icon (with size) for square icon-only buttons, and give them an aria-label.",
+      "Use the link variant for inline text actions, not a plain <button> with custom classes.",
+      "Use variant=\"brand\" for the main action in the brand colour (its text uses --brand-ink, so it passes contrast) instead of custom bg-brand classes; restyle tones in a wrapper, not by editing Button.",
+      "Use unstyled for a button with its own look (an icon tile, a chip, a swatch) and style it with class, instead of a raw <button>: it keeps Button's link handling, focus ring and disabled state."
+    ]
+  }
+}

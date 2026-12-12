@@ -1,0 +1,4643 @@
+{
+  "components": [
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "Button or button-styled link with variants (brand, primary, secondary, outline, ghost, link, destructive), sizes, loading state and optional leading/trailing icons. With unstyled it drops its own look and takes yours from class.",
+      "group": "form",
+      "react": true,
+      "example": "---\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Button variant=\"brand\" size=\"lg\" trailingIcon=\"arrow-right\" href=\"/contact\">Get in touch</Button>\n<Button variant=\"outline\" type=\"submit\" loading>Saving</Button>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'brand' | 'primary' | 'secondary' | 'outline' | 'ghost' | 'link' | 'destructive'",
+          "required": false,
+          "doc": "",
+          "default": "'primary'"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "required": false,
+          "doc": "Drop Button's own look (colour, size, radius, weight, hover) and style it entirely with `class`. It stays a Button: link handling, loading, icons, the focus ring and the disabled state all still apply.",
+          "default": "false"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "icon",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "leadingIcon",
+          "type": "string",
+          "required": false,
+          "doc": "Icon name shown before the label"
+        },
+        {
+          "name": "trailingIcon",
+          "type": "string",
+          "required": false,
+          "doc": "Icon name shown after the label"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Button with href for links styled as buttons, not a styled <a>; external URLs get target=\"_blank\" and rel automatically.",
+        "Use icon (with size) for square icon-only buttons, and give them an aria-label.",
+        "Use the link variant for inline text actions, not a plain <button> with custom classes.",
+        "Use variant=\"brand\" for the main action in the brand colour (its text uses --brand-ink, so it passes contrast) instead of custom bg-brand classes; restyle tones in a wrapper, not by editing Button.",
+        "Use unstyled for a button with its own look (an icon tile, a chip, a swatch) and style it with class, instead of a raw <button>: it keeps Button's link handling, focus ring and disabled state."
+      ],
+      "files": [
+        "src/components/ui/form/Button/Button.astro",
+        "src/components/ui/form/Button/Button.tsx",
+        "src/components/ui/form/Button/button.variants.ts",
+        "src/components/ui/form/Button/index.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": [
+        "icon"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "description": "Text input with built-in label, hint, error message and optional leading/trailing icons.",
+      "group": "form",
+      "react": true,
+      "example": "---\nimport Input from '@/components/ui/form/Input/Input.astro';\n---\n\n<Input class=\"w-full max-w-xs\" name=\"email\" type=\"email\" label=\"Email\" placeholder=\"you@example.com\" hint=\"We never share it.\" leadingIcon=\"mail\" required />",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "leadingIcon",
+          "type": "string",
+          "required": false,
+          "doc": "Icon name to display at the start of the input"
+        },
+        {
+          "name": "trailingIcon",
+          "type": "string",
+          "required": false,
+          "doc": "Icon name to display at the end of the input"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Input with label/hint/error instead of wrapping it in FormField; it already wires ids and aria-describedby.",
+        "Use PasswordInput for passwords and SearchInput for search fields."
+      ],
+      "files": [
+        "src/components/ui/form/Input/Input.astro",
+        "src/components/ui/form/Input/Input.tsx",
+        "src/components/ui/form/Input/input.variants.ts",
+        "src/components/ui/form/Input/index.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": [
+        "icon"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "description": "Multi-line text field with built-in label, hint and error message; grows with its content where supported (autoResize).",
+      "group": "form",
+      "react": true,
+      "example": "---\nimport Textarea from '@/components/ui/form/Textarea/Textarea.astro';\n---\n\n<Textarea\n  class=\"w-full max-w-sm\"\n  name=\"message\"\n  label=\"Message\"\n  rows={4}\n  placeholder=\"Tell us about your project\"\n  hint=\"A few lines is plenty. We reply within a day.\"\n/>",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "default": "4"
+        },
+        {
+          "name": "autoResize",
+          "type": "boolean",
+          "required": false,
+          "doc": "Grow with its content (CSS field-sizing) where supported. Defaults to true.",
+          "default": "true"
+        }
+      ],
+      "types": [],
+      "tips": [],
+      "files": [
+        "src/components/ui/form/Textarea/Textarea.astro",
+        "src/components/ui/form/Textarea/Textarea.tsx",
+        "src/components/ui/form/Textarea/textarea.variants.ts",
+        "src/components/ui/form/Textarea/index.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": [
+        "icon"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "description": "Native <select> built from an options array, with label, placeholder, hint and error.",
+      "group": "form",
+      "react": true,
+      "example": "---\nimport Select from '@/components/ui/form/Select/Select.astro';\n---\n\n<Select\n  class=\"w-full max-w-xs\"\n  name=\"plan\"\n  label=\"Plan\"\n  placeholder=\"Choose a plan\"\n  hint=\"You can change plans at any time.\"\n  options={[\n    { value: 'starter', label: 'Starter, free' },\n    { value: 'pro', label: 'Pro, $29 a month' },\n    { value: 'team', label: 'Team, $79 a month' },\n  ]}\n/>",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "options",
+          "type": "Option[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Option {\n  value: string;\n  label: string;\n  disabled?: boolean;\n}"
+      ],
+      "tips": [
+        "Use Dropdown for a menu of actions or links; Select is for choosing a form value."
+      ],
+      "files": [
+        "src/components/ui/form/Select/Select.astro",
+        "src/components/ui/form/Select/Select.tsx",
+        "src/components/ui/form/Select/select.variants.ts",
+        "src/components/ui/form/Select/index.ts"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "uses": [
+        "icon"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "description": "Native checkbox with label, optional description and error message. A label with links or emphasis goes in the default slot.",
+      "group": "form",
+      "react": true,
+      "example": "---\nimport Checkbox from '@/components/ui/form/Checkbox/Checkbox.astro';\n---\n\n<div class=\"grid gap-4\">\n  <Checkbox name=\"updates\" label=\"Send me product updates\" description=\"One email a month. Unsubscribe at any time.\" checked />\n  <Checkbox name=\"terms\" required>\n    I agree to the <a href=\"/terms\" class=\"underline underline-offset-2\">terms</a>\n  </Checkbox>\n</div>",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Switch for settings that take effect immediately (on/off), Checkbox for form choices and consent."
+      ],
+      "files": [
+        "src/components/ui/form/Checkbox/Checkbox.astro",
+        "src/components/ui/form/Checkbox/Checkbox.tsx",
+        "src/components/ui/form/Checkbox/checkbox.variants.ts",
+        "src/components/ui/form/Checkbox/index.ts"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "radio",
+      "title": "Radio",
+      "description": "Single native radio input with label and description; give a group the same name. The card variant renders a selectable card, with a media slot for a photo or icon and a default slot for extra content.",
+      "group": "form",
+      "react": true,
+      "example": "---\nimport Radio from '@/components/ui/form/Radio/Radio.astro';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\n---\n\n<fieldset class=\"grid w-full max-w-sm gap-3\">\n  <legend class=\"mb-3 text-sm font-medium\">Billing</legend>\n  <Radio name=\"billing\" value=\"monthly\" label=\"Monthly\" description=\"$29 a month, cancel any time\" variant=\"card\" checked>\n    <Icon slot=\"media\" name=\"calendar-days\" />\n  </Radio>\n  <Radio name=\"billing\" value=\"yearly\" label=\"Yearly\" description=\"$290 a year, two months free\" variant=\"card\">\n    <Icon slot=\"media\" name=\"calendar-check\" />\n  </Radio>\n</fieldset>",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "variant",
+          "type": "'default' | 'card'",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        }
+      ],
+      "types": [],
+      "tips": [],
+      "files": [
+        "src/components/ui/form/Radio/Radio.astro",
+        "src/components/ui/form/Radio/Radio.tsx",
+        "src/components/ui/form/Radio/radio.variants.ts",
+        "src/components/ui/form/Radio/index.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "description": "Accessible on/off toggle (a checkbox with role=\"switch\") with label and description. Other attributes go to the input, so a switch without a visible label can take aria-label.",
+      "group": "form",
+      "react": true,
+      "example": "---\nimport Switch from '@/components/ui/form/Switch/Switch.astro';\n---\n\n<Switch name=\"updates\" label=\"Product updates\" description=\"One email a month.\" checked />",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Checkbox for agreeing to terms or picking several options in a form."
+      ],
+      "files": [
+        "src/components/ui/form/Switch/Switch.astro",
+        "src/components/ui/form/Switch/Switch.tsx",
+        "src/components/ui/form/Switch/switch.variants.ts",
+        "src/components/ui/form/Switch/index.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": [],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "toggle-group",
+      "title": "ToggleGroup",
+      "description": "A segmented control (one choice from a few, e.g. Monthly / Yearly) built from native radio inputs: works without JavaScript and submits with a form. An option can be disabled or carry its own attributes; inputAttrs go to every input.",
+      "group": "form",
+      "react": false,
+      "example": "---\nimport ToggleGroup from '@/components/ui/form/ToggleGroup/ToggleGroup.astro';\n---\n\n<ToggleGroup\n  name=\"billing\"\n  label=\"Billing period\"\n  value=\"monthly\"\n  options={[{ value: 'monthly', label: 'Monthly' }, { value: 'yearly', label: 'Yearly' }]}\n/>",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "doc": "Names the group for screen readers"
+        },
+        {
+          "name": "options",
+          "type": "Option[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "doc": "The option selected to start",
+          "default": "options[0]?.value"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false,
+          "doc": "Stretch to the container's width",
+          "default": "false"
+        },
+        {
+          "name": "inputAttrs",
+          "type": "Record<string, string | number | boolean | undefined>",
+          "required": false,
+          "doc": "Extra attributes for every input, such as form or required"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Option {\n  value: string;\n  label: string;\n  /** A Lucide icon name */\n  icon?: string;\n  /** Show only the icon; the label becomes its accessible name */\n  iconOnly?: boolean;\n  /** Show the option but don't let it be chosen */\n  disabled?: boolean;\n  /** Extra attributes for this option's input, such as data-* */\n  attrs?: Record<string, string | number | boolean | undefined>;\n}"
+      ],
+      "tips": [
+        "Use ToggleGroup for a short set of mutually exclusive options instead of hand-built segmented buttons; use Tabs when each option shows different content."
+      ],
+      "files": [
+        "src/components/ui/form/ToggleGroup/ToggleGroup.astro",
+        "src/components/ui/form/ToggleGroup/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "description": "Surface container with variants and padding; becomes a block link when given href.",
+      "group": "data-display",
+      "react": true,
+      "example": "---\nimport Card from '@/components/ui/data-display/Card/Card.astro';\n---\n\n<Card variant=\"elevated\" padding=\"lg\" hover href=\"/blog\">\n  <h3 class=\"font-semibold text-foreground\">Read the blog</h3>\n  <p class=\"text-foreground-muted text-sm\">Guides and release notes.</p>\n</Card>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'default' | 'solid' | 'outline' | 'ghost' | 'elevated'",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "padding",
+          "type": "'none' | 'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "hover",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Card with href for a clickable card, not a Card wrapped in <a>.",
+        "Use StatCard for a metric with a trend, and Section for page-level bands."
+      ],
+      "files": [
+        "src/components/ui/data-display/Card/Card.astro",
+        "src/components/ui/data-display/Card/Card.tsx",
+        "src/components/ui/data-display/Card/card.variants.ts",
+        "src/components/ui/data-display/Card/index.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": []
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "description": "Small inline label for status, tags or counts, with semantic color variants, a pill style and a pulsing dot.",
+      "group": "data-display",
+      "react": true,
+      "example": "---\nimport Badge from '@/components/ui/data-display/Badge/Badge.astro';\n---\n\n<Badge variant=\"success\" size=\"sm\">Live</Badge>\n<Badge variant=\"brand\" pill pulse>New release</Badge>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'default' | 'success' | 'warning' | 'error' | 'info' | 'brand'",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "pulse",
+          "type": "boolean",
+          "required": false,
+          "doc": "Show a pulsing dot indicator",
+          "default": "false"
+        },
+        {
+          "name": "pill",
+          "type": "boolean",
+          "required": false,
+          "doc": "Use pill styling (fully rounded with shadow)",
+          "default": "false"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Badge for status and tags instead of a styled <span>; it is a <span>, so it can sit inside text."
+      ],
+      "files": [
+        "src/components/ui/data-display/Badge/Badge.astro",
+        "src/components/ui/data-display/Badge/badge.variants.ts",
+        "src/components/ui/data-display/Badge/index.ts",
+        "src/components/ui/data-display/Badge/Badge.tsx"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": [],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "description": "Circular user image that falls back to initials (from fallback or alt) when there is no src.",
+      "group": "data-display",
+      "react": true,
+      "example": "---\nimport Avatar from '@/components/ui/data-display/Avatar/Avatar.astro';\n---\n\n<div class=\"flex items-center gap-3\">\n  <Avatar fallback=\"AR\" alt=\"Ana Ruiz\" />\n  <div>\n    <p class=\"text-sm font-medium\">Ana Ruiz</p>\n    <p class=\"text-foreground-muted text-sm\">ana@example.com</p>\n  </div>\n</div>",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "default": "''"
+        },
+        {
+          "name": "fallback",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use AvatarGroup for a stacked row of avatars with a \"+N\" overflow."
+      ],
+      "files": [
+        "src/components/ui/data-display/Avatar/Avatar.astro",
+        "src/components/ui/data-display/Avatar/avatar.variants.ts",
+        "src/components/ui/data-display/Avatar/index.ts",
+        "src/components/ui/data-display/Avatar/Avatar.tsx"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": [],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "avatar-group",
+      "title": "AvatarGroup",
+      "description": "Overlapping stack of Avatars that collapses extras into a \"+N\" count.",
+      "group": "data-display",
+      "react": true,
+      "example": "---\nimport AvatarGroup from '@/components/ui/data-display/AvatarGroup/AvatarGroup.astro';\n---\n\n<AvatarGroup\n  max={4}\n  avatars={[\n    { fallback: 'AR', alt: 'Ana Ruiz' },\n    { fallback: 'SL', alt: 'Sam Lee' },\n    { fallback: 'PN', alt: 'Priya Natarajan' },\n    { fallback: 'JB', alt: 'Jordan Blake' },\n    { fallback: 'MK', alt: 'Mia Kim' },\n    { fallback: 'TO', alt: 'Tomás Ortiz' },\n  ]}\n/>",
+      "props": [
+        {
+          "name": "avatars",
+          "type": "AvatarItem[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "doc": "Maximum number of avatars to show before \"+N\"",
+          "default": "4"
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        }
+      ],
+      "types": [
+        "interface AvatarItem {\n  src?: string;\n  alt?: string;\n  fallback?: string;\n}"
+      ],
+      "tips": [
+        "Use SocialProof for avatars next to a short trust line on marketing pages."
+      ],
+      "files": [
+        "src/components/ui/data-display/AvatarGroup/AvatarGroup.astro",
+        "src/components/ui/data-display/AvatarGroup/index.ts",
+        "src/components/ui/data-display/AvatarGroup/AvatarGroup.tsx"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": [
+        "avatar"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "description": "Responsive data table rendered from columns and rows arrays, with hover, striped and compact options, a caption for screen readers, row headers and icon cells.",
+      "group": "data-display",
+      "react": true,
+      "example": "---\nimport Table from '@/components/ui/data-display/Table/Table.astro';\n---\n\n<Table\n  caption=\"What each plan includes\"\n  columns={[\n    { key: 'feature', label: 'Feature', rowHeader: true },\n    { key: 'starter', label: 'Starter', align: 'center' },\n    { key: 'pro', label: 'Pro', align: 'center' },\n  ]}\n  rows={[\n    { feature: 'Projects', starter: '3', pro: 'Unlimited' },\n    { feature: 'Priority support', starter: { text: '–', label: 'Not included' }, pro: { icon: 'check', label: 'Included' } },\n  ]}\n/>",
+      "props": [
+        {
+          "name": "columns",
+          "type": "Column[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "rows",
+          "type": "Record<string, unknown>[]",
+          "required": true,
+          "doc": "Each value is text, a number or a Cell"
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "required": false,
+          "doc": "Names the table for screen readers"
+        },
+        {
+          "name": "hoverable",
+          "type": "boolean",
+          "required": false,
+          "doc": "Enable row hover highlighting",
+          "default": "true"
+        },
+        {
+          "name": "striped",
+          "type": "boolean",
+          "required": false,
+          "doc": "Enable row striping",
+          "default": "false"
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "required": false,
+          "doc": "Make table compact",
+          "default": "false"
+        }
+      ],
+      "types": [
+        "interface Column {\n  key: string;\n  label: string;\n  align?: 'left' | 'center' | 'right';\n  class?: string;\n  /** This column names each row (rendered as <th scope=\"row\">) */\n  rowHeader?: boolean;\n}"
+      ],
+      "tips": [
+        "A cell is text, or { icon, label } for an icon read as its label (a check for \"Included\"), or { text, class }. For anything richer write a <table> with the same semantic classes."
+      ],
+      "files": [
+        "src/components/ui/data-display/Table/Table.astro",
+        "src/components/ui/data-display/Table/index.ts",
+        "src/components/ui/data-display/Table/Table.tsx"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "description": "Page navigation (<nav>) with previous/next links and a window of numbered pages built from baseUrl.",
+      "group": "data-display",
+      "react": true,
+      "example": "---\nimport Pagination from '@/components/ui/data-display/Pagination/Pagination.astro';\n---\n\n<Pagination currentPage={2} totalPages={8} baseUrl=\"/blog/page/\" />",
+      "props": [
+        {
+          "name": "currentPage",
+          "type": "number",
+          "required": true,
+          "doc": "Current active page (1-indexed)"
+        },
+        {
+          "name": "totalPages",
+          "type": "number",
+          "required": true,
+          "doc": "Total number of pages"
+        },
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "required": false,
+          "doc": "Base URL for page links (page number appended)",
+          "default": "'?page='"
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "required": false,
+          "doc": "Maximum number of visible page buttons",
+          "default": "5"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        }
+      ],
+      "types": [],
+      "tips": [],
+      "files": [
+        "src/components/ui/data-display/Pagination/Pagination.astro",
+        "src/components/ui/data-display/Pagination/pagination.variants.ts",
+        "src/components/ui/data-display/Pagination/index.ts",
+        "src/components/ui/data-display/Pagination/Pagination.tsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "uses": [
+        "icon"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "description": "Progress bar with semantic color variants and optional percentage label; omit value for an indeterminate bar.",
+      "group": "data-display",
+      "react": true,
+      "example": "---\nimport Progress from '@/components/ui/data-display/Progress/Progress.astro';\n---\n\n<Progress value={64} variant=\"brand\" showLabel aria-label=\"Upload progress\" />",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "doc": "Progress value between 0 and 100. Omit for indeterminate mode."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "doc": "Maximum value (default 100)",
+          "default": "100"
+        },
+        {
+          "name": "variant",
+          "type": "'default' | 'brand' | 'success' | 'warning' | 'error'",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "showLabel",
+          "type": "boolean",
+          "required": false,
+          "doc": "Show percentage label",
+          "default": "false"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Skeleton for loading placeholders that mimic content shape."
+      ],
+      "files": [
+        "src/components/ui/data-display/Progress/Progress.astro",
+        "src/components/ui/data-display/Progress/progress.variants.ts",
+        "src/components/ui/data-display/Progress/index.ts",
+        "src/components/ui/data-display/Progress/Progress.tsx"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": [],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "description": "Animated placeholder block, circle or text line for content that is still loading.",
+      "group": "data-display",
+      "react": true,
+      "example": "---\nimport Skeleton from '@/components/ui/data-display/Skeleton/Skeleton.astro';\n---\n\n<div class=\"flex items-center gap-3\">\n  <Skeleton variant=\"circular\" width=\"40px\" height=\"40px\" />\n  <Skeleton variant=\"text\" width=\"60%\" />\n</div>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'default' | 'circular' | 'text'",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "animated",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "true"
+        }
+      ],
+      "types": [],
+      "tips": [],
+      "files": [
+        "src/components/ui/data-display/Skeleton/Skeleton.astro",
+        "src/components/ui/data-display/Skeleton/skeleton.variants.ts",
+        "src/components/ui/data-display/Skeleton/index.ts",
+        "src/components/ui/data-display/Skeleton/Skeleton.tsx"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": []
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "description": "A sideways-scrolling row of slides on CSS scroll snap (swipe, trackpad, keyboard) with previous / next buttons, a marker per position and a screen-reader status line; 1-4 slides in view.",
+      "group": "data-display",
+      "react": false,
+      "example": "---\nimport Carousel from '@/components/ui/data-display/Carousel/Carousel.astro';\nimport Card from '@/components/ui/data-display/Card/Card.astro';\n---\n\n<Carousel label=\"Customer stories\" perView={3}>\n  <Card><p class=\"text-foreground text-sm font-medium\">Oakhaven Realty</p><p class=\"text-foreground-muted mt-1 text-sm\">Listings went live in a week.</p></Card>\n  <Card><p class=\"text-foreground text-sm font-medium\">Plinth Studio</p><p class=\"text-foreground-muted mt-1 text-sm\">A 100 Lighthouse score on every page.</p></Card>\n  <Card><p class=\"text-foreground text-sm font-medium\">Northline Clinic</p><p class=\"text-foreground-muted mt-1 text-sm\">Bookings up a third since launch.</p></Card>\n  <Card><p class=\"text-foreground text-sm font-medium\">Halcyon Travel</p><p class=\"text-foreground-muted mt-1 text-sm\">Three languages from one site.</p></Card>\n  <Card><p class=\"text-foreground text-sm font-medium\">Kestrel Coffee</p><p class=\"text-foreground-muted mt-1 text-sm\">The team edits the menu daily.</p></Card>\n</Carousel>",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "doc": "Names the carousel for screen readers"
+        },
+        {
+          "name": "perView",
+          "type": "1 | 2 | 3 | 4",
+          "required": false,
+          "doc": "Slides visible at once on wide screens (one on phones, two from sm when 2+)",
+          "default": "1"
+        },
+        {
+          "name": "hideControls",
+          "type": "boolean",
+          "required": false,
+          "doc": "Hide the previous / next buttons (swipe and scroll still work)",
+          "default": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Carousel for galleries and card rows that scroll sideways instead of a hand-built slider script."
+      ],
+      "files": [
+        "src/components/ui/data-display/Carousel/Carousel.astro",
+        "src/components/ui/data-display/Carousel/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon",
+        "card"
+      ]
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "description": "Inline message box (info, success, warning, error) with an icon, optional title and dismiss button.",
+      "group": "feedback",
+      "react": true,
+      "example": "---\nimport Alert from '@/components/ui/feedback/Alert/Alert.astro';\n---\n\n<Alert variant=\"warning\" title=\"Scheduled maintenance\" dismissible>\n  The dashboard is read-only on Sunday from 02:00 to 04:00 UTC.\n</Alert>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'info' | 'success' | 'warning' | 'error'",
+          "required": false,
+          "doc": "",
+          "default": "'info'"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Toast for transient notifications triggered from a React island; Alert is static, in-page content."
+      ],
+      "files": [
+        "src/components/ui/feedback/Alert/Alert.astro",
+        "src/components/ui/feedback/Alert/alert.variants.ts",
+        "src/components/ui/feedback/Alert/index.ts",
+        "src/components/ui/feedback/Alert/Alert.tsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "description": "React toast notifications: ToastProvider renders the stack and useToast() returns toast()/dismiss(). Toast.astro mounts the provider as an island around its slot.",
+      "group": "feedback",
+      "react": true,
+      "example": "---\n// src/components/SaveButton.tsx, a React island:\n//   import { ToastProvider, useToast } from '@/components/ui/feedback/Toast/Toast';\n//   function Save() { const { toast } = useToast(); return <button onClick={() => toast({ title: 'Saved', variant: 'success' })}>Save</button>; }\n//   export default function SaveButton() { return <ToastProvider><Save /></ToastProvider>; }\nimport SaveButton from '@/components/SaveButton';\n---\n\n<SaveButton client:load />",
+      "props": [],
+      "types": [],
+      "tips": [
+        "Trigger toasts from a React component rendered inside ToastProvider in the same island; Astro islands passed into Toast.astro's slot hydrate separately and cannot reach its context.",
+        "Use Alert for static, in-page messages."
+      ],
+      "files": [
+        "src/components/ui/feedback/Toast/Toast.astro",
+        "src/components/ui/feedback/Toast/Toast.tsx",
+        "src/components/ui/feedback/Toast/ToastDemo.tsx",
+        "src/components/ui/feedback/Toast/toast.variants.ts",
+        "src/components/ui/feedback/Toast/index.ts"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "uses": []
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "description": "Text tooltip shown on hover and focus around a trigger passed in the default slot.",
+      "group": "feedback",
+      "react": true,
+      "example": "---\nimport Tooltip from '@/components/ui/feedback/Tooltip/Tooltip.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Tooltip content=\"Copy to clipboard\" position=\"bottom\">\n  <Button variant=\"ghost\" size=\"sm\" icon leadingIcon=\"copy\" aria-label=\"Copy\" />\n</Tooltip>",
+      "props": [
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "position",
+          "type": "'top' | 'bottom' | 'left' | 'right'",
+          "required": false,
+          "doc": "",
+          "default": "'top'"
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "default": "200"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Tooltips are supplementary: icon-only triggers still need their own aria-label. Use Dropdown or Dialog for interactive content."
+      ],
+      "files": [
+        "src/components/ui/feedback/Tooltip/Tooltip.astro",
+        "src/components/ui/feedback/Tooltip/index.ts",
+        "src/components/ui/feedback/Tooltip/Tooltip.tsx"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": [
+        "button"
+      ]
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "description": "A loading spinner that inherits the text colour, with a screen-reader label; stops with reduced motion.",
+      "group": "feedback",
+      "react": false,
+      "example": "---\nimport Spinner from '@/components/ui/feedback/Spinner/Spinner.astro';\n---\n\n<Spinner size=\"sm\" label=\"Loading results\" />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": "What's loading, for screen readers"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Spinner for a loading state outside a button; Button has its own loading prop."
+      ],
+      "files": [
+        "src/components/ui/feedback/Spinner/Spinner.astro",
+        "src/components/ui/feedback/Spinner/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "description": "Modal on the native <dialog> (showModal): focus containment, Escape, backdrop click and focus return come from the browser. Title, description and a footer slot. Open it with data-dialog-open=\"id\" or window.openDialog(id).",
+      "group": "overlay",
+      "react": true,
+      "example": "---\nimport Dialog from '@/components/ui/overlay/Dialog/Dialog.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Button variant=\"destructive\" data-dialog-open=\"delete-dialog\">Delete project</Button>\n\n<Dialog id=\"delete-dialog\" title=\"Delete project?\" description=\"This can't be undone.\" size=\"sm\">\n  <p class=\"text-sm text-foreground-muted\">All deployments will be removed.</p>\n  <div slot=\"footer\" class=\"flex justify-end gap-3 px-6 pb-6\">\n    <Button variant=\"outline\" data-dialog-close>Cancel</Button>\n    <Button variant=\"destructive\" data-dialog-close>Delete</Button>\n  </div>\n</Dialog>",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": "Accessible name when there is no visible title"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg' | 'xl'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "closedby",
+          "type": "'any' | 'closerequest' | 'none'",
+          "required": false,
+          "doc": "'any': Escape and backdrop click close it (default). 'closerequest': Escape only. 'none': only your code closes it.",
+          "default": "'any'"
+        },
+        {
+          "name": "alert",
+          "type": "boolean",
+          "required": false,
+          "doc": "An urgent question that needs an answer (role=\"alertdialog\"); see AlertDialog",
+          "default": "false"
+        },
+        {
+          "name": "hideClose",
+          "type": "boolean",
+          "required": false,
+          "doc": "Hide the close button in the corner",
+          "default": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Inline onclick is blocked by the CSP: open dialogs from any button with data-dialog-open=\"id\" (or a bundled <script> calling window.openDialog(id)). Elements with data-dialog-close inside the dialog close it.",
+        "Use Tooltip for hints and Alert for in-page messages; reserve Dialog for tasks that need focus."
+      ],
+      "files": [
+        "src/components/ui/overlay/Dialog/Dialog.astro",
+        "src/components/ui/overlay/Dialog/index.ts",
+        "src/components/ui/overlay/Dialog/Dialog.tsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "uses": [
+        "icon",
+        "button"
+      ]
+    },
+    {
+      "name": "sheet",
+      "title": "Sheet",
+      "description": "A panel that slides in and out from the left, right or bottom (filters, cart, menu), on the native <dialog>: focus stays inside, Escape or a backdrop click closes it. Opened by any button with data-sheet-open.",
+      "group": "overlay",
+      "react": false,
+      "example": "---\nimport Sheet from '@/components/ui/overlay/Sheet/Sheet.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Button data-sheet-open=\"filters\">Filters</Button>\n<Sheet id=\"filters\" title=\"Filters\" side=\"right\">\n  <p>Filter controls go here.</p>\n  <Button slot=\"footer\" data-sheet-close fullWidth>Show results</Button>\n</Sheet>",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "side",
+          "type": "'left' | 'right' | 'bottom'",
+          "required": false,
+          "doc": "",
+          "default": "'right'"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Sheet for a side panel or bottom drawer; use Dialog for a centered modal."
+      ],
+      "files": [
+        "src/components/ui/overlay/Sheet/Sheet.astro",
+        "src/components/ui/overlay/Sheet/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon",
+        "button"
+      ]
+    },
+    {
+      "name": "dropdown",
+      "title": "Dropdown",
+      "description": "Menu of links (with icons, separators and disabled items) opened from a trigger slot. A native popover in the top layer, anchored to its button, with arrow-key navigation.",
+      "group": "overlay",
+      "react": true,
+      "example": "---\nimport Dropdown from '@/components/ui/overlay/Dropdown/Dropdown.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Dropdown\n  align=\"end\"\n  items={[\n    { label: 'Edit', href: '/settings', icon: 'edit' },\n    { label: '', separator: true },\n    { label: 'Archive', href: '/archive', icon: 'archive', disabled: true },\n  ]}\n>\n  <Button slot=\"trigger\" variant=\"outline\" trailingIcon=\"chevron-down\">Actions</Button>\n</Dropdown>",
+      "props": [
+        {
+          "name": "items",
+          "type": "DropdownItem[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'end'",
+          "required": false,
+          "doc": "",
+          "default": "'start'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface DropdownItem {\n  label: string;\n  href?: string;\n  icon?: string;\n  disabled?: boolean;\n  separator?: boolean;\n}"
+      ],
+      "tips": [
+        "Use Select for picking a form value."
+      ],
+      "files": [
+        "src/components/ui/overlay/Dropdown/Dropdown.astro",
+        "src/components/ui/overlay/Dropdown/index.ts",
+        "src/components/ui/overlay/Dropdown/Dropdown.tsx"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": [
+        "icon",
+        "button"
+      ]
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "description": "A small panel anchored to its button (details, a few actions), on the native popover attribute: Escape and outside clicks close it with no script; CSS anchor positioning keeps it beside the button.",
+      "group": "overlay",
+      "react": false,
+      "example": "---\nimport Popover from '@/components/ui/overlay/Popover/Popover.astro';\n---\n\n<Popover label=\"Plan details\">\n  <Fragment slot=\"trigger\">Details</Fragment>\n  <p>Billed yearly. Cancel any time.</p>\n</Popover>",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "doc": "Accessible name for the panel"
+        },
+        {
+          "name": "placement",
+          "type": "'bottom' | 'top'",
+          "required": false,
+          "doc": "Which side of the button the panel opens on",
+          "default": "'bottom'"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'end'",
+          "required": false,
+          "doc": "",
+          "default": "'start'"
+        },
+        {
+          "name": "triggerClass",
+          "type": "string",
+          "required": false,
+          "doc": "Classes for the trigger button"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Popover for interactive content next to a button; use Tooltip for a short read-only hint and Dropdown for a menu of actions."
+      ],
+      "files": [
+        "src/components/ui/overlay/Popover/Popover.astro",
+        "src/components/ui/overlay/Popover/index.ts"
+      ],
+      "dependencies": [],
+      "uses": []
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "description": "Horizontal tabs with keyboard navigation; panels are children marked data-tab-content=\"<tab id>\".",
+      "group": "overlay",
+      "react": true,
+      "example": "---\nimport Tabs from '@/components/ui/overlay/Tabs/Tabs.astro';\n---\n\n<Tabs tabs={[{ id: 'overview', label: 'Overview' }, { id: 'pricing', label: 'Pricing' }, { id: 'faq', label: 'FAQ' }]}>\n  <div data-tab-content=\"overview\">\n    <p class=\"text-foreground font-medium\">A site that's fast from the first page.</p>\n    <p class=\"text-foreground-muted mt-1 text-sm\">Static pages, translated routes and an accessible design system, ready to deploy.</p>\n  </div>\n  <div data-tab-content=\"pricing\">\n    <p class=\"text-foreground font-medium\">Free and MIT licensed.</p>\n    <p class=\"text-foreground-muted mt-1 text-sm\">Premium templates start at $49.</p>\n  </div>\n  <div data-tab-content=\"faq\">\n    <p class=\"text-foreground font-medium\">Can I use it for client work?</p>\n    <p class=\"text-foreground-muted mt-1 text-sm\">Yes, on as many sites as you like.</p>\n  </div>\n</Tabs>",
+      "props": [
+        {
+          "name": "tabs",
+          "type": "Tab[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "default": "tabs[0]?.id"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Tab {\n  id: string;\n  label: string;\n}"
+      ],
+      "tips": [
+        "Use VerticalTabs for settings-style navigation with descriptions and icons, and Accordion for long stacked content."
+      ],
+      "files": [
+        "src/components/ui/overlay/Tabs/Tabs.astro",
+        "src/components/ui/overlay/Tabs/index.ts",
+        "src/components/ui/overlay/Tabs/Tabs.tsx"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": []
+    },
+    {
+      "name": "vertical-tabs",
+      "title": "VerticalTabs",
+      "description": "Side-list tabs with optional descriptions and icons that turn into a dropdown or bottom sheet on mobile; panels use data-tab-content.",
+      "group": "overlay",
+      "react": true,
+      "example": "---\nimport VerticalTabs from '@/components/ui/overlay/VerticalTabs/VerticalTabs.astro';\n---\n\n<VerticalTabs\n  mobileVariant=\"sheet\"\n  tabs={[\n    { id: 'account', label: 'Account', description: 'Profile and email', icon: 'user' },\n    { id: 'security', label: 'Security', description: 'Password and 2FA', icon: 'shield' },\n    { id: 'billing', label: 'Billing', description: 'Plan and invoices', icon: 'credit-card' },\n  ]}\n>\n  <div data-tab-content=\"account\" class=\"space-y-1\">\n    <h3 class=\"font-medium\">Account</h3>\n    <p class=\"text-foreground-muted text-sm\">Your name, email and the language the dashboard speaks.</p>\n  </div>\n  <div data-tab-content=\"security\" class=\"space-y-1\">\n    <h3 class=\"font-medium\">Security</h3>\n    <p class=\"text-foreground-muted text-sm\">Change your password and turn on two-factor sign-in.</p>\n  </div>\n  <div data-tab-content=\"billing\" class=\"space-y-1\">\n    <h3 class=\"font-medium\">Billing</h3>\n    <p class=\"text-foreground-muted text-sm\">You are on Pro, renewing on 1 January.</p>\n  </div>\n</VerticalTabs>",
+      "props": [
+        {
+          "name": "tabs",
+          "type": "Tab[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "mobileVariant",
+          "type": "'dropdown' | 'sheet'",
+          "required": false,
+          "doc": "Mobile dropdown variant: 'dropdown' (default) or 'sheet' (bottom sheet)"
+        }
+      ],
+      "types": [
+        "interface Tab {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: string;\n}"
+      ],
+      "tips": [],
+      "files": [
+        "src/components/ui/overlay/VerticalTabs/VerticalTabs.astro",
+        "src/components/ui/overlay/VerticalTabs/VerticalTabs.tsx",
+        "src/components/ui/overlay/VerticalTabs/index.ts"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "description": "Collapsible sections built on native <details>/<summary> (works without JS), with an exclusive single-open mode.",
+      "group": "overlay",
+      "react": true,
+      "example": "---\nimport Accordion from '@/components/ui/overlay/Accordion/Accordion.astro';\n---\n\n<Accordion\n  variant=\"card\"\n  exclusive\n  items={[\n    { title: 'Is it free?', content: 'Yes, Velocity is MIT licensed.', defaultOpen: true },\n    { title: 'Can I use React?', content: 'Yes, as islands.' },\n  ]}\n/>",
+      "props": [
+        {
+          "name": "items",
+          "type": "AccordionItem[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "variant",
+          "type": "'default' | 'card'",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "exclusive",
+          "type": "boolean",
+          "required": false,
+          "doc": "Only allow one item open at a time",
+          "default": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface AccordionItem {\n  title: string;\n  content: string;\n  defaultOpen?: boolean;\n}"
+      ],
+      "tips": [
+        "Item content is plain text; for rich content per item use native <details> with the same classes, or Tabs."
+      ],
+      "files": [
+        "src/components/ui/overlay/Accordion/Accordion.astro",
+        "src/components/ui/overlay/Accordion/accordion.variants.ts",
+        "src/components/ui/overlay/Accordion/index.ts",
+        "src/components/ui/overlay/Accordion/Accordion.tsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react"
+      ],
+      "uses": [
+        "icon"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "description": "Horizontal or vertical divider line, optionally with a centered label.",
+      "group": "layout",
+      "react": true,
+      "example": "---\nimport Separator from '@/components/ui/layout/Separator/Separator.astro';\n---\n\n<div class=\"w-full max-w-xs\">\n  <p class=\"text-foreground text-sm font-medium\">Velocity UI</p>\n  <p class=\"text-foreground-muted text-sm\">Components for Astro.</p>\n  <Separator class=\"my-4\" />\n  <div class=\"text-foreground flex h-5 items-center gap-4 text-sm\">\n    Docs <Separator orientation=\"vertical\" /> Components <Separator orientation=\"vertical\" /> Blog\n  </div>\n  <Separator label=\"or\" class=\"my-4\" />\n</div>",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "required": false,
+          "doc": "",
+          "default": "'horizontal'"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": "Optional label displayed in the center of the separator"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Separator instead of a bare <hr> or bordered <div>."
+      ],
+      "files": [
+        "src/components/ui/layout/Separator/Separator.astro",
+        "src/components/ui/layout/Separator/separator.variants.ts",
+        "src/components/ui/layout/Separator/index.ts",
+        "src/components/ui/layout/Separator/Separator.tsx"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": []
+    },
+    {
+      "name": "icon",
+      "title": "Icon",
+      "description": "Inline SVG icon: any Lucide icon by its kebab-case name (lucide.dev/icons), drawn at build time, plus a few brand marks, sized by preset.",
+      "group": "primitives",
+      "react": true,
+      "example": "---\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\n---\n\n<Icon name=\"calendar-check\" size=\"sm\" class=\"text-primary\" />",
+      "props": [
+        {
+          "name": "name",
+          "type": "IconName | (string & {})",
+          "required": true,
+          "doc": "A Lucide icon name, e.g. \"map-pin\", or a brand mark"
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "default": "2"
+        }
+      ],
+      "types": [
+        "type IconName = LucideIconName | BrandIconName;"
+      ],
+      "tips": [
+        "Use the leadingIcon/trailingIcon props of Button and Input instead of placing Icon inside them by hand.",
+        "Use any Lucide icon by name (https://lucide.dev/icons). Do not hand-draw SVGs, copy icon paths into a wrapper, or add another icon set.",
+        "In a React island that needs the icon in its server HTML, import it from lucide-react by name (import { MapPin } from \"lucide-react\")."
+      ],
+      "files": [
+        "src/components/ui/primitives/Icon/Icon.astro",
+        "src/components/ui/primitives/Icon/index.ts",
+        "src/components/ui/primitives/Icon/Icon.tsx",
+        "src/components/ui/primitives/Icon/brand-icons.ts"
+      ],
+      "dependencies": [
+        "lucide",
+        "lucide-react",
+        "react"
+      ],
+      "uses": [],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "code-block",
+      "title": "CodeBlock",
+      "description": "Static code display with a window header, optional filename, line numbers and a copy button.",
+      "group": "content",
+      "react": false,
+      "example": "---\nimport CodeBlock from '@/components/ui/content/CodeBlock/CodeBlock.astro';\n---\n\n<CodeBlock filename=\"astro.config.mjs\" code={`export default defineConfig({\\n  site: 'https://example.com',\\n});`} />",
+      "props": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "showLineNumbers",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "true"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "In Markdown/MDX content, use fenced code blocks; CodeBlock is for code shown in .astro pages."
+      ],
+      "files": [
+        "src/components/ui/content/CodeBlock/CodeBlock.astro",
+        "src/components/ui/content/CodeBlock/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "description": "A keyboard key, or a combination such as ⌘ K from a keys array.",
+      "group": "content",
+      "react": false,
+      "example": "---\nimport Kbd from '@/components/ui/content/Kbd/Kbd.astro';\n---\n\nPress <Kbd keys={['⌘', 'K']} /> to search, or <Kbd>Esc</Kbd> to close.",
+      "props": [
+        {
+          "name": "keys",
+          "type": "string[]",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Kbd for keys and shortcuts in docs and UI hints instead of styled <code>."
+      ],
+      "files": [
+        "src/components/ui/content/Kbd/Kbd.astro",
+        "src/components/ui/content/Kbd/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "npm-copy-button",
+      "title": "NpmCopyButton",
+      "description": "Button that shows a shell command and copies it to the clipboard, with \"copied\" feedback.",
+      "group": "marketing",
+      "react": false,
+      "example": "---\nimport NpmCopyButton from '@/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro';\n---\n\n<NpmCopyButton command=\"npm create velocity-astro@latest\" size=\"md\" />",
+      "props": [
+        {
+          "name": "command",
+          "type": "string",
+          "required": false,
+          "doc": "The npm command to copy",
+          "default": "'npm create velocity-astro@latest'"
+        },
+        {
+          "name": "copiedText",
+          "type": "string",
+          "required": false,
+          "doc": "Text shown after copying",
+          "default": "'Copied!'"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "Button size",
+          "default": "'lg'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": "Additional CSS classes"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use CodeBlock for multi-line code."
+      ],
+      "files": [
+        "src/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro",
+        "src/components/ui/marketing/NpmCopyButton/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "lg"
+    },
+    {
+      "name": "social-proof",
+      "title": "SocialProof",
+      "description": "Row of overlapping avatar circles (images or placeholders) next to a short trust line.",
+      "group": "marketing",
+      "react": false,
+      "example": "---\nimport SocialProof from '@/components/ui/marketing/SocialProof/SocialProof.astro';\n---\n\n<SocialProof text=\"Trusted by 2,000+ teams\" initials={['AR', 'SL', 'PN', 'JB']} size=\"md\" />",
+      "props": [
+        {
+          "name": "avatars",
+          "type": "string[]",
+          "required": false,
+          "doc": "Array of avatar image URLs (if not provided, shows placeholder circles)"
+        },
+        {
+          "name": "avatarCount",
+          "type": "number",
+          "required": false,
+          "doc": "Number of placeholder circles to display (only used when avatars not provided)",
+          "default": "3"
+        },
+        {
+          "name": "initials",
+          "type": "string[]",
+          "required": false,
+          "doc": "Initials for the circles, when there are no images"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "doc": "Trust indicator text"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "doc": "Size of avatars",
+          "default": "'sm'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": "Additional CSS classes"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use AvatarGroup for user lists outside marketing copy."
+      ],
+      "files": [
+        "src/components/ui/marketing/SocialProof/SocialProof.astro",
+        "src/components/ui/marketing/SocialProof/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "terminal-demo",
+      "title": "TerminalDemo",
+      "description": "React island that animates a terminal replaying the create-velocity-astro CLI prompts. Takes no props.",
+      "group": "marketing",
+      "react": true,
+      "example": "---\nimport TerminalDemo from '@/components/ui/marketing/TerminalDemo/TerminalDemo';\n---\n\n<TerminalDemo client:visible />",
+      "props": [],
+      "types": [],
+      "tips": [
+        "Use CodeBlock for static commands, or NpmCopyButton for a copyable install command."
+      ],
+      "files": [
+        "src/components/ui/marketing/TerminalDemo/TerminalDemo.tsx",
+        "src/components/ui/marketing/TerminalDemo/index.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "uses": []
+    },
+    {
+      "name": "video-embed",
+      "title": "VideoEmbed",
+      "description": "A YouTube or Vimeo video that loads only on play: until then a poster and no third-party request or cookies (youtube-nocookie, Vimeo dnt).",
+      "group": "marketing",
+      "react": false,
+      "example": "---\nimport VideoEmbed from '@/components/ui/marketing/VideoEmbed/VideoEmbed.astro';\n---\n\n<VideoEmbed provider=\"youtube\" videoId=\"dQw4w9WgXcQ\" title=\"Product tour\" />",
+      "props": [
+        {
+          "name": "provider",
+          "type": "'youtube' | 'vimeo'",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "videoId",
+          "type": "string",
+          "required": true,
+          "doc": "The video's id: what follows v= on YouTube, or the number in a Vimeo URL"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "doc": "The video's title: the play button's label and the iframe's title"
+        },
+        {
+          "name": "poster",
+          "type": "ImageMetadata | string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "ratio",
+          "type": "'16/9' | '4/3' | '1/1' | '9/16'",
+          "required": false,
+          "doc": "",
+          "default": "'16/9'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use VideoEmbed for any YouTube or Vimeo video instead of a raw <iframe>, which loads third-party scripts and cookies on page load."
+      ],
+      "files": [
+        "src/components/ui/marketing/VideoEmbed/VideoEmbed.astro",
+        "src/components/ui/marketing/VideoEmbed/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "announcement-bar",
+      "title": "AnnouncementBar",
+      "description": "A strip above the header for a launch or notice: message, optional link and close button; a dismissed bar stays closed per id.",
+      "group": "marketing",
+      "react": false,
+      "example": "---\nimport AnnouncementBar from '@/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro';\n---\n\n<AnnouncementBar id=\"launch-2-6\" href=\"/blog/velocity-2-6\" linkLabel=\"Read the post\" tone=\"brand\">\n  Velocity 2.6 is out.\n</AnnouncementBar>",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "doc": "Identifies this announcement; dismissing it is remembered per id"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "linkLabel",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "true"
+        },
+        {
+          "name": "tone",
+          "type": "'brand' | 'invert' | 'secondary'",
+          "required": false,
+          "doc": "",
+          "default": "'invert'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use AnnouncementBar for site-wide notices instead of an Alert at the top of a page; change its id for each new announcement."
+      ],
+      "files": [
+        "src/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro",
+        "src/components/ui/marketing/AnnouncementBar/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "form-field",
+      "title": "FormField",
+      "description": "Label, hint, error and required marker around a custom control passed in the input slot.",
+      "group": "patterns",
+      "react": false,
+      "example": "---\nimport FormField from '@/components/patterns/FormField.astro';\n---\n\n<div class=\"grid w-full max-w-sm gap-5\">\n  <FormField label=\"Site address\" for=\"subdomain\" error=\"That address is taken. Try another.\" required>\n    <div slot=\"input\" class=\"border-destructive bg-background focus-within:ring-ring flex h-10 overflow-hidden rounded-lg border text-sm focus-within:ring-2\">\n      <input id=\"subdomain\" name=\"subdomain\" value=\"northline\" aria-invalid=\"true\" aria-describedby=\"subdomain-error\" class=\"min-w-0 flex-1 bg-transparent px-3 outline-none\" />\n      <span class=\"bg-background-secondary text-foreground-muted border-border flex items-center border-l px-3\">.velocity.site</span>\n    </div>\n  </FormField>\n  <FormField label=\"Launch date\" for=\"launch\" hint=\"We'll have a preview ready a week before.\">\n    <input slot=\"input\" id=\"launch\" type=\"date\" name=\"launch\" value=\"2027-02-01\" aria-describedby=\"launch-hint\" class=\"border-border bg-background text-foreground focus-visible:ring-ring h-10 w-full rounded-lg border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none\" />\n  </FormField>\n</div>",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "for",
+          "type": "string",
+          "required": false,
+          "doc": "The id of the control this field labels"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Input, Textarea, Select, Checkbox and Switch have label/hint/error built in; use FormField only for custom controls."
+      ],
+      "files": [
+        "src/components/patterns/FormField.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "label"
+      ]
+    },
+    {
+      "name": "search-input",
+      "title": "SearchInput",
+      "description": "Search field (type=\"search\") built from Input with a leading search icon; used by the Pagefind search page.",
+      "group": "patterns",
+      "react": false,
+      "example": "---\nimport SearchInput from '@/components/patterns/SearchInput.astro';\n---\n\n<form action=\"/search\" role=\"search\">\n  <SearchInput name=\"q\" placeholder=\"Search the docs\" aria-label=\"Search\" />\n</form>",
+      "props": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "default": "'Search...'"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [],
+      "files": [
+        "src/components/patterns/SearchInput.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "input"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "password-input",
+      "title": "PasswordInput",
+      "description": "Password field built from Input with a show/hide toggle button.",
+      "group": "patterns",
+      "react": false,
+      "example": "---\nimport PasswordInput from '@/components/patterns/PasswordInput.astro';\n---\n\n<PasswordInput name=\"password\" label=\"Password\" autocomplete=\"new-password\" hint=\"At least 12 characters.\" />",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "default": "'Enter password'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "autocomplete",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "default": "'current-password'"
+        }
+      ],
+      "types": [],
+      "tips": [],
+      "files": [
+        "src/components/patterns/PasswordInput.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "input",
+        "icon"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "stat-card",
+      "title": "StatCard",
+      "description": "Metric card with label, value, optional icon and an up/down/neutral trend line.",
+      "group": "patterns",
+      "react": false,
+      "example": "---\nimport StatCard from '@/components/patterns/StatCard.astro';\n---\n\n<StatCard label=\"Monthly visitors\" value=\"48.2k\" trend=\"up\" trendText=\"+12% from last month\" icon=\"users\" />",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "trend",
+          "type": "'up' | 'down' | 'neutral'",
+          "required": false,
+          "doc": "Optional trend indicator: 'up' | 'down' | 'neutral'"
+        },
+        {
+          "name": "trendText",
+          "type": "string",
+          "required": false,
+          "doc": "Trend description text (e.g., \"+12% from last month\")"
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "required": false,
+          "doc": "Icon name from the Icon component"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [],
+      "files": [
+        "src/components/patterns/StatCard.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "card",
+        "icon"
+      ]
+    },
+    {
+      "name": "empty-state",
+      "title": "EmptyState",
+      "description": "Centered placeholder for empty lists or results: icon, title, description and an optional action button or slot.",
+      "group": "patterns",
+      "react": false,
+      "example": "---\nimport EmptyState from '@/components/patterns/EmptyState.astro';\n---\n\n<EmptyState icon=\"search\" title=\"No results\" description=\"Try a different search term.\" actionLabel=\"Clear search\" actionHref=\"/search\" />",
+      "props": [
+        {
+          "name": "icon",
+          "type": "string",
+          "required": false,
+          "doc": "Icon name to display",
+          "default": "'inbox'"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "doc": "Title text"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "doc": "Description text"
+        },
+        {
+          "name": "actionLabel",
+          "type": "string",
+          "required": false,
+          "doc": "Primary action button label"
+        },
+        {
+          "name": "actionHref",
+          "type": "string",
+          "required": false,
+          "doc": "Primary action button href"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [],
+      "files": [
+        "src/components/patterns/EmptyState.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon",
+        "button"
+      ]
+    },
+    {
+      "name": "hero",
+      "title": "Hero",
+      "description": "Page-opening hero section, centered or split, with badge, title, description, actions and aside slots plus optional grid and blob backgrounds.",
+      "group": "hero",
+      "react": false,
+      "example": "---\nimport Hero from '@/components/hero/Hero.astro';\nimport Badge from '@/components/ui/data-display/Badge/Badge.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Hero layout=\"split\" size=\"lg\" showGrid showBlob>\n  <Badge slot=\"badge\" pill>New</Badge>\n  <h1 slot=\"title\">Build faster sites</h1>\n  <p slot=\"description\">A production-ready Astro starter.</p>\n  <div slot=\"actions\" class=\"flex gap-3\">\n    <Button size=\"lg\" href=\"/contact\">Get started</Button>\n  </div>\n  <img slot=\"aside\" src=\"/screenshot.png\" alt=\"Dashboard screenshot\" />\n</Hero>",
+      "props": [
+        {
+          "name": "layout",
+          "type": "'centered' | 'split'",
+          "required": false,
+          "doc": "Layout mode: centered single column or split two-column",
+          "default": "'centered'"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg' | 'xl'",
+          "required": false,
+          "doc": "Vertical padding size",
+          "default": "'lg'"
+        },
+        {
+          "name": "showGrid",
+          "type": "boolean",
+          "required": false,
+          "doc": "Show background grid pattern",
+          "default": "false"
+        },
+        {
+          "name": "showBlob",
+          "type": "boolean",
+          "required": false,
+          "doc": "Show decorative gradient blob",
+          "default": "false"
+        },
+        {
+          "name": "blobPosition",
+          "type": "'left' | 'right' | 'center'",
+          "required": false,
+          "doc": "Blob position (only applies when showBlob is true)",
+          "default": "'right'"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use PageHeader for inner pages; Hero is for landing and home pages. Put the page's <h1> in the title slot."
+      ],
+      "files": [
+        "src/components/hero/Hero.astro",
+        "src/components/hero/hero.variants.ts",
+        "src/components/hero/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "badge",
+        "button"
+      ]
+    },
+    {
+      "name": "section",
+      "title": "Section",
+      "description": "Page section with standard spacing and width, an optional eyebrow/title/lead heading block, action slot, and tone (default, secondary, invert, brand), width and pad. A thin wrapper over blocks/Band.",
+      "group": "patterns",
+      "react": false,
+      "example": "---\nimport Section from '@/components/patterns/Section.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Section id=\"features\" eyebrow=\"Features\" title=\"Everything you need\" lead=\"Fast by default.\" tone=\"secondary\">\n  <Button slot=\"action\" variant=\"outline\" href=\"/docs\">Read the docs</Button>\n  <div class=\"grid gap-6 md:grid-cols-3\"><!-- cards --></div>\n</Section>",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "tone",
+          "type": "BandTone",
+          "required": false,
+          "doc": "secondary is tinted, invert is dark, brand is filled with the brand colour",
+          "default": "'default'"
+        },
+        {
+          "name": "width",
+          "type": "BandWidth",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "pad",
+          "type": "BandPad",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Section for every content band on a page instead of hand-rolled <section> padding and container classes."
+      ],
+      "files": [
+        "src/components/patterns/Section.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "band",
+        "button"
+      ]
+    },
+    {
+      "name": "page-header",
+      "title": "PageHeader",
+      "description": "Opening band for inner pages with eyebrow, title and lead; holds the page's only <h1>.",
+      "group": "patterns",
+      "react": false,
+      "example": "---\nimport PageHeader from '@/components/patterns/PageHeader.astro';\n---\n\n<PageHeader eyebrow=\"Company\" title=\"About us\" lead=\"We build fast, accessible websites.\" />",
+      "props": [
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Hero for landing pages and blocks/PageHero when the opening band needs breadcrumbs, buttons or an image. Do not add another <h1> to a page that uses PageHeader."
+      ],
+      "files": [
+        "src/components/patterns/PageHeader.astro"
+      ],
+      "dependencies": [],
+      "uses": []
+    },
+    {
+      "name": "media-slot",
+      "title": "MediaSlot",
+      "description": "Optimized image from src/assets/photos/<photo> at a fixed aspect ratio, or a labelled placeholder until the photo exists.",
+      "group": "patterns",
+      "react": false,
+      "example": "---\nimport MediaSlot from '@/components/patterns/MediaSlot.astro';\n---\n\n<MediaSlot photo=\"team\" alt=\"Our team outside the office\" label=\"Team photo\" ratio=\"4/3\" class=\"w-80 rounded-lg\" />",
+      "props": [
+        {
+          "name": "photo",
+          "type": "string",
+          "required": false,
+          "doc": "File name in src/assets/photos/, without the extension"
+        },
+        {
+          "name": "src",
+          "type": "ImageMetadata | string",
+          "required": false,
+          "doc": "An imported image or an address; wins over `photo`"
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "default": "''"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": "What belongs here, shown on the placeholder"
+        },
+        {
+          "name": "ratio",
+          "type": "'16/10' | '4/3' | '4/5' | 'fill'",
+          "required": false,
+          "doc": "'fill' covers the nearest positioned ancestor, so give that ancestor `relative`",
+          "default": "'4/3'"
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "default": "'image'"
+        },
+        {
+          "name": "priority",
+          "type": "boolean",
+          "required": false,
+          "doc": "Load straight away. Use for the first image on a page.",
+          "default": "false"
+        },
+        {
+          "name": "imageClass",
+          "type": "string",
+          "required": false,
+          "doc": "Extra classes for the image, such as object position"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use MediaSlot for page photos instead of a raw <img>; drop the file into src/assets/photos/ and it appears."
+      ],
+      "files": [
+        "src/components/patterns/MediaSlot.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "band",
+      "title": "Band",
+      "description": "Page band with tone (default, secondary, invert, brand), width (default, wide, narrow), padding, an optional eyebrow/title/lead heading and a background slot for a photo or texture layer. Every section renders one.",
+      "group": "sections",
+      "react": false,
+      "example": "---\nimport Band from '@/components/blocks/Band.astro';\n---\n\n<Band eyebrow=\"Why us\" title=\"Built for speed\" lead=\"Every page is static HTML, ready before the click lands.\" tone=\"invert\" width=\"wide\">\n  <ul class=\"grid gap-6 md:grid-cols-3\">\n    <li class=\"rounded-lg border border-border p-6\"><p class=\"text-3xl font-semibold\">100</p><p class=\"mt-1 text-sm text-foreground-muted\">Lighthouse performance</p></li>\n    <li class=\"rounded-lg border border-border p-6\"><p class=\"text-3xl font-semibold\">0 KB</p><p class=\"mt-1 text-sm text-foreground-muted\">JavaScript by default</p></li>\n    <li class=\"rounded-lg border border-border p-6\"><p class=\"text-3xl font-semibold\">3</p><p class=\"mt-1 text-sm text-foreground-muted\">Languages out of the box</p></li>\n  </ul>\n</Band>",
+      "props": [
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "tone",
+          "type": "BandTone",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "width",
+          "type": "BandWidth",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "pad",
+          "type": "BandPad",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "centered",
+          "type": "boolean",
+          "required": false,
+          "doc": "Center the heading block",
+          "default": "false"
+        },
+        {
+          "name": "innerClass",
+          "type": "string",
+          "required": false,
+          "doc": "Extra classes for the inner container"
+        },
+        {
+          "name": "eyebrowClass",
+          "type": "string",
+          "required": false,
+          "doc": "Replace the eyebrow and title classes, e.g. with a template's own display type",
+          "default": "'text-primary text-xs font-bold tracking-[0.12em] uppercase'"
+        },
+        {
+          "name": "titleClass",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "default": "'font-display text-foreground text-4xl leading-[1.05] tracking-tight text-balance'"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Band (or Section) for a custom content band instead of hand-rolled <section> padding, container and background classes.",
+        "Use tone=\"invert\" or tone=\"brand\" for contrast bands; text and buttons inside recolour automatically."
+      ],
+      "files": [
+        "src/components/blocks/Band.astro",
+        "src/components/blocks/band.variants.ts"
+      ],
+      "dependencies": [],
+      "uses": []
+    },
+    {
+      "name": "page-hero",
+      "title": "PageHero",
+      "description": "Opening band for inner pages: the page's only <h1>, eyebrow, lead, tone, size, and slots for breadcrumbs, content after the title and a wide-screen aside.",
+      "group": "sections",
+      "react": false,
+      "example": "---\nimport PageHero from '@/components/blocks/PageHero.astro';\nimport Breadcrumbs from '@/components/ui/navigation/Breadcrumb/Breadcrumb.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<PageHero eyebrow=\"Services\" title=\"Family medicine\" lead=\"Care for every age, same-week appointments.\">\n  <Breadcrumbs slot=\"breadcrumbs\" items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} />\n  <Button variant=\"brand\" size=\"lg\" href=\"/book\">Book a visit</Button>\n</PageHero>",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "tone",
+          "type": "BandTone",
+          "required": false,
+          "doc": "",
+          "default": "'secondary'"
+        },
+        {
+          "name": "width",
+          "type": "BandWidth",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "size",
+          "type": "'md' | 'lg'",
+          "required": false,
+          "doc": "lg for pages that open with a statement (About, a landing page)",
+          "default": "'md'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use PageHero for inner pages that need breadcrumbs, buttons, a search form or an image; PageHeader is the plain version. Don't add another <h1>.",
+        "Put seo/Breadcrumbs in the breadcrumbs slot instead of building your own trail."
+      ],
+      "files": [
+        "src/components/blocks/PageHero.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "band",
+        "breadcrumb",
+        "button"
+      ]
+    },
+    {
+      "name": "cta-band",
+      "title": "CtaBand",
+      "description": "Closing call-to-action panel with a heading, lead and your buttons, on a brand, invert or secondary tone.",
+      "group": "sections",
+      "react": false,
+      "example": "---\nimport CtaBand from '@/components/blocks/CtaBand.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<CtaBand title=\"Ready to start?\" lead=\"Set up takes five minutes.\" tone=\"brand\">\n  <Button size=\"lg\" href=\"/contact\">Get in touch</Button>\n</CtaBand>",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "tone",
+          "type": "'brand' | 'invert' | 'secondary'",
+          "required": false,
+          "doc": "The panel's colour. brand and invert stand out; secondary is quieter",
+          "default": "'invert'"
+        },
+        {
+          "name": "stacked",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "width",
+          "type": "BandWidth",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "bare",
+          "type": "boolean",
+          "required": false,
+          "doc": "Render only the panel, without the surrounding section",
+          "default": "false"
+        },
+        {
+          "name": "titleClass",
+          "type": "string",
+          "required": false,
+          "doc": "Replace the title and lead classes, e.g. with a template's own type",
+          "default": "'font-display text-foreground text-3xl leading-[1.05] tracking-tight text-balance'"
+        },
+        {
+          "name": "leadClass",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "default": "'text-foreground-secondary mt-3 text-base'"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use CtaBand to close a page with an action instead of a hand-built dark box; put Buttons in the default slot.",
+        "CTA (ui/marketing) is the older centered variant with logo and slots; use CtaBand for new pages."
+      ],
+      "files": [
+        "src/components/blocks/CtaBand.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "band",
+        "button"
+      ]
+    },
+    {
+      "name": "steps",
+      "title": "Steps",
+      "description": "Numbered how-it-works steps in columns or a list, in its own band or bare inside another layout.",
+      "group": "sections",
+      "react": false,
+      "example": "---\nimport Steps from '@/components/blocks/Steps.astro';\n---\n\n<Steps\n  title=\"How it works\"\n  items={[\n    { title: 'Book online', body: 'Pick a time that suits you.' },\n    { title: 'Visit us', body: 'Arrive ten minutes early.' },\n    { title: 'Follow up', body: 'Results in your inbox.' },\n  ]}\n/>",
+      "props": [
+        {
+          "name": "items",
+          "type": "{ title: string; body?: string }[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "layout",
+          "type": "'list' | 'row' | 'large'",
+          "required": false,
+          "doc": "",
+          "default": "'list'"
+        },
+        {
+          "name": "padded",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "layout !== 'list'"
+        },
+        {
+          "name": "headingLevel",
+          "type": "'h3' | 'h4' | 'span'",
+          "required": false,
+          "doc": "",
+          "default": "'h3'"
+        },
+        {
+          "name": "numberClass",
+          "type": "string",
+          "required": false,
+          "doc": "Extra classes for the numbers and step titles, e.g. a template's display type"
+        },
+        {
+          "name": "titleClass",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "tone",
+          "type": "BandTone",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "bare",
+          "type": "boolean",
+          "required": false,
+          "doc": "Render only the list, without a band",
+          "default": "false"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Steps for any numbered process (how it works, your first visit) instead of a hand-numbered list."
+      ],
+      "files": [
+        "src/components/blocks/Steps.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "band"
+      ]
+    },
+    {
+      "name": "testimonials",
+      "title": "Testimonials",
+      "description": "Customer quotes in a grid of cards with name, role, optional avatar and star rating.",
+      "group": "sections",
+      "react": false,
+      "example": "---\nimport Testimonials from '@/components/blocks/Testimonials.astro';\n---\n\n<Testimonials\n  title=\"What customers say\"\n  items={[\n    { quote: 'Fast, friendly and on time. Booking took a minute and the reminder came the day before.', name: 'Ana Ruiz', role: 'Patient since 2021', rating: 5 },\n    { quote: 'The best decision we made this year. Our new site loads instantly and the team edits it themselves.', name: 'Sam Lee', role: 'Owner, Lee & Co', rating: 5 },\n    { quote: 'Clear prices, no surprises, and they answered every question the same day.', name: 'Jordan Blake', role: 'Client since 2023', rating: 5 },\n  ]}\n/>",
+      "props": [
+        {
+          "name": "items",
+          "type": "Testimonial[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "tone",
+          "type": "BandTone",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "columns",
+          "type": "2 | 3",
+          "required": false,
+          "doc": "Cards per row from lg up",
+          "default": "3"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Testimonial {\n  quote: string;\n  name: string;\n  role?: string;\n  /** Image URL for a small round portrait */\n  avatar?: string;\n  rating?: 1 | 2 | 3 | 4 | 5;\n}"
+      ],
+      "tips": [
+        "Use Testimonials for quotes and reviews instead of hand-built quote cards. Only publish real, permitted testimonials."
+      ],
+      "files": [
+        "src/components/blocks/Testimonials.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "band",
+        "card",
+        "icon"
+      ]
+    },
+    {
+      "name": "hours",
+      "title": "Hours",
+      "description": "Opening hours table (days as row headers, times in tabular figures) with an optional note and per-row data attributes for a \"today\" highlight; in its own band or bare inside another layout.",
+      "group": "sections",
+      "react": false,
+      "example": "---\nimport Hours from '@/components/blocks/Hours.astro';\n---\n\n<Hours\n  bare\n  rows={[\n    { days: 'Mon–Fri', time: '8:00–18:00' },\n    { days: 'Sat', time: '9:00–13:00' },\n  ]}\n  note=\"Closed on public holidays.\"\n/>",
+      "props": [
+        {
+          "name": "rows",
+          "type": "Row[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "required": false,
+          "doc": "Screen-reader caption for the table; defaults to \"Hours\""
+        },
+        {
+          "name": "header",
+          "type": "boolean",
+          "required": false,
+          "doc": "Show the Day / Hours column headers (they're always there for screen readers)",
+          "default": "true"
+        },
+        {
+          "name": "dayLabel",
+          "type": "string",
+          "required": false,
+          "doc": "Column header text; defaults to the built-in \"Day\" and \"Hours\""
+        },
+        {
+          "name": "timeLabel",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "tone",
+          "type": "BandTone",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "bare",
+          "type": "boolean",
+          "required": false,
+          "doc": "Render only the table and note, without a band",
+          "default": "false"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Row {\n  days: string;\n  time: string;\n  /** data-* attributes for the row, e.g. { from: '1', to: '5' } becomes data-from / data-to */\n  data?: Record<string, string | number>;\n}"
+      ],
+      "tips": [
+        "Use Hours for opening times instead of a hand-built table or list."
+      ],
+      "files": [
+        "src/components/blocks/Hours.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "band"
+      ]
+    },
+    {
+      "name": "feature-grid",
+      "title": "FeatureGrid",
+      "description": "Features in a 2, 3 or 4 column grid: icon, title and a line or two each, open or on cards; in its own band or bare.",
+      "group": "sections",
+      "react": false,
+      "example": "---\nimport FeatureGrid from '@/components/blocks/FeatureGrid.astro';\n---\n\n<FeatureGrid\n  eyebrow=\"Why Velocity\"\n  title=\"Everything a site needs\"\n  items={[\n    { icon: 'zap', title: 'Fast by default', body: 'Static HTML and no client router, so pages are ready before the click lands.' },\n    { icon: 'globe', title: 'Every language', body: 'Translated URLs, hreflang and labels in English, Spanish and French.' },\n    { icon: 'shield-check', title: 'Strict CSP', body: 'A hash-based script policy on every page, with no unsafe-inline.' },\n    { icon: 'accessibility', title: 'Accessible', body: 'Every page checked with axe in light and dark before it ships.' },\n    { icon: 'search', title: 'Search built in', body: 'A full-text index of the site, built at deploy time.' },\n    { icon: 'palette', title: 'Your brand', body: 'One file of design tokens sets colours, fonts and corners everywhere.' },\n  ]}\n/>",
+      "props": [
+        {
+          "name": "items",
+          "type": "Feature[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "columns",
+          "type": "2 | 3 | 4",
+          "required": false,
+          "doc": "",
+          "default": "3"
+        },
+        {
+          "name": "variant",
+          "type": "'plain' | 'card'",
+          "required": false,
+          "doc": "",
+          "default": "'plain'"
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "tone",
+          "type": "BandTone",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "bare",
+          "type": "boolean",
+          "required": false,
+          "doc": "Render only the grid, without a band",
+          "default": "false"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Feature {\n  title: string;\n  body?: string;\n  /** A Lucide icon name */\n  icon?: string;\n  /** Makes the title a link */\n  href?: string;\n}"
+      ],
+      "tips": [
+        "Use FeatureGrid for a set of features or services instead of hand-built icon cards."
+      ],
+      "files": [
+        "src/components/blocks/FeatureGrid.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "band",
+        "card",
+        "icon"
+      ]
+    },
+    {
+      "name": "feature-split",
+      "title": "FeatureSplit",
+      "description": "One feature beside a picture: eyebrow, title, lead, checked points and buttons, with a MediaSlot or your own media; reverse alternates sides.",
+      "group": "sections",
+      "react": false,
+      "example": "---\nimport FeatureSplit from '@/components/blocks/FeatureSplit.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<FeatureSplit\n  eyebrow=\"Themes\"\n  title=\"Change the whole look in one file\"\n  lead=\"Semantic tokens feed every component.\"\n  points={['Light and dark', 'OKLCH colours', 'One brand hue']}\n  photo=\"theme-preview\"\n  alt=\"The theme editor\"\n>\n  <Button href=\"/docs/themes\">Read the guide</Button>\n</FeatureSplit>",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "points",
+          "type": "string[]",
+          "required": false,
+          "doc": "",
+          "default": "[]"
+        },
+        {
+          "name": "photo",
+          "type": "string",
+          "required": false,
+          "doc": "Photo file name in src/assets/photos/, without the extension"
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": false,
+          "doc": "The photo's alt text, or what the placeholder should show",
+          "default": "''"
+        },
+        {
+          "name": "ratio",
+          "type": "'16/10' | '4/3' | '4/5'",
+          "required": false,
+          "doc": "",
+          "default": "'4/3'"
+        },
+        {
+          "name": "reverse",
+          "type": "boolean",
+          "required": false,
+          "doc": "Picture first (on the left from lg up)",
+          "default": "false"
+        },
+        {
+          "name": "tone",
+          "type": "BandTone",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use FeatureSplit for a text-and-image row instead of a hand-built two-column grid; alternate reverse for a feature tour."
+      ],
+      "files": [
+        "src/components/blocks/FeatureSplit.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "band",
+        "media-slot",
+        "icon",
+        "button"
+      ]
+    },
+    {
+      "name": "pricing",
+      "title": "Pricing",
+      "description": "Plans side by side: name, price, description, included features and a button, with one plan highlighted and an optional badge.",
+      "group": "sections",
+      "react": false,
+      "example": "---\nimport Pricing from '@/components/blocks/Pricing.astro';\n---\n\n<Pricing\n  title=\"Simple pricing\"\n  plans={[\n    { name: 'Starter', price: '$0', period: '/ month', features: ['1 site', 'Community support'], cta: { label: 'Start free', href: '/signup' } },\n    { name: 'Pro', price: '$29', period: '/ month', features: ['10 sites', 'Email support'], cta: { label: 'Go Pro', href: '/signup?plan=pro' }, highlighted: true, badge: 'Most popular' },\n  ]}\n  note=\"Prices exclude tax.\"\n/>",
+      "props": [
+        {
+          "name": "plans",
+          "type": "Plan[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false,
+          "doc": "A line under the plans, e.g. taxes or a trial"
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "tone",
+          "type": "BandTone",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Plan {\n  name: string;\n  price: string;\n  /** After the price, e.g. \"/ month\" */\n  period?: string;\n  description?: string;\n  features?: string[];\n  cta: { label: string; href: string };\n  highlighted?: boolean;\n  badge?: string;\n}"
+      ],
+      "tips": [
+        "Use Pricing for plan cards instead of hand-built price cards. Prices are display text (\"$29\", \"Free\")."
+      ],
+      "files": [
+        "src/components/blocks/Pricing.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "band",
+        "badge",
+        "card",
+        "button",
+        "icon"
+      ]
+    },
+    {
+      "name": "logo-cloud",
+      "title": "LogoCloud",
+      "description": "A row of customer or partner logos under a short label, muted until hovered; imported images or public/ paths.",
+      "group": "sections",
+      "react": false,
+      "example": "---\nimport LogoCloud from '@/components/blocks/LogoCloud.astro';\n// Files in public/logos/ are addressed by path; an imported SVG or PNG works too.\n---\n\n<LogoCloud\n  label=\"Trusted by teams at\"\n  logos={[\n    { name: 'Acme', src: '/logos/acme.svg' },\n    { name: 'Globex', src: '/logos/globex.svg', href: 'https://example.com' },\n  ]}\n/>",
+      "props": [
+        {
+          "name": "logos",
+          "type": "Logo[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": "A short line above the logos, e.g. \"Trusted by teams at\""
+        },
+        {
+          "name": "tone",
+          "type": "BandTone",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "color",
+          "type": "boolean",
+          "required": false,
+          "doc": "Show logos in full colour instead of muted grey",
+          "default": "false"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Logo {\n  name: string;\n  src: ImageMetadata | string;\n  href?: string;\n}"
+      ],
+      "tips": [
+        "Use LogoCloud for \"trusted by\" logos instead of a hand-built image row."
+      ],
+      "files": [
+        "src/components/blocks/LogoCloud.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "band"
+      ]
+    },
+    {
+      "name": "stats-band",
+      "title": "StatsBand",
+      "description": "A band of headline numbers, set large over their labels or as StatCards with icons and trends.",
+      "group": "sections",
+      "react": false,
+      "example": "---\nimport StatsBand from '@/components/blocks/StatsBand.astro';\n---\n\n<StatsBand\n  tone=\"secondary\"\n  stats={[\n    { value: '100', label: 'Lighthouse performance' },\n    { value: '0 KB', label: 'JavaScript by default' },\n    { value: '3', label: 'Languages out of the box' },\n    { value: '74', label: 'Components, all accessible' },\n  ]}\n/>",
+      "props": [
+        {
+          "name": "stats",
+          "type": "Stat[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "variant",
+          "type": "'plain' | 'cards'",
+          "required": false,
+          "doc": "",
+          "default": "'plain'"
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "tone",
+          "type": "BandTone",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Stat {\n  value: string;\n  label: string;\n  /** A Lucide icon name (cards only) */\n  icon?: string;\n  trend?: 'up' | 'down' | 'neutral';\n  trendText?: string;\n}"
+      ],
+      "tips": [
+        "Use StatsBand for a row of headline figures; use StatCard alone for a single metric in a dashboard."
+      ],
+      "files": [
+        "src/components/blocks/StatsBand.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "band",
+        "stat-card"
+      ]
+    },
+    {
+      "name": "timeline",
+      "title": "Timeline",
+      "description": "Dated events down a line (history, milestones): date, title and an optional line each; in its own band or bare.",
+      "group": "sections",
+      "react": false,
+      "example": "---\nimport Timeline from '@/components/blocks/Timeline.astro';\n---\n\n<Timeline\n  title=\"Our story\"\n  items={[\n    { date: '2021', title: 'Founded in Dallas', body: 'Two people and a client list.' },\n    { date: '2024', title: 'Velocity 1.0' },\n    { date: '2026', title: 'Velocity 2.6', body: 'Page sections and every Lucide icon.' },\n  ]}\n/>",
+      "props": [
+        {
+          "name": "items",
+          "type": "Event[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "tone",
+          "type": "BandTone",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "bare",
+          "type": "boolean",
+          "required": false,
+          "doc": "Render only the timeline, without a band",
+          "default": "false"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Event {\n  date: string;\n  title: string;\n  body?: string;\n}"
+      ],
+      "tips": [
+        "Use Timeline for dated events in order; use Steps for a numbered process."
+      ],
+      "files": [
+        "src/components/blocks/Timeline.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "band"
+      ]
+    },
+    {
+      "name": "team",
+      "title": "Team",
+      "description": "People in a grid: portrait (MediaSlot or placeholder), name, role, an optional line and icon links.",
+      "group": "sections",
+      "react": false,
+      "example": "---\nimport Team from '@/components/blocks/Team.astro';\n---\n\n<Team\n  eyebrow=\"Our people\"\n  title=\"The team behind the work\"\n  people={[\n    { name: 'Ana Ruiz', role: 'Founder and lead developer', bio: 'Twelve years of building fast sites for clinics, studios and shops.', links: [{ label: 'Email', href: 'mailto:ana@example.com', icon: 'mail' }, { label: 'Website', href: 'https://example.com', icon: 'globe' }] },\n    { name: 'Sam Lee', role: 'Design director', bio: 'Turns a brand into a system: type, colour and every state in between.', links: [{ label: 'Email', href: 'mailto:sam@example.com', icon: 'mail' }] },\n    { name: 'Priya Natarajan', role: 'Content strategist', bio: 'Writes the pages people actually read, in three languages.', links: [{ label: 'Email', href: 'mailto:priya@example.com', icon: 'mail' }] },\n  ]}\n/>",
+      "props": [
+        {
+          "name": "people",
+          "type": "Person[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "columns",
+          "type": "3 | 4",
+          "required": false,
+          "doc": "Portraits per row from lg up",
+          "default": "3"
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "tone",
+          "type": "BandTone",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Person {\n  name: string;\n  role: string;\n  bio?: string;\n  /** Photo file name in src/assets/photos/, without the extension */\n  photo?: string;\n  /** An imported image or an address, where the photo isn't in src/assets/photos/ */\n  image?: ImageMetadata | string;\n  links?: { label: string; href: string; /** A Lucide icon name */ icon: string }[];\n}"
+      ],
+      "tips": [
+        "Use Team for staff, providers or speakers instead of hand-built profile cards."
+      ],
+      "files": [
+        "src/components/blocks/Team.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "band",
+        "media-slot",
+        "icon"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "description": "Trail of links to the current page (aria-current=\"page\"), chevron or slash separators, optional icons, and maxItems to fold a long middle into an ellipsis.",
+      "group": "navigation",
+      "react": false,
+      "example": "---\nimport Breadcrumb from '@/components/ui/navigation/Breadcrumb/Breadcrumb.astro';\n---\n\n<Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'Roofing' }]} />",
+      "props": [
+        {
+          "name": "items",
+          "type": "BreadcrumbItem[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "separator",
+          "type": "'chevron' | 'slash'",
+          "required": false,
+          "doc": "",
+          "default": "'chevron'"
+        },
+        {
+          "name": "maxItems",
+          "type": "number",
+          "required": false,
+          "doc": "Show the first item and the last maxItems - 1, with \"…\" between (2 or more; the \"…\" is not counted)"
+        },
+        {
+          "name": "size",
+          "type": "NonNullable<BreadcrumbVariants['size']>",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface BreadcrumbItem {\n  label: string;\n  /** Leave out on the last item: it is the current page */\n  href?: string;\n  /** A Lucide icon name shown before the label */\n  icon?: string;\n}"
+      ],
+      "tips": [
+        "Use seo/Breadcrumbs on real pages: it renders Breadcrumb and adds the schema.org BreadcrumbList."
+      ],
+      "files": [
+        "src/components/ui/navigation/Breadcrumb/Breadcrumb.astro",
+        "src/components/ui/navigation/Breadcrumb/breadcrumb.variants.ts",
+        "src/components/ui/navigation/Breadcrumb/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "title": "NavigationMenu",
+      "description": "Main links where some open a panel of links with icons and descriptions (one or two columns, optional footer link). Native popovers anchored to their buttons; opens on hover with a mouse, arrow keys along the bar and through a panel.",
+      "group": "navigation",
+      "react": false,
+      "example": "---\nimport NavigationMenu from '@/components/ui/navigation/NavigationMenu/NavigationMenu.astro';\n---\n\n<NavigationMenu label=\"Main\" items={[\n  { label: 'Services', columns: 2, items: [\n    { label: 'Roofing', href: '/services/roofing', description: 'Repairs and new roofs', icon: 'house' },\n    { label: 'Gutters', href: '/services/gutters', description: 'Cleaning and guards', icon: 'droplets' },\n  ] },\n  { label: 'About', href: '/about' },\n]} />",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "doc": "Names the navigation for screen readers, such as \"Main\""
+        },
+        {
+          "name": "items",
+          "type": "Item[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "hover",
+          "type": "boolean",
+          "required": false,
+          "doc": "Open panels when the mouse rests on their button",
+          "default": "true"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'end'",
+          "required": false,
+          "doc": "",
+          "default": "'start'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Link {\n  label: string;\n  href: string;\n  description?: string;\n  /** A Lucide icon name */\n  icon?: string;\n  /** The page being shown, or a section it belongs to */\n  current?: boolean;\n}",
+        "interface Group {\n  label: string;\n  items: Link[];\n  /** Lay the panel's links out in one or two columns */\n  columns?: 1 | 2;\n  /** A link under the panel's list, such as \"All services\" */\n  footer?: { label: string; href: string };\n  current?: boolean;\n}",
+        "type Item = Link | Group;"
+      ],
+      "tips": [
+        "For the site header, use Header (its nav and mobile menu are built in); NavigationMenu is for a custom header or a second bar.",
+        "On phones, put the same links in a Sheet; NavigationMenu is for wide screens."
+      ],
+      "files": [
+        "src/components/ui/navigation/NavigationMenu/NavigationMenu.astro",
+        "src/components/ui/navigation/NavigationMenu/navigation-menu.variants.ts",
+        "src/components/ui/navigation/NavigationMenu/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "title": "ThemeToggle",
+      "description": "Light/dark switch that follows the site default until pressed, remembers the choice in localStorage and keeps every open tab in step.",
+      "group": "navigation",
+      "react": false,
+      "example": "---\nimport ThemeToggle from '@/components/ui/navigation/ThemeToggle/ThemeToggle.astro';\n---\n\n<ThemeToggle />",
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": "An id for the button, such as one a test looks it up by."
+        }
+      ],
+      "types": [],
+      "tips": [],
+      "files": [
+        "src/components/ui/navigation/ThemeToggle/ThemeToggle.astro",
+        "src/components/ui/navigation/ThemeToggle/index.ts",
+        "src/components/layout/ThemeToggle.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "label",
+      "title": "Label",
+      "description": "The label of a form control in the type every Velocity field uses, with a required asterisk hidden from screen readers.",
+      "group": "form",
+      "react": false,
+      "example": "---\nimport Label from '@/components/ui/form/Label/Label.astro';\nimport Input from '@/components/ui/form/Input/Input.astro';\n---\n\n<div class=\"grid w-full max-w-xs gap-1.5\">\n  <Label for=\"company\" required>Company</Label>\n  <Input id=\"company\" name=\"company\" placeholder=\"Acme Inc.\" required />\n</div>",
+      "props": [
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Input, Select, Textarea, Combobox and Slider take a label prop; use Label only beside a control of your own, or FormField for label, hint and error together."
+      ],
+      "files": [
+        "src/components/ui/form/Label/Label.astro",
+        "src/components/ui/form/Label/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "input"
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "description": "Native range input with label, live value (prefix/suffix, also read to screen readers), marks under the track and a brand-coloured fill. Submits with a form, full keyboard support.",
+      "group": "form",
+      "react": false,
+      "example": "---\nimport Slider from '@/components/ui/form/Slider/Slider.astro';\n---\n\n<Slider name=\"budget\" label=\"Budget\" min={500} max={10000} step={500} value={2500} prefix=\"$\" />",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "default": "0"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "default": "100"
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "default": "1"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "default": "min"
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "required": false,
+          "doc": "Show the current value next to the label",
+          "default": "true"
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "required": false,
+          "doc": "Written before the shown value, such as \"$\"",
+          "default": "''"
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "required": false,
+          "doc": "Written after the shown value, such as \"%\" or \" km\"",
+          "default": "''"
+        },
+        {
+          "name": "marks",
+          "type": "string[]",
+          "required": false,
+          "doc": "Labels under the track, spread evenly from min to max"
+        },
+        {
+          "name": "size",
+          "type": "NonNullable<SliderVariants['size']>",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        }
+      ],
+      "types": [],
+      "tips": [],
+      "files": [
+        "src/components/ui/form/Slider/Slider.astro",
+        "src/components/ui/form/Slider/slider.variants.ts",
+        "src/components/ui/form/Slider/index.ts"
+      ],
+      "dependencies": [],
+      "uses": []
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "description": "Searchable select: type to narrow a long list, arrow keys and Enter to pick, Escape to close then clear. ARIA combobox pattern; submits the chosen value, works with required and form reset.",
+      "group": "form",
+      "react": false,
+      "example": "---\nimport Combobox from '@/components/ui/form/Combobox/Combobox.astro';\n---\n\n<Combobox name=\"country\" label=\"Country\" placeholder=\"Search countries\" required\n  options={[{ value: 'ca', label: 'Canada' }, { value: 'mx', label: 'Mexico' }, { value: 'us', label: 'United States' }]} />",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "options",
+          "type": "Option[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "doc": "The value chosen to start"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Option {\n  value: string;\n  label: string;\n  /** Smaller text under the label, also searched */\n  description?: string;\n  disabled?: boolean;\n}"
+      ],
+      "tips": [
+        "Use Select for fewer than about ten options: it is native and simpler."
+      ],
+      "files": [
+        "src/components/ui/form/Combobox/Combobox.astro",
+        "src/components/ui/form/Combobox/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon",
+        "input"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultSize": "md"
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle",
+      "description": "A button that stays pressed (aria-pressed), with icon, icon-only and outline variants; fires velocity:toggle and can send a value with a form while pressed.",
+      "group": "form",
+      "react": false,
+      "example": "---\nimport Toggle from '@/components/ui/form/Toggle/Toggle.astro';\n---\n\n<div class=\"border-border flex items-center gap-1 rounded-lg border p-1\">\n  <Toggle label=\"Bold\" icon=\"bold\" iconOnly pressed />\n  <Toggle label=\"Italic\" icon=\"italic\" iconOnly />\n  <Toggle label=\"Underline\" icon=\"underline\" iconOnly />\n</div>\n<Toggle name=\"open\" value=\"1\" variant=\"outline\" icon=\"clock\">Open now</Toggle>",
+      "props": [
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "required": false,
+          "doc": "A Lucide icon name"
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "required": false,
+          "doc": "Show only the icon; `label` becomes its accessible name",
+          "default": "false"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "default": "'on'"
+        },
+        {
+          "name": "variant",
+          "type": "NonNullable<ToggleVariants['variant']>",
+          "required": false,
+          "doc": "",
+          "default": "'default'"
+        },
+        {
+          "name": "size",
+          "type": "NonNullable<ToggleVariants['size']>",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use ToggleGroup for one choice out of several, and Switch for a setting that turns on or off."
+      ],
+      "files": [
+        "src/components/ui/form/Toggle/Toggle.astro",
+        "src/components/ui/form/Toggle/toggle.variants.ts",
+        "src/components/ui/form/Toggle/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon"
+      ]
+    },
+    {
+      "name": "button-group",
+      "title": "ButtonGroup",
+      "description": "Joins related buttons into one bar (horizontal or vertical): shared borders merge, inner corners square, role=\"group\" with a label.",
+      "group": "form",
+      "react": false,
+      "example": "---\nimport ButtonGroup from '@/components/ui/form/ButtonGroup/ButtonGroup.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<ButtonGroup label=\"Pages\">\n  <Button variant=\"outline\" leadingIcon=\"chevron-left\">Previous</Button>\n  <Button variant=\"outline\" trailingIcon=\"chevron-right\">Next</Button>\n</ButtonGroup>",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "doc": "Names the group for screen readers"
+        },
+        {
+          "name": "orientation",
+          "type": "NonNullable<ButtonGroupVariants['orientation']>",
+          "required": false,
+          "doc": "",
+          "default": "'horizontal'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [],
+      "files": [
+        "src/components/ui/form/ButtonGroup/ButtonGroup.astro",
+        "src/components/ui/form/ButtonGroup/button-group.variants.ts",
+        "src/components/ui/form/ButtonGroup/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "button"
+      ]
+    },
+    {
+      "name": "input-group",
+      "title": "InputGroup",
+      "description": "An input with fixed text (prefix/suffix, read by screen readers), a leading icon, or a button in its start/end slots, inside one border and focus ring.",
+      "group": "form",
+      "react": false,
+      "example": "---\nimport InputGroup from '@/components/ui/form/InputGroup/InputGroup.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<InputGroup name=\"site\" label=\"Website\" prefix=\"https://\" placeholder=\"example.com\" />\n<InputGroup name=\"code\" label=\"Discount code\">\n  <Button slot=\"end\" variant=\"secondary\" size=\"sm\">Apply</Button>\n</InputGroup>",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "required": false,
+          "doc": "Text shown before the input, such as \"https://\" or \"$\""
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "required": false,
+          "doc": "Text shown after the input, such as \"USD\" or \".com\""
+        },
+        {
+          "name": "leadingIcon",
+          "type": "string",
+          "required": false,
+          "doc": "A Lucide icon name shown before the input"
+        },
+        {
+          "name": "size",
+          "type": "NonNullable<InputGroupVariants['size']>",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Input with leadingIcon or trailingIcon when all you need is an icon inside the field."
+      ],
+      "files": [
+        "src/components/ui/form/InputGroup/InputGroup.astro",
+        "src/components/ui/form/InputGroup/input-group.variants.ts",
+        "src/components/ui/form/InputGroup/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "icon",
+        "button"
+      ]
+    },
+    {
+      "name": "checkbox-group",
+      "title": "CheckboxGroup",
+      "description": "Several checkboxes under one question in a fieldset with a legend, in a list, a row or columns; required means at least one, enforced by the browser.",
+      "group": "form",
+      "react": false,
+      "example": "---\nimport CheckboxGroup from '@/components/ui/form/CheckboxGroup/CheckboxGroup.astro';\n---\n\n<CheckboxGroup name=\"services\" label=\"What do you need?\" required columns={2}\n  options={[{ value: 'design', label: 'Design' }, { value: 'build', label: 'Build' }, { value: 'seo', label: 'SEO' }]} />",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "options",
+          "type": "Option[]",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "required": false,
+          "doc": "Values ticked to start",
+          "default": "[]"
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'",
+          "required": false,
+          "doc": "",
+          "default": "'vertical'"
+        },
+        {
+          "name": "columns",
+          "type": "1 | 2 | 3",
+          "required": false,
+          "doc": "Lay the options out in columns from this width up",
+          "default": "1"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [
+        "interface Option {\n  value: string;\n  label: string;\n  description?: string;\n  disabled?: boolean;\n}"
+      ],
+      "tips": [
+        "Use Radio buttons or ToggleGroup when only one answer is allowed."
+      ],
+      "files": [
+        "src/components/ui/form/CheckboxGroup/CheckboxGroup.astro",
+        "src/components/ui/form/CheckboxGroup/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "checkbox"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "title": "AlertDialog",
+      "description": "Asks before something that cannot be undone: role=\"alertdialog\", closed only by its buttons or Escape, Cancel focused first; confirms by closing with returnValue \"confirm\" or by posting to an action.",
+      "group": "overlay",
+      "react": false,
+      "example": "---\nimport AlertDialog from '@/components/ui/overlay/AlertDialog/AlertDialog.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Button variant=\"destructive\" data-dialog-open=\"delete-site\">Delete site</Button>\n<AlertDialog id=\"delete-site\" title=\"Delete this site?\" description=\"Its pages and images are removed for good.\"\n  confirmLabel=\"Delete site\" cancelLabel=\"Keep it\" />",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "required": true,
+          "doc": ""
+        },
+        {
+          "name": "confirmVariant",
+          "type": "NonNullable<ButtonVariants['variant']>",
+          "required": false,
+          "doc": "destructive (default) for a loss, primary or brand for anything else",
+          "default": "'destructive'"
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "doc": "Post the confirmation to this address instead of just closing"
+        },
+        {
+          "name": "method",
+          "type": "'post' | 'get'",
+          "required": false,
+          "doc": "",
+          "default": "'post'"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "doc": "",
+          "default": "'sm'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Dialog for anything that is not a yes-or-no question about a risky step."
+      ],
+      "files": [
+        "src/components/ui/overlay/AlertDialog/AlertDialog.astro",
+        "src/components/ui/overlay/AlertDialog/index.ts"
+      ],
+      "dependencies": [],
+      "uses": [
+        "dialog",
+        "button"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "title": "HoverCard",
+      "description": "Preview card that opens while a link is hovered or focused (after a pause), stays while the pointer moves onto it, closes on Escape. A manual popover anchored to the link.",
+      "group": "overlay",
+      "react": false,
+      "example": "---\nimport HoverCard from '@/components/ui/overlay/HoverCard/HoverCard.astro';\n---\n\n<p class=\"text-sm\">Designed by{' '}\n  <HoverCard>\n    <a slot=\"trigger\" href=\"/team/ana\" class=\"font-medium underline decoration-border underline-offset-4 hover:decoration-current\">Ana Ruiz</a>\n    <span class=\"block font-medium\">Ana Ruiz</span>\n    <span class=\"text-foreground-muted block text-sm\">Lead designer, 9 years at the studio.</span>\n  </HoverCard>\n</p>",
+      "props": [
+        {
+          "name": "placement",
+          "type": "'bottom' | 'top'",
+          "required": false,
+          "doc": "",
+          "default": "'bottom'"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'end'",
+          "required": false,
+          "doc": "",
+          "default": "'start'"
+        },
+        {
+          "name": "openDelay",
+          "type": "number",
+          "required": false,
+          "doc": "Milliseconds the pointer rests before the card opens",
+          "default": "400"
+        },
+        {
+          "name": "closeDelay",
+          "type": "number",
+          "required": false,
+          "doc": "Milliseconds after the pointer leaves before the card closes",
+          "default": "250"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use Tooltip for a short label on an icon button, and Popover for content a visitor opens on purpose (it works on touch).",
+        "Its card is a <span>: give it phrasing content (span, strong, img), never a <div> or <p>, so it can sit inside a sentence."
+      ],
+      "files": [
+        "src/components/ui/overlay/HoverCard/HoverCard.astro",
+        "src/components/ui/overlay/HoverCard/index.ts"
+      ],
+      "dependencies": [],
+      "uses": []
+    },
+    {
+      "name": "scroll-area",
+      "title": "ScrollArea",
+      "description": "A box that scrolls on its own with thin themed scrollbars, CSS-only edge fades where more content waits, and keyboard scrolling (a focusable, labelled region).",
+      "group": "layout",
+      "react": false,
+      "example": "---\nimport ScrollArea from '@/components/ui/layout/ScrollArea/ScrollArea.astro';\n---\n\n<ScrollArea label=\"Release notes\" class=\"h-72\">…</ScrollArea>",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "doc": "Names the region for screen readers"
+        },
+        {
+          "name": "orientation",
+          "type": "NonNullable<ScrollAreaVariants['orientation']>",
+          "required": false,
+          "doc": "",
+          "default": "'vertical'"
+        },
+        {
+          "name": "fade",
+          "type": "boolean",
+          "required": false,
+          "doc": "Fade the edges where there is more to scroll",
+          "default": "true"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [],
+      "files": [
+        "src/components/ui/layout/ScrollArea/ScrollArea.astro",
+        "src/components/ui/layout/ScrollArea/scroll-area.variants.ts",
+        "src/components/ui/layout/ScrollArea/index.ts"
+      ],
+      "dependencies": [],
+      "uses": []
+    },
+    {
+      "name": "aspect-ratio",
+      "title": "AspectRatio",
+      "description": "Keeps a box at a fixed shape (16/9, 1, 4/3…) at any width; images and videos inside are cropped to cover, and the page does not jump as they load.",
+      "group": "layout",
+      "react": false,
+      "example": "---\nimport AspectRatio from '@/components/ui/layout/AspectRatio/AspectRatio.astro';\n---\n\n<AspectRatio ratio=\"4/3\"><img src=\"/photo.jpg\" alt=\"The dining room\" /></AspectRatio>",
+      "props": [
+        {
+          "name": "ratio",
+          "type": "string | number",
+          "required": false,
+          "doc": "Width over height, as \"16/9\" or a number such as 1.5",
+          "default": "'16/9'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Use MediaSlot when the image may be missing and needs a placeholder."
+      ],
+      "files": [
+        "src/components/ui/layout/AspectRatio/AspectRatio.astro",
+        "src/components/ui/layout/AspectRatio/index.ts"
+      ],
+      "dependencies": [],
+      "uses": []
+    },
+    {
+      "name": "prose",
+      "title": "Prose",
+      "description": "Long-form text from Markdown, MDX or a CMS rich-text field in the theme type (display headings, brand links, tinted inline code, dark mode), in three sizes.",
+      "group": "content",
+      "react": false,
+      "example": "---\nimport Prose from '@/components/ui/content/Prose/Prose.astro';\n---\n\n<Prose><Content /></Prose>",
+      "props": [
+        {
+          "name": "as",
+          "type": "'div' | 'article' | 'section'",
+          "required": false,
+          "doc": "",
+          "default": "'div'"
+        },
+        {
+          "name": "size",
+          "type": "NonNullable<ProseVariants['size']>",
+          "required": false,
+          "doc": "",
+          "default": "'md'"
+        }
+      ],
+      "types": [],
+      "tips": [],
+      "files": [
+        "src/components/ui/content/Prose/Prose.astro",
+        "src/components/ui/content/Prose/prose.variants.ts",
+        "src/components/ui/content/Prose/index.ts"
+      ],
+      "dependencies": [],
+      "uses": []
+    }
+  ],
+  "init": {
+    "files": [
+      "src/lib/velocity-ui/cn.ts",
+      "src/lib/velocity-ui/utils.ts",
+      "src/lib/velocity-ui/anchor.ts",
+      "src/lib/velocity-ui/field-errors.ts",
+      "src/lib/velocity-ui/strings.ts",
+      "src/lib/velocity-ui/i18n.ts",
+      "src/styles/velocity-ui.css",
+      "src/styles/velocity/tokens/colors.css",
+      "src/styles/velocity/tokens/primitives.css",
+      "src/styles/velocity/tokens/spacing.css",
+      "src/styles/velocity/tokens/typography.css",
+      "src/styles/velocity/themes/default.css",
+      "src/styles/velocity/themes/midnight.css",
+      "src/styles/velocity/theme.css"
+    ]
+  }
+}

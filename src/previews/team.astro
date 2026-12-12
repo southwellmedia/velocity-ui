@@ -1,0 +1,14 @@
+---
+// Made by scripts/sync.mjs from the registry example of "team". Don't edit: write src/previews/custom/team.astro instead.
+import Team from '@/components/blocks/Team.astro';
+---
+
+<Team
+  eyebrow="Our people"
+  title="The team behind the work"
+  people={[
+    { name: 'Ana Ruiz', role: 'Founder and lead developer', bio: 'Twelve years of building fast sites for clinics, studios and shops.', links: [{ label: 'Email', href: 'mailto:ana@example.com', icon: 'mail' }, { label: 'Website', href: 'https://example.com', icon: 'globe' }] },
+    { name: 'Sam Lee', role: 'Design director', bio: 'Turns a brand into a system: type, colour and every state in between.', links: [{ label: 'Email', href: 'mailto:sam@example.com', icon: 'mail' }] },
+    { name: 'Priya Natarajan', role: 'Content strategist', bio: 'Writes the pages people actually read, in three languages.', links: [{ label: 'Email', href: 'mailto:priya@example.com', icon: 'mail' }] },
+  ]}
+/>

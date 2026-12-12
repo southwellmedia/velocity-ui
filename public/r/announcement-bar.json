@@ -1,0 +1,78 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "announcement-bar",
+  "type": "registry:ui",
+  "title": "AnnouncementBar",
+  "description": "A strip above the header for a launch or notice: message, optional link and close button; a dismissed bar stays closed per id.",
+  "categories": [
+    "marketing"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro",
+      "content": "---\n/**\n * A strip above the header for a launch, a sale or a notice: a short message,\n * an optional link and an optional close button. A dismissed bar stays closed\n * in that browser until you change its `id`, so give each announcement its own.\n *\n * Put it before the header, e.g. in src/components/site/SiteHeader.astro.\n *\n *   <AnnouncementBar id=\"launch-2-6\" href=\"/blog/velocity-2-6\" linkLabel=\"Read the post\">\n *     Velocity 2.6 is out: page sections and every Lucide icon.\n *   </AnnouncementBar>\n */\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Props {\n  /** Identifies this announcement; dismissing it is remembered per id */\n  id: string;\n  href?: string;\n  linkLabel?: string;\n  dismissible?: boolean;\n  tone?: 'brand' | 'invert' | 'secondary';\n  class?: string;\n}\n\nconst { id, href, linkLabel, dismissible = true, tone = 'invert', class: className } = Astro.props;\nconst t = useTranslations(getLocale(Astro));\nconst tones = {\n  brand: 'brand-section bg-background',\n  invert: 'invert-section bg-background',\n  secondary: 'bg-background-secondary border-border border-b',\n};\n---\n\n<div class={cn('relative text-sm', tones[tone], className)} data-announcement={id}>\n  <div class=\"mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2.5 pr-12 pl-6 text-center\">\n    <p class=\"text-foreground m-0\"><slot /></p>\n    {\n      href && linkLabel && (\n        <a href={href} class=\"text-foreground inline-flex items-center gap-1 font-semibold underline underline-offset-4\">\n          {linkLabel}\n          <Icon name=\"arrow-right\" size=\"xs\" />\n        </a>\n      )\n    }\n  </div>\n  {\n    dismissible && (\n      <button\n        type=\"button\"\n        class=\"text-foreground-secondary hover:text-foreground focus-visible:ring-ring absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-md focus-visible:ring-2 focus-visible:outline-none\"\n        aria-label={t('a11y.dismiss')}\n        data-announcement-dismiss\n      >\n        <Icon name=\"x\" size=\"sm\" />\n      </button>\n    )\n  }\n</div>\n\n<script>\n  const key = (id: string) => `velocity-announcement:${id}`;\n\n  function initAnnouncements() {\n    document.querySelectorAll<HTMLElement>('[data-announcement]').forEach((bar) => {\n      if (bar.dataset.announcementInit) return;\n      bar.dataset.announcementInit = 'true';\n      const id = bar.dataset.announcement ?? '';\n      try {\n        if (localStorage.getItem(key(id))) {\n          bar.hidden = true;\n          return;\n        }\n      } catch {\n        // Storage can be blocked; the bar then simply shows\n      }\n      bar.querySelector('[data-announcement-dismiss]')?.addEventListener('click', () => {\n        bar.hidden = true;\n        try {\n          localStorage.setItem(key(id), '1');\n        } catch {\n          // Dismissed for this page view only\n        }\n      });\n    });\n  }\n\n  initAnnouncements();\n  document.addEventListener('astro:after-swap', initAnnouncements);\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/marketing/AnnouncementBar/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/marketing/AnnouncementBar/index.ts",
+      "content": "export { default } from './AnnouncementBar.astro';\n"
+    }
+  ],
+  "docs": "---\nimport AnnouncementBar from '@/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro';\n---\n\n<AnnouncementBar id=\"launch-2-6\" href=\"/blog/velocity-2-6\" linkLabel=\"Read the post\" tone=\"brand\">\n  Velocity 2.6 is out.\n</AnnouncementBar>",
+  "meta": {
+    "group": "marketing",
+    "react": false,
+    "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "doc": "Identifies this announcement; dismissing it is remembered per id"
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "linkLabel",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "dismissible",
+        "type": "boolean",
+        "required": false,
+        "doc": "",
+        "default": "true"
+      },
+      {
+        "name": "tone",
+        "type": "'brand' | 'invert' | 'secondary'",
+        "required": false,
+        "doc": "",
+        "default": "'invert'"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use AnnouncementBar for site-wide notices instead of an Alert at the top of a page; change its id for each new announcement."
+    ]
+  }
+}

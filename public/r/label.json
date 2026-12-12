@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "type": "registry:ui",
+  "title": "Label",
+  "description": "The label of a form control in the type every Velocity field uses, with a required asterisk hidden from screen readers.",
+  "categories": [
+    "form"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form/Label/Label.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Label/Label.astro",
+      "content": "---\n/**\n * The label of a form control, in the same type every Velocity field uses.\n * Mark `required` to show the asterisk; it is hidden from screen readers, since\n * the control's own `required` attribute already says so.\n *\n *   <Label for=\"company\" required>Company</Label>\n *   <input id=\"company\" name=\"company\" required />\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Props extends HTMLAttributes<'label'> {\n  required?: boolean;\n}\n\nconst { required = false, class: className, ...attrs } = Astro.props;\n---\n\n<label\n  class={cn(\n    'text-foreground text-sm leading-none font-medium',\n    'peer-disabled:cursor-not-allowed peer-disabled:opacity-60',\n    className\n  )}\n  {...attrs}\n>\n  <slot />\n  {required && <span class=\"text-destructive ml-0.5\" aria-hidden=\"true\">*</span>}\n</label>\n"
+    },
+    {
+      "path": "src/components/ui/form/Label/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Label/index.ts",
+      "content": "export { default } from './Label.astro';\n"
+    }
+  ],
+  "docs": "---\nimport Label from '@/components/ui/form/Label/Label.astro';\nimport Input from '@/components/ui/form/Input/Input.astro';\n---\n\n<div class=\"grid w-full max-w-xs gap-1.5\">\n  <Label for=\"company\" required>Company</Label>\n  <Input id=\"company\" name=\"company\" placeholder=\"Acme Inc.\" required />\n</div>",
+  "meta": {
+    "group": "form",
+    "react": false,
+    "props": [
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": false,
+        "doc": "",
+        "default": "false"
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Input, Select, Textarea, Combobox and Slider take a label prop; use Label only beside a control of your own, or FormField for label, hint and error together."
+    ]
+  }
+}

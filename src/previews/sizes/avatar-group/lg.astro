@@ -1,0 +1,16 @@
+---
+// Made by scripts/sync.mjs from the registry example of "avatar-group". Don't edit: write src/previews/custom/avatar-group.astro instead.
+import AvatarGroup from '@/components/ui/data-display/AvatarGroup/AvatarGroup.astro';
+---
+
+<AvatarGroup size="lg"
+  max={4}
+  avatars={[
+    { fallback: 'AR', alt: 'Ana Ruiz' },
+    { fallback: 'SL', alt: 'Sam Lee' },
+    { fallback: 'PN', alt: 'Priya Natarajan' },
+    { fallback: 'JB', alt: 'Jordan Blake' },
+    { fallback: 'MK', alt: 'Mia Kim' },
+    { fallback: 'TO', alt: 'Tomás Ortiz' },
+  ]}
+/>

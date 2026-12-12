@@ -1,0 +1,14 @@
+---
+// Made by scripts/sync.mjs from the registry example of "stats-band". Don't edit: write src/previews/custom/stats-band.astro instead.
+import StatsBand from '@/components/blocks/StatsBand.astro';
+---
+
+<StatsBand
+  tone="secondary"
+  stats={[
+    { value: '100', label: 'Lighthouse performance' },
+    { value: '0 KB', label: 'JavaScript by default' },
+    { value: '3', label: 'Languages out of the box' },
+    { value: '74', label: 'Components, all accessible' },
+  ]}
+/>

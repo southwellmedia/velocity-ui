@@ -1,0 +1,69 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-card",
+  "type": "registry:ui",
+  "title": "StatCard",
+  "description": "Metric card with label, value, optional icon and an up/down/neutral trend line.",
+  "categories": [
+    "patterns"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/card.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/StatCard.astro",
+      "type": "registry:component",
+      "target": "src/components/patterns/StatCard.astro",
+      "content": "---\n/**\n * StatCard Pattern\n * Composition example: Card + typography for a metric display.\n * Common in dashboards and landing pages.\n */\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Card from '@/components/ui/data-display/Card/Card.astro';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\n\ninterface Props {\n  label: string;\n  value: string;\n  /** Optional trend indicator: 'up' | 'down' | 'neutral' */\n  trend?: 'up' | 'down' | 'neutral';\n  /** Trend description text (e.g., \"+12% from last month\") */\n  trendText?: string;\n  /** Icon name from the Icon component */\n  icon?: string;\n  class?: string;\n}\n\nconst {\n  label,\n  value,\n  trend,\n  trendText,\n  icon,\n  class: className,\n} = Astro.props;\n\nconst trendColors = {\n  // The -foreground tones pass WCAG AA as text on the page in both themes; the plain status colours don't.\n  up: 'text-[var(--success-foreground)]',\n  down: 'text-[var(--error-foreground)]',\n  neutral: 'text-foreground-muted',\n};\n\nconst trendIcons = {\n  up: 'trending-up',\n  down: 'trending-down',\n  neutral: 'minus',\n};\n---\n\n<Card variant=\"default\" padding=\"md\" class={className}>\n  <div class=\"flex items-start justify-between\">\n    <div>\n      <p class=\"text-sm text-foreground-muted\">{label}</p>\n      <p class=\"text-2xl font-bold text-foreground mt-1\">{value}</p>\n      {trend && trendText && (\n        <div class={cn('flex items-center gap-1 mt-2 text-xs font-medium', trendColors[trend])}>\n          <Icon name={trendIcons[trend]} size=\"xs\" />\n          <span>{trendText}</span>\n        </div>\n      )}\n    </div>\n    {icon && (\n      <div class=\"p-2.5 rounded-lg bg-secondary text-foreground-muted\">\n        <Icon name={icon} size=\"md\" />\n      </div>\n    )}\n  </div>\n</Card>\n"
+    }
+  ],
+  "docs": "---\nimport StatCard from '@/components/patterns/StatCard.astro';\n---\n\n<StatCard label=\"Monthly visitors\" value=\"48.2k\" trend=\"up\" trendText=\"+12% from last month\" icon=\"users\" />",
+  "meta": {
+    "group": "patterns",
+    "react": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "trend",
+        "type": "'up' | 'down' | 'neutral'",
+        "required": false,
+        "doc": "Optional trend indicator: 'up' | 'down' | 'neutral'"
+      },
+      {
+        "name": "trendText",
+        "type": "string",
+        "required": false,
+        "doc": "Trend description text (e.g., \"+12% from last month\")"
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "required": false,
+        "doc": "Icon name from the Icon component"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": []
+  }
+}

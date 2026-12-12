@@ -1,0 +1,19 @@
+---
+// Hand-written preview: a few of Lucide's icons, at one size.
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+
+interface Props {
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+}
+const { size = 'md' } = Astro.props;
+const names = ['calendar-check', 'map-pin', 'phone', 'mail', 'shopping-bag', 'heart', 'star', 'settings'] as const;
+---
+
+<ul class="grid grid-cols-4 gap-2" aria-label="Icons">
+  {names.map((name) => (
+    <li class="flex size-16 flex-col items-center justify-center gap-1.5 rounded-lg border border-border bg-card text-foreground">
+      <Icon name={name} size={size} />
+      <span class="sr-only">{name}</span>
+    </li>
+  ))}
+</ul>

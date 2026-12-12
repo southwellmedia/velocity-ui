@@ -1,0 +1,58 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "A keyboard key, or a combination such as ⌘ K from a keys array.",
+  "categories": [
+    "content"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/content/Kbd/Kbd.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/content/Kbd/Kbd.astro",
+      "content": "---\n/**\n * A keyboard key or shortcut. Pass one key as the slot, or several as `keys`\n * to show a combination such as ⌘ K.\n *\n *   <Kbd>Esc</Kbd>\n *   <Kbd keys={['⌘', 'K']} />\n */\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Props {\n  keys?: string[];\n  size?: 'sm' | 'md';\n  class?: string;\n}\n\nconst { keys, size = 'md', class: className } = Astro.props;\nconst key = cn(\n  'border-border bg-background-secondary text-foreground-secondary inline-flex items-center justify-center rounded-[var(--theme-radius-sm,4px)] border border-b-2 font-mono font-medium leading-none',\n  size === 'sm' ? 'min-w-5 h-5 px-1 text-[0.6875rem]' : 'min-w-6 h-6 px-1.5 text-xs'\n);\n---\n\n{\n  keys ? (\n    <kbd class={cn('inline-flex items-center gap-1', className)}>\n      {keys.map((k) => (\n        <kbd class={key}>{k}</kbd>\n      ))}\n    </kbd>\n  ) : (\n    <kbd class={cn(key, className)}>\n      <slot />\n    </kbd>\n  )\n}\n"
+    },
+    {
+      "path": "src/components/ui/content/Kbd/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/content/Kbd/index.ts",
+      "content": "export { default } from './Kbd.astro';\n"
+    }
+  ],
+  "docs": "---\nimport Kbd from '@/components/ui/content/Kbd/Kbd.astro';\n---\n\nPress <Kbd keys={['⌘', 'K']} /> to search, or <Kbd>Esc</Kbd> to close.",
+  "meta": {
+    "group": "content",
+    "react": false,
+    "props": [
+      {
+        "name": "keys",
+        "type": "string[]",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Kbd for keys and shortcuts in docs and UI hints instead of styled <code>."
+    ]
+  }
+}

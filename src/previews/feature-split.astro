@@ -1,0 +1,16 @@
+---
+// Made by scripts/sync.mjs from the registry example of "feature-split". Don't edit: write src/previews/custom/feature-split.astro instead.
+import FeatureSplit from '@/components/blocks/FeatureSplit.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+---
+
+<FeatureSplit
+  eyebrow="Themes"
+  title="Change the whole look in one file"
+  lead="Semantic tokens feed every component."
+  points={['Light and dark', 'OKLCH colours', 'One brand hue']}
+  photo="theme-preview"
+  alt="The theme editor"
+>
+  <Button href='#'>Read the guide</Button>
+</FeatureSplit>

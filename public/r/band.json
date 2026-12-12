@@ -1,0 +1,106 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "band",
+  "type": "registry:ui",
+  "title": "Band",
+  "description": "Page band with tone (default, secondary, invert, brand), width (default, wide, narrow), padding, an optional eyebrow/title/lead heading and a background slot for a photo or texture layer. Every section renders one.",
+  "categories": [
+    "sections"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/Band.astro",
+      "type": "registry:component",
+      "target": "src/components/blocks/Band.astro",
+      "content": "---\n/**\n * A page band: background tone, vertical rhythm, container width and an optional\n * eyebrow / title / lead heading. Every section in this folder renders one, and\n * you can use it directly for a custom section.\n *\n *   tone   default | secondary (tinted) | invert (dark) | brand (brand fill)\n *   width  default (72rem) | wide (90rem) | narrow (48rem)\n *   pad    md (default) | sm | none\n *\n * Slots: default (content), action (beside the heading), background (a layer\n * behind the content, such as a photo or texture; positioned to fill the band).\n */\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { bandInnerVariants, bandVariants, type BandPad, type BandTone, type BandWidth } from './band.variants';\n\ninterface Props extends Omit<HTMLAttributes<'section'>, 'title'> {\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  width?: BandWidth;\n  pad?: BandPad;\n  /** Center the heading block */\n  centered?: boolean;\n  /** Extra classes for the inner container */\n  innerClass?: string;\n  /** Replace the eyebrow and title classes, e.g. with a template's own display type */\n  eyebrowClass?: string;\n  titleClass?: string;\n}\n\nconst {\n  eyebrow,\n  title,\n  lead,\n  tone = 'default',\n  width = 'default',\n  pad = 'md',\n  centered = false,\n  innerClass,\n  eyebrowClass = 'text-primary text-xs font-bold tracking-[0.12em] uppercase',\n  titleClass = 'font-display text-foreground text-4xl leading-[1.05] tracking-tight text-balance',\n  class: className,\n  ...attrs\n} = Astro.props;\n// Render the background slot first: a conditional <Fragment slot=\"background\"> still\n// counts as a slot, and an empty layer must not clip sticky content with overflow-hidden.\nconst background = Astro.slots.has('background') ? (await Astro.slots.render('background')).trim() : '';\nconst hasBackground = background.length > 0;\n---\n\n<section\n  class={cn(bandVariants({ tone, pad }), hasBackground && 'relative isolate overflow-hidden', className)}\n  {...attrs}\n>\n  {hasBackground && (\n    <div class=\"absolute inset-0 -z-10\" aria-hidden=\"true\">\n      <Fragment set:html={background} />\n    </div>\n  )}\n  <div class={cn(bandInnerVariants({ width }), innerClass)}>\n    {title && (\n      <div\n        class={cn(\n          'mb-10 flex flex-wrap items-end gap-6 md:mb-12',\n          centered ? 'justify-center text-center' : 'justify-between'\n        )}\n      >\n        <div class={cn('max-w-2xl', centered && 'mx-auto')}>\n          {eyebrow && (\n            <p class={cn(eyebrowClass, 'mb-3')}>{eyebrow}</p>\n          )}\n          <h2 class={titleClass}>{title}</h2>\n          {lead && <p class=\"text-foreground-secondary mt-4 text-lg\">{lead}</p>}\n        </div>\n        <slot name=\"action\" />\n      </div>\n    )}\n    <slot />\n  </div>\n</section>\n"
+    },
+    {
+      "path": "src/components/blocks/band.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/blocks/band.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\n/** The band every section renders: background tone and vertical padding. */\nexport const bandVariants = cva('scroll-mt-24', {\n  variants: {\n    tone: {\n      default: '',\n      secondary: 'bg-background-secondary',\n      /** Dark band; remaps text, border and button tokens (.invert-section in global.css) */\n      invert: 'invert-section bg-background',\n      /** Brand-filled band with --brand-ink text (.brand-section in global.css) */\n      brand: 'brand-section bg-background',\n    },\n    pad: {\n      md: 'py-[var(--space-section-md)]',\n      sm: 'py-[var(--space-section-sm)]',\n      none: '',\n    },\n  },\n  defaultVariants: { tone: 'default', pad: 'md' },\n});\n\n/** The band's inner container. */\nexport const bandInnerVariants = cva('mx-auto px-6', {\n  variants: {\n    width: {\n      /** Copy, cards and forms */\n      default: 'max-w-6xl',\n      /** Product grids and wide media */\n      wide: 'max-w-[90rem]',\n      /** A single column of reading text */\n      narrow: 'max-w-3xl',\n    },\n  },\n  defaultVariants: { width: 'default' },\n});\n\nexport type BandTone = NonNullable<VariantProps<typeof bandVariants>['tone']>;\nexport type BandPad = NonNullable<VariantProps<typeof bandVariants>['pad']>;\nexport type BandWidth = NonNullable<VariantProps<typeof bandInnerVariants>['width']>;\n"
+    }
+  ],
+  "docs": "---\nimport Band from '@/components/blocks/Band.astro';\n---\n\n<Band eyebrow=\"Why us\" title=\"Built for speed\" lead=\"Every page is static HTML, ready before the click lands.\" tone=\"invert\" width=\"wide\">\n  <ul class=\"grid gap-6 md:grid-cols-3\">\n    <li class=\"rounded-lg border border-border p-6\"><p class=\"text-3xl font-semibold\">100</p><p class=\"mt-1 text-sm text-foreground-muted\">Lighthouse performance</p></li>\n    <li class=\"rounded-lg border border-border p-6\"><p class=\"text-3xl font-semibold\">0 KB</p><p class=\"mt-1 text-sm text-foreground-muted\">JavaScript by default</p></li>\n    <li class=\"rounded-lg border border-border p-6\"><p class=\"text-3xl font-semibold\">3</p><p class=\"mt-1 text-sm text-foreground-muted\">Languages out of the box</p></li>\n  </ul>\n</Band>",
+  "meta": {
+    "group": "sections",
+    "react": false,
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "lead",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "tone",
+        "type": "BandTone",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "width",
+        "type": "BandWidth",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "pad",
+        "type": "BandPad",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "centered",
+        "type": "boolean",
+        "required": false,
+        "doc": "Center the heading block",
+        "default": "false"
+      },
+      {
+        "name": "innerClass",
+        "type": "string",
+        "required": false,
+        "doc": "Extra classes for the inner container"
+      },
+      {
+        "name": "eyebrowClass",
+        "type": "string",
+        "required": false,
+        "doc": "Replace the eyebrow and title classes, e.g. with a template's own display type",
+        "default": "'text-primary text-xs font-bold tracking-[0.12em] uppercase'"
+      },
+      {
+        "name": "titleClass",
+        "type": "string",
+        "required": false,
+        "doc": "",
+        "default": "'font-display text-foreground text-4xl leading-[1.05] tracking-tight text-balance'"
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Band (or Section) for a custom content band instead of hand-rolled <section> padding, container and background classes.",
+      "Use tone=\"invert\" or tone=\"brand\" for contrast bands; text and buttons inside recolour automatically."
+    ]
+  }
+}

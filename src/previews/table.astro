@@ -1,0 +1,17 @@
+---
+// Made by scripts/sync.mjs from the registry example of "table". Don't edit: write src/previews/custom/table.astro instead.
+import Table from '@/components/ui/data-display/Table/Table.astro';
+---
+
+<Table
+  caption="What each plan includes"
+  columns={[
+    { key: 'feature', label: 'Feature', rowHeader: true },
+    { key: 'starter', label: 'Starter', align: 'center' },
+    { key: 'pro', label: 'Pro', align: 'center' },
+  ]}
+  rows={[
+    { feature: 'Projects', starter: '3', pro: 'Unlimited' },
+    { feature: 'Priority support', starter: { text: '–', label: 'Not included' }, pro: { icon: 'check', label: 'Included' } },
+  ]}
+/>

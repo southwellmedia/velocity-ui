@@ -1,0 +1,73 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "Native checkbox with label, optional description and error message. A label with links or emphasis goes in the default slot.",
+  "categories": [
+    "form"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form/Checkbox/Checkbox.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Checkbox/Checkbox.astro",
+      "content": "---\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Icon from '../../primitives/Icon/Icon.astro';\nimport { generateId } from '@/lib/velocity-ui/utils';\n\ninterface Props extends HTMLAttributes<'input'> {\n  label?: string;\n  description?: string;\n  error?: string;\n}\n\nconst { label, description, error, class: className, id, disabled, ...attrs } = Astro.props;\n\nconst checkboxId = id || generateId('checkbox');\n// A label with links or emphasis goes in the default slot\nconst hasSlot = Astro.slots.has('default');\n---\n\n<div class={cn('group', className)}>\n  <label\n    for={checkboxId}\n    class={cn(\n      'relative flex items-start gap-3 cursor-pointer',\n      'select-none',\n      disabled && 'cursor-not-allowed opacity-50'\n    )}\n  >\n    <!-- Custom checkbox visual -->\n    <div class=\"relative flex items-center justify-center mt-0.5\">\n      <input\n        type=\"checkbox\"\n        id={checkboxId}\n        class=\"peer sr-only\"\n        aria-invalid={error ? 'true' : undefined}\n        aria-describedby={description ? `${checkboxId}-description` : undefined}\n        disabled={disabled}\n        {...attrs}\n      />\n      <!-- Checkbox box -->\n      <div\n        class={cn(\n          'h-[18px] w-[18px] shrink-0 rounded-[5px]',\n          'border-2 border-border',\n          'bg-background',\n          'transition-all duration-150 ease-out',\n          'peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background',\n          'peer-checked:bg-foreground peer-checked:border-foreground',\n          'group-hover:border-foreground-muted',\n          'peer-checked:group-hover:bg-foreground/90',\n          error && 'border-destructive peer-focus-visible:ring-destructive'\n        )}\n      />\n      <!-- Checkmark icon -->\n      <Icon name=\"check\" strokeWidth={3} class={cn(\n          'absolute h-3 w-3 text-background',\n          'opacity-0 scale-50',\n          'transition-all duration-150 ease-out',\n          'peer-checked:opacity-100 peer-checked:scale-100'\n        )} />\n    </div>\n\n    <!-- Label and description -->\n    {\n      (label || description || hasSlot) && (\n        <div class=\"grid gap-0.5 leading-tight\">\n          {label && (\n            <span class=\"text-sm font-medium text-foreground\">\n              {label}\n            </span>\n          )}\n          {hasSlot && (\n            <span class=\"text-sm font-medium text-foreground\" data-checkbox-label>\n              <slot />\n            </span>\n          )}\n          {description && (\n            <span\n              id={`${checkboxId}-description`}\n              class=\"text-xs text-foreground-subtle leading-normal\"\n            >\n              {description}\n            </span>\n          )}\n        </div>\n      )\n    }\n  </label>\n\n  {\n    error && (\n      <p class=\"mt-2 text-sm text-destructive pl-[30px]\">{error}</p>\n    )\n  }\n</div>\n"
+    },
+    {
+      "path": "src/components/ui/form/Checkbox/Checkbox.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Checkbox/Checkbox.tsx",
+      "content": "import { type InputHTMLAttributes, type ReactNode, type Ref, useId } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { Check } from 'lucide-react';\n\ninterface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'ref'> {\n  ref?: Ref<HTMLInputElement>;\n  /** Text, or a node when the label needs a link or emphasis */\n  label?: ReactNode;\n  description?: string;\n  error?: string;\n}\n\nexport function Checkbox({ ref, label, description, error, className, id, ...props }: CheckboxProps) {\n  const generatedId = useId();\n  const checkboxId = id || generatedId;\n\n  return (\n    <div className={cn('group', className)}>\n      <label\n        htmlFor={checkboxId}\n        className={cn(\n          'relative flex items-start gap-3 cursor-pointer',\n          'select-none',\n          props.disabled && 'cursor-not-allowed opacity-50'\n        )}\n      >\n        {/* Custom checkbox visual */}\n        <div className=\"relative flex items-center justify-center mt-0.5\">\n          <input\n            ref={ref}\n            type=\"checkbox\"\n            id={checkboxId}\n            className=\"peer sr-only\"\n            aria-invalid={error ? 'true' : undefined}\n            aria-describedby={description ? `${checkboxId}-description` : undefined}\n            {...props}\n          />\n          {/* Checkbox box */}\n          <div\n            className={cn(\n              'h-[18px] w-[18px] shrink-0 rounded-[5px]',\n              'border-2 border-border',\n              'bg-background',\n              'transition-all duration-150 ease-out',\n              'peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background',\n              'peer-checked:bg-foreground peer-checked:border-foreground',\n              'peer-hover:border-foreground-muted',\n              'peer-checked:peer-hover:bg-foreground/90',\n              error && 'border-destructive peer-focus-visible:ring-destructive'\n            )}\n          />\n          {/* Checkmark icon */}\n          <Check\n            strokeWidth={3}\n            aria-hidden=\"true\"\n            className={cn(\n              'absolute h-3 w-3 text-background',\n              'opacity-0 scale-50',\n              'transition-all duration-150 ease-out',\n              'peer-checked:opacity-100 peer-checked:scale-100'\n            )}\n          />\n        </div>\n\n        {/* Label and description */}\n        {(label || description) && (\n          <div className=\"grid gap-0.5 leading-tight\">\n            {label && (\n              <span className=\"text-sm font-medium text-foreground\">\n                {label}\n              </span>\n            )}\n            {description && (\n              <span\n                id={`${checkboxId}-description`}\n                className=\"text-xs text-foreground-subtle leading-normal\"\n              >\n                {description}\n              </span>\n            )}\n          </div>\n        )}\n      </label>\n\n      {error && (\n        <p className=\"mt-2 text-sm text-destructive pl-[30px]\">{error}</p>\n      )}\n    </div>\n  );\n}\n\nexport default Checkbox;\n"
+    },
+    {
+      "path": "src/components/ui/form/Checkbox/checkbox.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Checkbox/checkbox.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const checkboxBoxVariants = cva(\n  [\n    'h-[18px] w-[18px] shrink-0 rounded-[5px]',\n    'border-2 border-border',\n    'bg-background',\n    'transition-all duration-150 ease-out',\n    'peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background',\n    'peer-checked:bg-foreground peer-checked:border-foreground',\n  ],\n  {\n    variants: {\n      error: {\n        true: 'border-destructive peer-focus-visible:ring-destructive',\n      },\n    },\n  }\n);\n\nexport type CheckboxVariants = VariantProps<typeof checkboxBoxVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/form/Checkbox/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Checkbox/index.ts",
+      "content": "export { default } from './Checkbox.astro';\nexport { Checkbox } from './Checkbox';\nexport { checkboxBoxVariants, type CheckboxVariants } from './checkbox.variants';\n"
+    }
+  ],
+  "docs": "---\nimport Checkbox from '@/components/ui/form/Checkbox/Checkbox.astro';\n---\n\n<div class=\"grid gap-4\">\n  <Checkbox name=\"updates\" label=\"Send me product updates\" description=\"One email a month. Unsubscribe at any time.\" checked />\n  <Checkbox name=\"terms\" required>\n    I agree to the <a href=\"/terms\" class=\"underline underline-offset-2\">terms</a>\n  </Checkbox>\n</div>",
+  "meta": {
+    "group": "form",
+    "react": true,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Switch for settings that take effect immediately (on/off), Checkbox for form choices and consent."
+    ]
+  }
+}

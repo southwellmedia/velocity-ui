@@ -1,0 +1,20 @@
+---
+/** The foot of every page. */
+import Logomark from './Logomark.astro';
+import { GITHUB } from '@/lib/site/docs';
+---
+
+<footer class="border-t border-border">
+  <div class="mx-auto flex max-w-[90rem] flex-col gap-4 px-4 py-8 text-[0.8125rem] text-foreground-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <p class="flex items-center gap-2.5">
+      <Logomark size={16} />
+      <span>Velocity UI is free and MIT licensed. Built by the team behind <a href="https://deployvelocity.com" class="font-medium text-foreground underline underline-offset-4">Velocity</a>.</span>
+    </p>
+    <nav aria-label="Footer" class="flex gap-5">
+      <a href="/components/" class="hover:text-foreground">Components</a>
+      <a href="/docs/installation/" class="hover:text-foreground">Docs</a>
+      <a href={GITHUB} class="hover:text-foreground">GitHub</a>
+      <a href="https://deployvelocity.com/cms" class="hover:text-foreground">Velocity CMS</a>
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "npm-copy-button",
+  "type": "registry:ui",
+  "title": "NpmCopyButton",
+  "description": "Button that shows a shell command and copies it to the clipboard, with \"copied\" feedback.",
+  "categories": [
+    "marketing"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro",
+      "content": "---\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Props {\n  /** The npm command to copy */\n  command?: string;\n  /** Text shown after copying */\n  copiedText?: string;\n  /** Button size */\n  size?: 'sm' | 'md' | 'lg';\n  /** Additional CSS classes */\n  class?: string;\n}\n\nconst {\n  command = 'npm create velocity-astro@latest',\n  copiedText = 'Copied!',\n  size = 'lg',\n  class: className,\n} = Astro.props;\n\nconst sizes = {\n  sm: 'h-8 px-3 text-xs',\n  md: 'h-10 px-4 text-sm',\n  lg: 'h-12 px-5 text-base',\n};\n---\n\n<button\n  type=\"button\"\n  class={cn(\n    'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-all',\n    'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none',\n    'active:scale-[0.98]',\n    'bg-foreground text-background hover:bg-foreground/90',\n    sizes[size],\n    className\n  )}\n  data-npm-copy\n  data-command={command}\n  data-copied={copiedText}\n>\n  <Icon name=\"terminal\" size=\"md\" />\n  <span data-command-text>{command}</span>\n  <span data-copy-icon class=\"ml-1 text-secondary\">\n    <Icon name=\"copy\" size=\"sm\" />\n  </span>\n  <span data-check-icon class=\"ml-1 hidden text-success\">\n    <Icon name=\"check\" size=\"sm\" />\n  </span>\n</button>\n\n<script>\n  function initCopyButtons() {\n    document.querySelectorAll<HTMLButtonElement>('[data-npm-copy]').forEach((button) => {\n      if (button.dataset.initialized) return;\n      button.dataset.initialized = 'true';\n\n      const copyIcon = button.querySelector('[data-copy-icon]');\n      const checkIcon = button.querySelector('[data-check-icon]');\n      const commandText = button.querySelector('[data-command-text]');\n\n      if (!copyIcon || !checkIcon || !commandText) return;\n\n      const command = button.dataset.command || 'npm create velocity-astro@latest';\n      const copiedText = button.dataset.copied || 'Copied!';\n\n      button.addEventListener('click', async () => {\n        try {\n          await navigator.clipboard.writeText(command);\n\n          copyIcon.classList.add('hidden');\n          checkIcon.classList.remove('hidden');\n          commandText.textContent = copiedText;\n\n          setTimeout(() => {\n            copyIcon.classList.remove('hidden');\n            checkIcon.classList.add('hidden');\n            commandText.textContent = command;\n          }, 2000);\n        } catch {\n          // Clipboard API failed - user will need to copy manually\n        }\n      });\n    });\n  }\n\n  initCopyButtons();\n  document.addEventListener('astro:page-load', initCopyButtons);\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/marketing/NpmCopyButton/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/marketing/NpmCopyButton/index.ts",
+      "content": "export { default } from './NpmCopyButton.astro';\n"
+    }
+  ],
+  "docs": "---\nimport NpmCopyButton from '@/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro';\n---\n\n<NpmCopyButton command=\"npm create velocity-astro@latest\" size=\"md\" />",
+  "meta": {
+    "group": "marketing",
+    "react": false,
+    "props": [
+      {
+        "name": "command",
+        "type": "string",
+        "required": false,
+        "doc": "The npm command to copy",
+        "default": "'npm create velocity-astro@latest'"
+      },
+      {
+        "name": "copiedText",
+        "type": "string",
+        "required": false,
+        "doc": "Text shown after copying",
+        "default": "'Copied!'"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "doc": "Button size",
+        "default": "'lg'"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": "Additional CSS classes"
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use CodeBlock for multi-line code."
+    ]
+  }
+}

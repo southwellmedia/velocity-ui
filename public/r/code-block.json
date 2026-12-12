@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block",
+  "type": "registry:ui",
+  "title": "CodeBlock",
+  "description": "Static code display with a window header, optional filename, line numbers and a copy button.",
+  "categories": [
+    "content"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/content/CodeBlock/CodeBlock.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/content/CodeBlock/CodeBlock.astro",
+      "content": "---\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Icon from '../../primitives/Icon/Icon.astro';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\n\ninterface Props {\n  code: string;\n  filename?: string;\n  showLineNumbers?: boolean;\n  class?: string;\n}\n\nconst {\n  code,\n  filename,\n  showLineNumbers = true,\n  class: className,\n} = Astro.props;\nconst t = useTranslations(getLocale(Astro));\n\nconst lines = code.trim().split('\\n');\nconst codeId = `code-${Math.random().toString(36).slice(2, 9)}`;\n---\n\n<div class={cn(\n  \"group relative w-full overflow-hidden rounded-md border border-border bg-background-secondary shadow-sm font-mono text-sm\",\n  className\n)}>\n  <!-- Header -->\n  <div class=\"flex items-center justify-between border-b border-border bg-card px-4 py-2.5\">\n    <div class=\"flex items-center gap-3\">\n      <div class=\"flex gap-1.5\">\n        <div class=\"h-2.5 w-2.5 rounded-full bg-gray-300 dark:bg-gray-600\"></div>\n        <div class=\"h-2.5 w-2.5 rounded-full bg-gray-300 dark:bg-gray-600\"></div>\n        <div class=\"h-2.5 w-2.5 rounded-full bg-gray-300 dark:bg-gray-600\"></div>\n      </div>\n      {filename && (\n        <span class=\"text-xs font-medium text-foreground-muted font-sans\">{filename}</span>\n      )}\n    </div>\n    <button\n      type=\"button\"\n      class=\"copy-button flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-medium text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none\"\n      data-code-id={codeId}\n      aria-label={t('a11y.copyCode')}\n      data-copy-label={t('a11y.copy')}\n      data-copied-label={t('a11y.copied')}\n    >\n      <Icon name=\"copy\" size=\"xs\" class=\"copy-icon\" />\n      <Icon name=\"check\" size=\"xs\" class=\"check-icon hidden text-success\" />\n      <span class=\"copy-text\">{t('a11y.copy')}</span>\n    </button>\n  </div>\n\n  <!-- Code Area -->\n  <div class=\"overflow-x-auto p-4 bg-card\" tabindex=\"0\">\n    {/* One line per row and nothing between the tags: inside <pre> every space shows, whatever compressHTML says. */}\n    <pre id={codeId} class=\"flex flex-col leading-6\">{lines.map((line, i) => (\n      <div class=\"table-row\">{showLineNumbers && <span class=\"table-cell select-none pr-4 text-right text-xs text-foreground-subtle w-8\">{i + 1}</span>}<span class=\"table-cell whitespace-pre text-foreground-secondary\">{line || ' '}</span></div>\n    ))}</pre>\n  </div>\n</div>\n\n<script>\n  function initCodeBlocks() {\n    document.querySelectorAll<HTMLButtonElement>('.copy-button').forEach((button) => {\n      button.addEventListener('click', async () => {\n        const codeId = button.dataset.codeId;\n        if (!codeId) return;\n\n        const codeEl = document.getElementById(codeId);\n        if (!codeEl) return;\n\n        const code = codeEl.textContent || '';\n\n        try {\n          await navigator.clipboard.writeText(code);\n\n          const copyIcon = button.querySelector('.copy-icon');\n          const checkIcon = button.querySelector('.check-icon');\n          const copyText = button.querySelector('.copy-text');\n\n          if (copyIcon && checkIcon && copyText) {\n            copyIcon.classList.add('hidden');\n            checkIcon.classList.remove('hidden');\n            copyText.textContent = button.getAttribute('data-copied-label') ?? '';\n\n            setTimeout(() => {\n              copyIcon.classList.remove('hidden');\n              checkIcon.classList.add('hidden');\n              copyText.textContent = button.getAttribute('data-copy-label') ?? '';\n            }, 2000);\n          }\n        } catch {\n          // Clipboard API failed - user will need to copy manually\n        }\n      });\n    });\n  }\n\n  // Initialize on page load\n  initCodeBlocks();\n\n  // Re-initialize on view transitions (Astro)\n  document.addEventListener('astro:page-load', initCodeBlocks);\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/content/CodeBlock/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/content/CodeBlock/index.ts",
+      "content": "export { default } from './CodeBlock.astro';\n"
+    }
+  ],
+  "docs": "---\nimport CodeBlock from '@/components/ui/content/CodeBlock/CodeBlock.astro';\n---\n\n<CodeBlock filename=\"astro.config.mjs\" code={`export default defineConfig({\\n  site: 'https://example.com',\\n});`} />",
+  "meta": {
+    "group": "content",
+    "react": false,
+    "props": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "filename",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "showLineNumbers",
+        "type": "boolean",
+        "required": false,
+        "doc": "",
+        "default": "true"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "In Markdown/MDX content, use fenced code blocks; CodeBlock is for code shown in .astro pages."
+    ]
+  }
+}

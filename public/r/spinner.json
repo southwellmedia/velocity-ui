@@ -1,0 +1,58 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "A loading spinner that inherits the text colour, with a screen-reader label; stops with reduced motion.",
+  "categories": [
+    "feedback"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/feedback/Spinner/Spinner.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/feedback/Spinner/Spinner.astro",
+      "content": "---\n/**\n * A loading spinner with a screen-reader label (\"Loading\" by default).\n * It inherits the text colour; with reduced motion it stops spinning.\n */\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Props {\n  size?: 'sm' | 'md' | 'lg';\n  /** What's loading, for screen readers */\n  label?: string;\n  class?: string;\n}\n\nconst { size = 'md', label, class: className } = Astro.props;\nconst t = useTranslations(getLocale(Astro));\nconst sizes = { sm: 'size-4', md: 'size-6', lg: 'size-8' };\n---\n\n<span role=\"status\" class={cn('inline-flex items-center', className)}>\n  <svg\n    class={cn(sizes[size], 'animate-spin motion-reduce:animate-none')}\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    aria-hidden=\"true\"\n  >\n    <circle cx=\"12\" cy=\"12\" r=\"9\" stroke=\"currentColor\" stroke-width=\"2.5\" opacity=\"0.25\"></circle>\n    <path d=\"M21 12a9 9 0 0 0-9-9\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path>\n  </svg>\n  <span class=\"sr-only\">{label ?? t('a11y.loading')}</span>\n</span>\n"
+    },
+    {
+      "path": "src/components/ui/feedback/Spinner/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/feedback/Spinner/index.ts",
+      "content": "export { default } from './Spinner.astro';\n"
+    }
+  ],
+  "docs": "---\nimport Spinner from '@/components/ui/feedback/Spinner/Spinner.astro';\n---\n\n<Spinner size=\"sm\" label=\"Loading results\" />",
+  "meta": {
+    "group": "feedback",
+    "react": false,
+    "props": [
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "doc": "What's loading, for screen readers"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Spinner for a loading state outside a button; Button has its own loading prop."
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "team",
+  "type": "registry:ui",
+  "title": "Team",
+  "description": "People in a grid: portrait (MediaSlot or placeholder), name, role, an optional line and icon links.",
+  "categories": [
+    "sections"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/band.json",
+    "https://ui.deployvelocity.com/r/media-slot.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/Team.astro",
+      "type": "registry:component",
+      "target": "src/components/blocks/Team.astro",
+      "content": "---\n/**\n * The people behind the site: a portrait, name, role, an optional line and\n * links (email, LinkedIn, a profile page). `photo` names a file in\n * src/assets/photos/ (MediaSlot); `image` takes an imported image or an\n * address. With no picture for anyone, each person is a card with their\n * initials, so a team page looks finished before its photos exist.\n */\nimport type { ImageMetadata } from 'astro';\nimport { Image } from 'astro:assets';\nimport MediaSlot from '@/components/patterns/MediaSlot.astro';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Band from './Band.astro';\nimport type { BandTone } from './band.variants';\n\ninterface Person {\n  name: string;\n  role: string;\n  bio?: string;\n  /** Photo file name in src/assets/photos/, without the extension */\n  photo?: string;\n  /** An imported image or an address, where the photo isn't in src/assets/photos/ */\n  image?: ImageMetadata | string;\n  links?: { label: string; href: string; /** A Lucide icon name */ icon: string }[];\n}\n\ninterface Props {\n  people: Person[];\n  /** Portraits per row from lg up */\n  columns?: 3 | 4;\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  id?: string;\n  class?: string;\n}\n\nconst { people, columns = 3, eyebrow, title, lead, tone = 'default', id, class: className } = Astro.props;\nconst portraits = people.some((person) => person.photo || person.image);\nconst initials = (name: string) =>\n  name\n    .split(/\\s+/)\n    .filter(Boolean)\n    .slice(0, 2)\n    .map((part) => part[0]?.toUpperCase())\n    .join('');\nconst linkClass =\n  'text-foreground-muted hover:text-foreground hover:bg-secondary focus-visible:ring-ring grid size-9 place-items-center rounded-md focus-visible:ring-2 focus-visible:outline-none';\n---\n\n<Band id={id} eyebrow={eyebrow} title={title} lead={lead} tone={tone} class={className}>\n  <ul class={cn('grid gap-6 sm:grid-cols-2', columns === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3', portraits && 'gap-y-10')}>\n    {\n      people.map((person) => (\n        <li class={cn('flex min-w-0 flex-col', portraits ? 'gap-4' : 'border-border bg-card gap-5 rounded-[var(--theme-radius-xl)] border p-6')}>\n          {portraits ? (\n            typeof person.image === 'string' ? (\n              <img src={person.image} alt={person.name} loading=\"lazy\" decoding=\"async\" class=\"aspect-[4/5] w-full rounded-[var(--theme-radius-xl)] object-cover\" />\n            ) : person.image ? (\n              <Image src={person.image} alt={person.name} widths={[400, 800]} sizes=\"(min-width: 1024px) 33vw, 100vw\" class=\"aspect-[4/5] w-full rounded-[var(--theme-radius-xl)] object-cover\" />\n            ) : (\n              <MediaSlot photo={person.photo} alt={person.name} label={person.name} ratio=\"4/5\" icon=\"user\" class=\"rounded-[var(--theme-radius-xl)]\" />\n            )\n          ) : (\n            <span class=\"bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200 font-display grid size-14 place-items-center rounded-full text-lg font-semibold\" aria-hidden=\"true\">\n              {initials(person.name)}\n            </span>\n          )}\n          <div class=\"flex-1\">\n            <h3 class=\"font-display text-foreground m-0 text-lg font-semibold tracking-tight\">{person.name}</h3>\n            <p class=\"text-foreground-muted m-0 mt-0.5 text-sm\">{person.role}</p>\n            {person.bio && <p class=\"text-foreground-secondary mt-3 mb-0 text-sm leading-relaxed\">{person.bio}</p>}\n          </div>\n          {person.links && person.links.length > 0 && (\n            <ul class={cn('flex gap-1', !portraits && 'border-border -mx-2 -mb-2 border-t pt-3')}>\n              {person.links.map((link) => (\n                <li>\n                  <a href={link.href} class={linkClass} aria-label={`${link.label}: ${person.name}`}>\n                    <Icon name={link.icon} size=\"sm\" />\n                  </a>\n                </li>\n              ))}\n            </ul>\n          )}\n        </li>\n      ))\n    }\n  </ul>\n</Band>\n"
+    }
+  ],
+  "docs": "---\nimport Team from '@/components/blocks/Team.astro';\n---\n\n<Team\n  eyebrow=\"Our people\"\n  title=\"The team behind the work\"\n  people={[\n    { name: 'Ana Ruiz', role: 'Founder and lead developer', bio: 'Twelve years of building fast sites for clinics, studios and shops.', links: [{ label: 'Email', href: 'mailto:ana@example.com', icon: 'mail' }, { label: 'Website', href: 'https://example.com', icon: 'globe' }] },\n    { name: 'Sam Lee', role: 'Design director', bio: 'Turns a brand into a system: type, colour and every state in between.', links: [{ label: 'Email', href: 'mailto:sam@example.com', icon: 'mail' }] },\n    { name: 'Priya Natarajan', role: 'Content strategist', bio: 'Writes the pages people actually read, in three languages.', links: [{ label: 'Email', href: 'mailto:priya@example.com', icon: 'mail' }] },\n  ]}\n/>",
+  "meta": {
+    "group": "sections",
+    "react": false,
+    "props": [
+      {
+        "name": "people",
+        "type": "Person[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "columns",
+        "type": "3 | 4",
+        "required": false,
+        "doc": "Portraits per row from lg up",
+        "default": "3"
+      },
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "lead",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "tone",
+        "type": "BandTone",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [
+      "interface Person {\n  name: string;\n  role: string;\n  bio?: string;\n  /** Photo file name in src/assets/photos/, without the extension */\n  photo?: string;\n  /** An imported image or an address, where the photo isn't in src/assets/photos/ */\n  image?: ImageMetadata | string;\n  links?: { label: string; href: string; /** A Lucide icon name */ icon: string }[];\n}"
+    ],
+    "tips": [
+      "Use Team for staff, providers or speakers instead of hand-built profile cards."
+    ]
+  }
+}

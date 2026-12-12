@@ -1,0 +1,42 @@
+---
+/** Every page of the site: the head, the fonts, the theme and the styles. */
+import '@/styles/site.css';
+import { Font } from 'astro:assets';
+import themeScript from '@/lib/site/theme-script.js?raw';
+import { plainText } from '@/lib/site/docs';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+
+const { title, description, noindex = false, bodyClass } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const words = plainText(description);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={words} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={words} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Velocity UI" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-geist-mono" />
+    <script is:inline set:html={themeScript} />
+  </head>
+  <body class:list={['min-h-screen bg-background text-sm text-foreground', bodyClass]}>
+    <slot />
+  </body>
+</html>

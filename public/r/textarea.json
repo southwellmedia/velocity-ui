@@ -1,0 +1,91 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "Multi-line text field with built-in label, hint and error message; grows with its content where supported (autoResize).",
+  "categories": [
+    "form"
+  ],
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form/Textarea/Textarea.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Textarea/Textarea.astro",
+      "content": "---\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { generateId } from '@/lib/velocity-ui/utils';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport { fieldMessages } from '@/lib/velocity-ui/field-errors';\nimport Icon from '../../primitives/Icon/Icon.astro';\nimport { textareaVariants } from './textarea.variants';\n\ninterface Props extends HTMLAttributes<'textarea'> {\n  label?: string;\n  error?: string;\n  hint?: string;\n  size?: 'sm' | 'md' | 'lg';\n  rows?: number;\n  /** Grow with its content (CSS field-sizing) where supported. Defaults to true. */\n  autoResize?: boolean;\n}\n\nconst {\n  label,\n  error,\n  hint,\n  size = 'md',\n  rows = 4,\n  autoResize = true,\n  class: className,\n  id,\n  ...attrs\n} = Astro.props;\n\nconst t = useTranslations(getLocale(Astro));\nconst textareaId = id || generateId('textarea');\n// The caller's aria-describedby (external help text) is kept alongside our own\n// hint or error, and field-errors.ts only ever adds or removes its error id.\nconst { 'aria-describedby': callerDescribedBy, ...fieldAttrs } = attrs;\nconst describedBy =\n  [error ? `${textareaId}-error` : hint ? `${textareaId}-hint` : undefined, callerDescribedBy].filter(Boolean).join(' ') || undefined;\n\nconst textareaStyles = cn(\n  textareaVariants({ size }),\n  error && 'border-destructive focus-visible:ring-destructive',\n  'user-invalid:border-destructive user-invalid:focus-visible:ring-destructive',\n  // field-sizing: content lets it grow with the text; rows still sets the starting height.\n  autoResize && '[field-sizing:content] max-h-[60vh]'\n);\n---\n\n<div class={cn('space-y-1.5', className)}>\n  {\n    label && (\n      <label for={textareaId} class=\"text-sm font-medium leading-none\">\n        {label}\n      </label>\n    )\n  }\n\n  <textarea\n    id={textareaId}\n    class={textareaStyles}\n    rows={rows}\n    style={autoResize ? `min-height: calc(${rows}lh + 1.5rem)` : undefined}\n    aria-invalid={error ? 'true' : undefined}\n    aria-describedby={describedBy}\n    data-error-id={!error ? `${textareaId}-client-error` : undefined}\n    {...fieldAttrs}\n  />\n\n  {\n    error && (\n      <p id={`${textareaId}-error`} class=\"text-sm text-destructive\">\n        {error}\n      </p>\n    )\n  }\n\n  {\n    !error && (\n      <p id={`${textareaId}-client-error`} class=\"text-destructive flex items-start gap-1.5 text-left text-sm\" data-field-error data-messages={fieldMessages(t)} hidden>\n        <Icon name=\"circle-alert\" size=\"sm\" class=\"mt-0.5 shrink-0\" />\n        <span class=\"sr-only\">{t('a11y.error')}: </span>\n        <span data-field-error-text></span>\n      </p>\n    )\n  }\n\n  {\n    hint && !error && (\n      <p id={`${textareaId}-hint`} class=\"text-sm text-muted-foreground\">\n        {hint}\n      </p>\n    )\n  }\n</div>\n\n<script>\n  import { initFieldErrors } from '@/lib/velocity-ui/field-errors';\n\n  initFieldErrors();\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/form/Textarea/Textarea.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Textarea/Textarea.tsx",
+      "content": "import { type TextareaHTMLAttributes, type Ref, useId } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { textareaVariants } from './textarea.variants';\n\ntype TextareaSize = 'sm' | 'md' | 'lg';\n\ninterface TextareaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'ref'> {\n  ref?: Ref<HTMLTextAreaElement>;\n  label?: string;\n  error?: string;\n  hint?: string;\n  size?: TextareaSize;\n}\n\nexport function Textarea({ ref, label, error, hint, size = 'md', className, id, rows = 4, ...props }: TextareaProps) {\n  const generatedId = useId();\n  const textareaId = id || generatedId;\n\n  const textareaStyles = cn(\n    textareaVariants({ size }),\n    error && 'border-destructive focus-visible:ring-destructive'\n  );\n\n  return (\n    <div className={cn('space-y-1.5', className)}>\n      {label && (\n        <label htmlFor={textareaId} className=\"text-sm font-medium leading-none\">\n          {label}\n        </label>\n      )}\n\n      <textarea\n        ref={ref}\n        id={textareaId}\n        className={textareaStyles}\n        rows={rows}\n        aria-invalid={error ? 'true' : undefined}\n        aria-describedby={error ? `${textareaId}-error` : hint ? `${textareaId}-hint` : undefined}\n        {...props}\n      />\n\n      {error && (\n        <p id={`${textareaId}-error`} className=\"text-sm text-destructive\">\n          {error}\n        </p>\n      )}\n\n      {hint && !error && (\n        <p id={`${textareaId}-hint`} className=\"text-sm text-muted-foreground\">\n          {hint}\n        </p>\n      )}\n    </div>\n  );\n}\n\nexport default Textarea;\n"
+    },
+    {
+      "path": "src/components/ui/form/Textarea/textarea.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Textarea/textarea.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const textareaVariants = cva(\n  [\n    'w-full rounded-lg border bg-background resize-y min-h-[80px]',\n    'transition-colors duration-(--transition-fast)',\n    'placeholder:text-muted-foreground',\n    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',\n    'disabled:cursor-not-allowed disabled:opacity-50',\n    'border-border',\n  ],\n  {\n    variants: {\n      size: {\n        sm: 'px-3 py-2 text-sm',\n        md: 'px-4 py-3 text-sm',\n        lg: 'px-4 py-3 text-base',\n      },\n    },\n    defaultVariants: {\n      size: 'md',\n    },\n  }\n);\n\nexport type TextareaVariants = VariantProps<typeof textareaVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/form/Textarea/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Textarea/index.ts",
+      "content": "export { default } from './Textarea.astro';\nexport { Textarea } from './Textarea';\nexport { textareaVariants, type TextareaVariants } from './textarea.variants';\n"
+    }
+  ],
+  "docs": "---\nimport Textarea from '@/components/ui/form/Textarea/Textarea.astro';\n---\n\n<Textarea\n  class=\"w-full max-w-sm\"\n  name=\"message\"\n  label=\"Message\"\n  rows={4}\n  placeholder=\"Tell us about your project\"\n  hint=\"A few lines is plenty. We reply within a day.\"\n/>",
+  "meta": {
+    "group": "form",
+    "react": true,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "required": false,
+        "doc": "",
+        "default": "4"
+      },
+      {
+        "name": "autoResize",
+        "type": "boolean",
+        "required": false,
+        "doc": "Grow with its content (CSS field-sizing) where supported. Defaults to true.",
+        "default": "true"
+      }
+    ],
+    "types": [],
+    "tips": []
+  }
+}

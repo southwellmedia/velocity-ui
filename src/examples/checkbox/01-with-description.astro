@@ -1,0 +1,9 @@
+---
+import Checkbox from '@/components/ui/form/Checkbox/Checkbox.astro';
+---
+
+<div class="flex w-full max-w-sm flex-col gap-4">
+  <Checkbox name="terms" label="Accept terms" description="You agree to our terms of service." />
+  <Checkbox name="news" label="Product news" checked />
+  <Checkbox name="beta" label="Beta features" disabled />
+</div>

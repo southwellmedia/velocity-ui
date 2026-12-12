@@ -1,0 +1,93 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "type": "registry:ui",
+  "title": "ToggleGroup",
+  "description": "A segmented control (one choice from a few, e.g. Monthly / Yearly) built from native radio inputs: works without JavaScript and submits with a form. An option can be disabled or carry its own attributes; inputAttrs go to every input.",
+  "categories": [
+    "form"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form/ToggleGroup/ToggleGroup.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/form/ToggleGroup/ToggleGroup.astro",
+      "content": "---\n/**\n * A segmented control: one choice from a few options, such as Monthly / Yearly\n * or Grid / List. Built from native radio inputs, so it works without\n * JavaScript, submits with a form and is keyboard accessible (arrow keys).\n * Listen for `change` on the inputs to react to a choice.\n *\n *   <ToggleGroup name=\"billing\" label=\"Billing period\" value=\"monthly\"\n *     options={[{ value: 'monthly', label: 'Monthly' }, { value: 'yearly', label: 'Yearly' }]} />\n */\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Option {\n  value: string;\n  label: string;\n  /** A Lucide icon name */\n  icon?: string;\n  /** Show only the icon; the label becomes its accessible name */\n  iconOnly?: boolean;\n  /** Show the option but don't let it be chosen */\n  disabled?: boolean;\n  /** Extra attributes for this option's input, such as data-* */\n  attrs?: Record<string, string | number | boolean | undefined>;\n}\n\ninterface Props {\n  name: string;\n  /** Names the group for screen readers */\n  label: string;\n  options: Option[];\n  /** The option selected to start */\n  value?: string;\n  size?: 'sm' | 'md';\n  /** Stretch to the container's width */\n  fullWidth?: boolean;\n  /** Extra attributes for every input, such as form or required */\n  inputAttrs?: Record<string, string | number | boolean | undefined>;\n  class?: string;\n}\n\nconst { name, label, options, value = options[0]?.value, size = 'md', fullWidth = false, inputAttrs, class: className } = Astro.props;\nconst item = cn(\n  'text-foreground-secondary inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[calc(var(--theme-radius-md)-2px)] font-medium transition-colors',\n  'hover:text-foreground peer-checked:bg-background peer-checked:text-foreground peer-checked:shadow-sm',\n  'peer-focus-visible:ring-ring peer-focus-visible:ring-2',\n  'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',\n  size === 'sm' ? 'h-7 px-2.5 text-xs' : 'h-9 px-3.5 text-sm',\n  fullWidth && 'w-full'\n);\n---\n\n<fieldset\n  class={cn(\n    'bg-secondary inline-flex gap-1 rounded-[var(--theme-radius-md)] p-1',\n    fullWidth && 'flex w-full',\n    className\n  )}\n>\n  <legend class=\"sr-only\">{label}</legend>\n  {\n    options.map((option) => (\n      <label class={cn('relative', fullWidth && 'flex-1')}>\n        <input type=\"radio\" name={name} value={option.value} checked={option.value === value} disabled={option.disabled} class=\"peer sr-only\" {...inputAttrs} {...option.attrs} />\n        <span class={item}>\n          {option.icon && <Icon name={option.icon} size=\"sm\" />}\n          {option.iconOnly ? <span class=\"sr-only\">{option.label}</span> : option.label}\n        </span>\n      </label>\n    ))\n  }\n</fieldset>\n"
+    },
+    {
+      "path": "src/components/ui/form/ToggleGroup/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/ToggleGroup/index.ts",
+      "content": "export { default } from './ToggleGroup.astro';\n"
+    }
+  ],
+  "docs": "---\nimport ToggleGroup from '@/components/ui/form/ToggleGroup/ToggleGroup.astro';\n---\n\n<ToggleGroup\n  name=\"billing\"\n  label=\"Billing period\"\n  value=\"monthly\"\n  options={[{ value: 'monthly', label: 'Monthly' }, { value: 'yearly', label: 'Yearly' }]}\n/>",
+  "meta": {
+    "group": "form",
+    "react": false,
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "doc": "Names the group for screen readers"
+      },
+      {
+        "name": "options",
+        "type": "Option[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "doc": "The option selected to start",
+        "default": "options[0]?.value"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "fullWidth",
+        "type": "boolean",
+        "required": false,
+        "doc": "Stretch to the container's width",
+        "default": "false"
+      },
+      {
+        "name": "inputAttrs",
+        "type": "Record<string, string | number | boolean | undefined>",
+        "required": false,
+        "doc": "Extra attributes for every input, such as form or required"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [
+      "interface Option {\n  value: string;\n  label: string;\n  /** A Lucide icon name */\n  icon?: string;\n  /** Show only the icon; the label becomes its accessible name */\n  iconOnly?: boolean;\n  /** Show the option but don't let it be chosen */\n  disabled?: boolean;\n  /** Extra attributes for this option's input, such as data-* */\n  attrs?: Record<string, string | number | boolean | undefined>;\n}"
+    ],
+    "tips": [
+      "Use ToggleGroup for a short set of mutually exclusive options instead of hand-built segmented buttons; use Tabs when each option shows different content."
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+---
+// Made by scripts/sync.mjs from the registry example of "alert-dialog". Don't edit: write src/previews/custom/alert-dialog.astro instead.
+import AlertDialog from '@/components/ui/overlay/AlertDialog/AlertDialog.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+---
+
+<Button variant="destructive" data-dialog-open="delete-site">Delete site</Button>
+<AlertDialog id="delete-site" title="Delete this site?" description="Its pages and images are removed for good."
+  confirmLabel="Delete site" cancelLabel="Keep it" />

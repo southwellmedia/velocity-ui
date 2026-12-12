@@ -1,0 +1,94 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:ui",
+  "title": "Select",
+  "description": "Native <select> built from an options array, with label, placeholder, hint and error.",
+  "categories": [
+    "form"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form/Select/Select.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Select/Select.astro",
+      "content": "---\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { generateId } from '@/lib/velocity-ui/utils';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport { fieldMessages } from '@/lib/velocity-ui/field-errors';\nimport Icon from '../../primitives/Icon/Icon.astro';\nimport { selectVariants } from './select.variants';\n\ninterface Option {\n  value: string;\n  label: string;\n  disabled?: boolean;\n}\n\ninterface Props extends HTMLAttributes<'select'> {\n  label?: string;\n  error?: string;\n  hint?: string;\n  size?: 'sm' | 'md' | 'lg';\n  options: Option[];\n  placeholder?: string;\n}\n\nconst {\n  label,\n  error,\n  hint,\n  size = 'md',\n  options,\n  placeholder,\n  class: className,\n  id,\n  ...attrs\n} = Astro.props;\n\nconst t = useTranslations(getLocale(Astro));\nconst selectId = id || generateId('select');\n// The caller's aria-describedby (external help text) is kept alongside our own\n// hint or error, and field-errors.ts only ever adds or removes its error id.\nconst { 'aria-describedby': callerDescribedBy, ...fieldAttrs } = attrs;\nconst describedBy =\n  [error ? `${selectId}-error` : hint ? `${selectId}-hint` : undefined, callerDescribedBy].filter(Boolean).join(' ') || undefined;\n\nconst selectStyles = cn(\n  selectVariants({ size }),\n  error && 'border-destructive focus-visible:ring-destructive',\n  'user-invalid:border-destructive user-invalid:focus-visible:ring-destructive'\n);\n---\n\n<div class={cn('space-y-1.5', className)}>\n  {\n    label && (\n      <label for={selectId} class=\"text-sm font-medium leading-none\">\n        {label}\n      </label>\n    )\n  }\n\n  <div class=\"relative\">\n    <select\n      id={selectId}\n      class={selectStyles}\n      aria-invalid={error ? 'true' : undefined}\n      aria-describedby={describedBy}\n      data-error-id={!error ? `${selectId}-client-error` : undefined}\n      {...fieldAttrs}\n    >\n      {placeholder && <option value=\"\" disabled selected>{placeholder}</option>}\n      {options.map((option) => (\n        <option value={option.value} disabled={option.disabled}>\n          {option.label}\n        </option>\n      ))}\n    </select>\n\n    <div class=\"pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3\">\n      <Icon name=\"chevron-down\" size=\"sm\" class=\"text-muted-foreground\" />\n    </div>\n  </div>\n\n  {\n    error && (\n      <p id={`${selectId}-error`} class=\"text-sm text-destructive\">\n        {error}\n      </p>\n    )\n  }\n\n  {\n    !error && (\n      <p id={`${selectId}-client-error`} class=\"text-destructive flex items-start gap-1.5 text-left text-sm\" data-field-error data-messages={fieldMessages(t)} hidden>\n        <Icon name=\"circle-alert\" size=\"sm\" class=\"mt-0.5 shrink-0\" />\n        <span class=\"sr-only\">{t('a11y.error')}: </span>\n        <span data-field-error-text></span>\n      </p>\n    )\n  }\n\n  {\n    hint && !error && (\n      <p id={`${selectId}-hint`} class=\"text-sm text-muted-foreground\">\n        {hint}\n      </p>\n    )\n  }\n</div>\n\n<script>\n  import { initFieldErrors } from '@/lib/velocity-ui/field-errors';\n\n  initFieldErrors();\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/form/Select/Select.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Select/Select.tsx",
+      "content": "import { type SelectHTMLAttributes, type Ref, useId } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { ChevronDown } from 'lucide-react';\nimport { selectVariants } from './select.variants';\n\ntype SelectSize = 'sm' | 'md' | 'lg';\n\ninterface Option {\n  value: string;\n  label: string;\n  disabled?: boolean;\n}\n\ninterface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'ref' | 'size'> {\n  ref?: Ref<HTMLSelectElement>;\n  label?: string;\n  error?: string;\n  hint?: string;\n  size?: SelectSize;\n  options: Option[];\n  placeholder?: string;\n}\n\nexport function Select({ ref, label, error, hint, size = 'md', options, placeholder, className, id, ...props }: SelectProps) {\n  const generatedId = useId();\n  const selectId = id || generatedId;\n\n  const selectStyles = cn(\n    selectVariants({ size }),\n    error && 'border-destructive focus-visible:ring-destructive'\n  );\n\n  return (\n    <div className={cn('space-y-1.5', className)}>\n      {label && (\n        <label htmlFor={selectId} className=\"text-sm font-medium leading-none\">\n          {label}\n        </label>\n      )}\n\n      <div className=\"relative\">\n        <select\n          ref={ref}\n          id={selectId}\n          className={selectStyles}\n          aria-invalid={error ? 'true' : undefined}\n          aria-describedby={error ? `${selectId}-error` : hint ? `${selectId}-hint` : undefined}\n          {...props}\n        >\n          {placeholder && (\n            <option value=\"\" disabled>\n              {placeholder}\n            </option>\n          )}\n          {options.map((option) => (\n            <option key={option.value} value={option.value} disabled={option.disabled}>\n              {option.label}\n            </option>\n          ))}\n        </select>\n\n        <div className=\"pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3\">\n          <ChevronDown className=\"h-4 w-4 text-muted-foreground\" aria-hidden=\"true\" />\n        </div>\n      </div>\n\n      {error && (\n        <p id={`${selectId}-error`} className=\"text-sm text-destructive\">\n          {error}\n        </p>\n      )}\n\n      {hint && !error && (\n        <p id={`${selectId}-hint`} className=\"text-sm text-muted-foreground\">\n          {hint}\n        </p>\n      )}\n    </div>\n  );\n}\n\nexport default Select;\n"
+    },
+    {
+      "path": "src/components/ui/form/Select/select.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Select/select.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const selectVariants = cva(\n  [\n    'w-full rounded-lg border bg-background appearance-none cursor-pointer',\n    'transition-colors duration-(--transition-fast)',\n    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',\n    'disabled:cursor-not-allowed disabled:opacity-50',\n    'border-border',\n  ],\n  {\n    variants: {\n      size: {\n        sm: 'h-8 pl-3 pr-9 text-sm',\n        md: 'h-10 pl-4 pr-10 text-sm',\n        lg: 'h-12 pl-4 pr-11 text-base',\n      },\n    },\n    defaultVariants: {\n      size: 'md',\n    },\n  }\n);\n\nexport type SelectVariants = VariantProps<typeof selectVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/form/Select/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Select/index.ts",
+      "content": "export { default } from './Select.astro';\nexport { Select } from './Select';\nexport { selectVariants, type SelectVariants } from './select.variants';\n"
+    }
+  ],
+  "docs": "---\nimport Select from '@/components/ui/form/Select/Select.astro';\n---\n\n<Select\n  class=\"w-full max-w-xs\"\n  name=\"plan\"\n  label=\"Plan\"\n  placeholder=\"Choose a plan\"\n  hint=\"You can change plans at any time.\"\n  options={[\n    { value: 'starter', label: 'Starter, free' },\n    { value: 'pro', label: 'Pro, $29 a month' },\n    { value: 'team', label: 'Team, $79 a month' },\n  ]}\n/>",
+  "meta": {
+    "group": "form",
+    "react": true,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "options",
+        "type": "Option[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [
+      "interface Option {\n  value: string;\n  label: string;\n  disabled?: boolean;\n}"
+    ],
+    "tips": [
+      "Use Dropdown for a menu of actions or links; Select is for choosing a form value."
+    ]
+  }
+}

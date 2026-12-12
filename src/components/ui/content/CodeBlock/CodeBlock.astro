@@ -1,0 +1,106 @@
+---
+import { cn } from '@/lib/velocity-ui/cn';
+import Icon from '../../primitives/Icon/Icon.astro';
+import { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';
+
+interface Props {
+  code: string;
+  filename?: string;
+  showLineNumbers?: boolean;
+  class?: string;
+}
+
+const {
+  code,
+  filename,
+  showLineNumbers = true,
+  class: className,
+} = Astro.props;
+const t = useTranslations(getLocale(Astro));
+
+const lines = code.trim().split('\n');
+const codeId = `code-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<div class={cn(
+  "group relative w-full overflow-hidden rounded-md border border-border bg-background-secondary shadow-sm font-mono text-sm",
+  className
+)}>
+  <!-- Header -->
+  <div class="flex items-center justify-between border-b border-border bg-card px-4 py-2.5">
+    <div class="flex items-center gap-3">
+      <div class="flex gap-1.5">
+        <div class="h-2.5 w-2.5 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+        <div class="h-2.5 w-2.5 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+        <div class="h-2.5 w-2.5 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+      </div>
+      {filename && (
+        <span class="text-xs font-medium text-foreground-muted font-sans">{filename}</span>
+      )}
+    </div>
+    <button
+      type="button"
+      class="copy-button flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-medium text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none"
+      data-code-id={codeId}
+      aria-label={t('a11y.copyCode')}
+      data-copy-label={t('a11y.copy')}
+      data-copied-label={t('a11y.copied')}
+    >
+      <Icon name="copy" size="xs" class="copy-icon" />
+      <Icon name="check" size="xs" class="check-icon hidden text-success" />
+      <span class="copy-text">{t('a11y.copy')}</span>
+    </button>
+  </div>
+
+  <!-- Code Area -->
+  <div class="overflow-x-auto p-4 bg-card" tabindex="0">
+    {/* One line per row and nothing between the tags: inside <pre> every space shows, whatever compressHTML says. */}
+    <pre id={codeId} class="flex flex-col leading-6">{lines.map((line, i) => (
+      <div class="table-row">{showLineNumbers && <span class="table-cell select-none pr-4 text-right text-xs text-foreground-subtle w-8">{i + 1}</span>}<span class="table-cell whitespace-pre text-foreground-secondary">{line || ' '}</span></div>
+    ))}</pre>
+  </div>
+</div>
+
+<script>
+  function initCodeBlocks() {
+    document.querySelectorAll<HTMLButtonElement>('.copy-button').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const codeId = button.dataset.codeId;
+        if (!codeId) return;
+
+        const codeEl = document.getElementById(codeId);
+        if (!codeEl) return;
+
+        const code = codeEl.textContent || '';
+
+        try {
+          await navigator.clipboard.writeText(code);
+
+          const copyIcon = button.querySelector('.copy-icon');
+          const checkIcon = button.querySelector('.check-icon');
+          const copyText = button.querySelector('.copy-text');
+
+          if (copyIcon && checkIcon && copyText) {
+            copyIcon.classList.add('hidden');
+            checkIcon.classList.remove('hidden');
+            copyText.textContent = button.getAttribute('data-copied-label') ?? '';
+
+            setTimeout(() => {
+              copyIcon.classList.remove('hidden');
+              checkIcon.classList.add('hidden');
+              copyText.textContent = button.getAttribute('data-copy-label') ?? '';
+            }, 2000);
+          }
+        } catch {
+          // Clipboard API failed - user will need to copy manually
+        }
+      });
+    });
+  }
+
+  // Initialize on page load
+  initCodeBlocks();
+
+  // Re-initialize on view transitions (Astro)
+  document.addEventListener('astro:page-load', initCodeBlocks);
+</script>

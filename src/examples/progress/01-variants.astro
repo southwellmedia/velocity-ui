@@ -1,0 +1,11 @@
+---
+import Progress from '@/components/ui/data-display/Progress/Progress.astro';
+---
+
+<div class="flex w-full max-w-sm flex-col gap-5">
+  <Progress value={40} aria-label="Default" />
+  <Progress value={55} variant="brand" aria-label="Brand" />
+  <Progress value={70} variant="success" aria-label="Success" />
+  <Progress value={85} variant="warning" aria-label="Warning" />
+  <Progress aria-label="Loading" />
+</div>

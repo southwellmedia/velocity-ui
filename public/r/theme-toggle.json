@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle",
+  "type": "registry:ui",
+  "title": "ThemeToggle",
+  "description": "Light/dark switch that follows the site default until pressed, remembers the choice in localStorage and keeps every open tab in step.",
+  "categories": [
+    "navigation"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/navigation/ThemeToggle/ThemeToggle.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/navigation/ThemeToggle/ThemeToggle.astro",
+      "content": "---\n/**\n * Switches the site between light and dark. Until a visitor presses it, the\n * site follows the default in site.config (often the system setting); pressing\n * it back to that default stops pinning a choice. The choice is kept in\n * localStorage and followed in every open tab.\n *\n *   <ThemeToggle />\n */\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport Icon from '../../primitives/Icon/Icon.astro';\n\ninterface Props {\n  class?: string;\n  /** An id for the button, such as one a test looks it up by. */\n  id?: string;\n}\n\nconst { class: className, id } = Astro.props;\nconst t = useTranslations(getLocale(Astro));\n---\n\n<button\n  type=\"button\"\n  class={cn(\n    'inline-flex items-center justify-center rounded-md p-2',\n    'text-muted-foreground hover:text-foreground hover:bg-secondary',\n    'transition-colors duration-(--transition-fast)',\n    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',\n    className\n  )}\n  aria-label={t('a11y.toggleTheme')}\n  id={id}\n  data-theme-toggle\n>\n  <!-- Sun in dark mode, moon in light mode -->\n  <Icon name=\"sun\" class=\"hidden dark:block\" />\n  <Icon name=\"moon\" class=\"block dark:hidden\" />\n</button>\n\n<script>\n  // Two states, per the site default: follow the default (nothing stored), or\n  // the opposite of it (stored literally). Toggling back to what the default\n  // would show removes the stored value instead of pinning it, so a visitor who\n  // undoes their change keeps following the system from then on.\n  const KEY = 'theme';\n  const root = document.documentElement;\n  const media = window.matchMedia('(prefers-color-scheme: dark)');\n\n  // Used when storage is blocked, so the choice still holds for this page.\n  let memory: string | null = null;\n  let storageWorks = true;\n\n  function read(): string | null {\n    if (!storageWorks) return memory;\n    try {\n      return localStorage.getItem(KEY);\n    } catch {\n      storageWorks = false;\n      return memory;\n    }\n  }\n\n  function write(value: string | null) {\n    memory = value;\n    try {\n      if (value) localStorage.setItem(KEY, value);\n      else localStorage.removeItem(KEY);\n    } catch {\n      storageWorks = false;\n    }\n  }\n\n  function defaultIsDark() {\n    const fallback = root.dataset.defaultTheme || 'system';\n    return fallback === 'dark' || (fallback === 'system' && media.matches);\n  }\n\n  function render() {\n    const stored = read();\n    const dark = stored === 'dark' || (stored !== 'light' && defaultIsDark());\n    root.classList.toggle('dark', dark);\n  }\n\n  function initThemeToggle() {\n    render();\n    if (root.dataset.themeToggleInit) return;\n    root.dataset.themeToggleInit = 'true';\n\n    document.addEventListener('click', (event) => {\n      if (!(event.target as Element).closest('[data-theme-toggle]')) return;\n      const targetDark = !root.classList.contains('dark');\n      write(targetDark === defaultIsDark() ? null : targetDark ? 'dark' : 'light');\n      render();\n    });\n\n    // Follow the OS live while nothing is stored, and keep other tabs in step.\n    media.addEventListener('change', render);\n    window.addEventListener('storage', (event) => {\n      if (event.key === KEY || event.key === null) render();\n    });\n  }\n\n  initThemeToggle();\n  document.addEventListener('astro:after-swap', initThemeToggle);\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/navigation/ThemeToggle/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/navigation/ThemeToggle/index.ts",
+      "content": "export { default } from './ThemeToggle.astro';\n"
+    },
+    {
+      "path": "src/components/layout/ThemeToggle.astro",
+      "type": "registry:component",
+      "target": "src/components/layout/ThemeToggle.astro",
+      "content": "---\n/**\n * Kept so existing imports keep working; the toggle is ui/navigation/ThemeToggle.\n * Keeps the id=\"theme-toggle\" this component always had: projects' own tests\n * (tests/e2e/i18n.spec.ts) find the toggle by it.\n */\nimport ThemeToggle from '@/components/ui/navigation/ThemeToggle/ThemeToggle.astro';\n\ninterface Props {\n  class?: string;\n  id?: string;\n}\n---\n\n<ThemeToggle id=\"theme-toggle\" {...Astro.props} />\n"
+    }
+  ],
+  "docs": "---\nimport ThemeToggle from '@/components/ui/navigation/ThemeToggle/ThemeToggle.astro';\n---\n\n<ThemeToggle />",
+  "meta": {
+    "group": "navigation",
+    "react": false,
+    "props": [
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "doc": "An id for the button, such as one a test looks it up by."
+      }
+    ],
+    "types": [],
+    "tips": []
+  }
+}

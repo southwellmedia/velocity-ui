@@ -1,0 +1,14 @@
+---
+// Made by scripts/sync.mjs from the registry example of "separator". Don't edit: write src/previews/custom/separator.astro instead.
+import Separator from '@/components/ui/layout/Separator/Separator.astro';
+---
+
+<div class="w-full max-w-xs">
+  <p class="text-foreground text-sm font-medium">Velocity UI</p>
+  <p class="text-foreground-muted text-sm">Components for Astro.</p>
+  <Separator class="my-4" />
+  <div class="text-foreground flex h-5 items-center gap-4 text-sm">
+    Docs <Separator orientation="vertical" /> Components <Separator orientation="vertical" /> Blog
+  </div>
+  <Separator label="or" class="my-4" />
+</div>

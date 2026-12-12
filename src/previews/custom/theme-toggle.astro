@@ -1,0 +1,13 @@
+---
+// Hand-written preview: the toggle where it lives, at the end of a site's header.
+import ThemeToggle from '@/components/ui/navigation/ThemeToggle/ThemeToggle.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+---
+
+<div class="flex w-full max-w-md items-center justify-between gap-4 rounded-xl border border-border bg-card px-4 py-2.5 shadow-sm">
+  <span class="text-sm font-semibold tracking-tight">Northline</span>
+  <div class="flex items-center gap-2">
+    <ThemeToggle />
+    <Button size="sm" variant="outline">Sign in</Button>
+  </div>
+</div>

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "Text input with built-in label, hint, error message and optional leading/trailing icons.",
+  "categories": [
+    "form"
+  ],
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form/Input/Input.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Input/Input.astro",
+      "content": "---\nimport type { HTMLAttributes } from 'astro/types';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { generateId } from '@/lib/velocity-ui/utils';\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport { fieldMessages } from '@/lib/velocity-ui/field-errors';\nimport { inputVariants, inputSizeConfig } from './input.variants';\n\ninterface Props extends HTMLAttributes<'input'> {\n  label?: string;\n  error?: string;\n  hint?: string;\n  size?: 'sm' | 'md' | 'lg';\n  /** Icon name to display at the start of the input */\n  leadingIcon?: string;\n  /** Icon name to display at the end of the input */\n  trailingIcon?: string;\n}\n\nconst { label, error, hint, size = 'md', leadingIcon, trailingIcon, class: className, id, ...attrs } = Astro.props;\n\nconst t = useTranslations(getLocale(Astro));\nconst inputId = id || generateId('input');\n// The caller's aria-describedby (external help text) is kept alongside our own\n// hint or error, and field-errors.ts only ever adds or removes its error id.\nconst { 'aria-describedby': callerDescribedBy, ...fieldAttrs } = attrs;\nconst describedBy =\n  [error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined, callerDescribedBy].filter(Boolean).join(' ') || undefined;\nconst config = inputSizeConfig[size];\n\nconst inputStyles = cn(\n  inputVariants({ size }),\n  error && 'border-destructive focus-visible:ring-destructive',\n  'user-invalid:border-destructive user-invalid:focus-visible:ring-destructive',\n  leadingIcon ? config.leadingPadding : config.baseLeftPadding,\n  trailingIcon ? config.trailingPadding : config.baseRightPadding\n);\n\nconst iconStyles = cn(\n  'absolute top-0 flex items-center justify-center h-full pointer-events-none',\n  'text-foreground-muted',\n  config.iconWrapper\n);\n\n// Dynamic icon import\nimport Icon from '../../primitives/Icon/Icon.astro';\n---\n\n<div class={cn('space-y-1.5', className)}>\n  {\n    label && (\n      <label for={inputId} class=\"text-sm font-medium leading-none\">\n        {label}\n      </label>\n    )\n  }\n\n  <div class=\"relative\">\n    {\n      leadingIcon && (\n        <div class={cn(iconStyles, 'left-0')}>\n          <Icon name={leadingIcon} size=\"sm\" />\n        </div>\n      )\n    }\n\n    <input\n      id={inputId}\n      class={inputStyles}\n      aria-invalid={error ? 'true' : undefined}\n      aria-describedby={describedBy}\n      data-error-id={!error ? `${inputId}-client-error` : undefined}\n      {...fieldAttrs}\n    />\n\n    {\n      trailingIcon && (\n        <div class={cn(iconStyles, 'right-0')}>\n          <Icon name={trailingIcon} size=\"sm\" />\n        </div>\n      )\n    }\n  </div>\n\n  {\n    error && (\n      <p id={`${inputId}-error`} class=\"text-sm text-destructive\">\n        {error}\n      </p>\n    )\n  }\n\n  {\n    !error && (\n      <p id={`${inputId}-client-error`} class=\"text-destructive flex items-start gap-1.5 text-left text-sm\" data-field-error data-messages={fieldMessages(t)} hidden>\n        <Icon name=\"circle-alert\" size=\"sm\" class=\"mt-0.5 shrink-0\" />\n        <span class=\"sr-only\">{t('a11y.error')}: </span>\n        <span data-field-error-text></span>\n      </p>\n    )\n  }\n\n  {\n    hint && !error && (\n      <p id={`${inputId}-hint`} class=\"text-sm text-muted-foreground\">\n        {hint}\n      </p>\n    )\n  }\n</div>\n\n<script>\n  import { initFieldErrors } from '@/lib/velocity-ui/field-errors';\n\n  initFieldErrors();\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/form/Input/Input.tsx",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Input/Input.tsx",
+      "content": "import { type InputHTMLAttributes, type Ref, type ReactNode, useId } from 'react';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport { inputVariants, inputSizeConfig } from './input.variants';\n\ntype InputSize = 'sm' | 'md' | 'lg';\n\ninterface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'ref' | 'size'> {\n  ref?: Ref<HTMLInputElement>;\n  label?: string;\n  error?: string;\n  hint?: string;\n  /** Icon to display at the start of the input */\n  leadingIcon?: ReactNode;\n  /** Icon to display at the end of the input */\n  trailingIcon?: ReactNode;\n  size?: InputSize;\n}\n\nexport function Input({ ref, label, error, hint, leadingIcon, trailingIcon, size = 'md', className, id, ...props }: InputProps) {\n  const generatedId = useId();\n  const inputId = id || generatedId;\n  const config = inputSizeConfig[size];\n\n  const inputStyles = cn(\n    inputVariants({ size }),\n    error && 'border-destructive focus-visible:ring-destructive',\n    leadingIcon ? config.leadingPadding : config.baseLeftPadding,\n    trailingIcon ? config.trailingPadding : config.baseRightPadding\n  );\n\n  const iconStyles = cn(\n    'absolute top-0 flex items-center justify-center h-full pointer-events-none',\n    'text-foreground-muted',\n    config.iconWrapper\n  );\n\n  return (\n    <div className={cn('space-y-1.5', className)}>\n      {label && (\n        <label htmlFor={inputId} className=\"text-sm font-medium leading-none\">\n          {label}\n        </label>\n      )}\n\n      <div className=\"relative\">\n        {leadingIcon && (\n          <div className={cn(iconStyles, 'left-0')}>\n            {leadingIcon}\n          </div>\n        )}\n\n        <input\n          ref={ref}\n          id={inputId}\n          className={inputStyles}\n          aria-invalid={error ? 'true' : undefined}\n          aria-describedby={error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined}\n          {...props}\n        />\n\n        {trailingIcon && (\n          <div className={cn(iconStyles, 'right-0')}>\n            {trailingIcon}\n          </div>\n        )}\n      </div>\n\n      {error && (\n        <p id={`${inputId}-error`} className=\"text-sm text-destructive\">\n          {error}\n        </p>\n      )}\n\n      {hint && !error && (\n        <p id={`${inputId}-hint`} className=\"text-sm text-muted-foreground\">\n          {hint}\n        </p>\n      )}\n    </div>\n  );\n}\n\nexport default Input;\n"
+    },
+    {
+      "path": "src/components/ui/form/Input/input.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Input/input.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const inputVariants = cva(\n  [\n    'w-full rounded-lg border',\n    'transition-colors duration-(--transition-fast)',\n    'focus-visible:outline-none focus-visible:ring-2',\n    'disabled:cursor-not-allowed disabled:opacity-50',\n    'bg-background border-border',\n    'placeholder:text-muted-foreground',\n    'focus-visible:ring-ring',\n  ],\n  {\n    variants: {\n      size: {\n        sm: 'h-8 text-sm',\n        md: 'h-10 text-sm',\n        lg: 'h-12 text-base',\n      },\n    },\n    defaultVariants: {\n      size: 'md',\n    },\n  }\n);\n\nexport const inputSizeConfig = {\n  sm: {\n    iconWrapper: 'w-8',\n    leadingPadding: 'pl-8',\n    trailingPadding: 'pr-8',\n    baseLeftPadding: 'pl-3',\n    baseRightPadding: 'pr-3',\n  },\n  md: {\n    iconWrapper: 'w-10',\n    leadingPadding: 'pl-10',\n    trailingPadding: 'pr-10',\n    baseLeftPadding: 'pl-4',\n    baseRightPadding: 'pr-4',\n  },\n  lg: {\n    iconWrapper: 'w-12',\n    leadingPadding: 'pl-12',\n    trailingPadding: 'pr-12',\n    baseLeftPadding: 'pl-4',\n    baseRightPadding: 'pr-4',\n  },\n} as const;\n\nexport type InputVariants = VariantProps<typeof inputVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/form/Input/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/form/Input/index.ts",
+      "content": "export { default } from './Input.astro';\nexport { Input } from './Input';\nexport { inputVariants, inputSizeConfig, type InputVariants } from './input.variants';\n"
+    }
+  ],
+  "docs": "---\nimport Input from '@/components/ui/form/Input/Input.astro';\n---\n\n<Input class=\"w-full max-w-xs\" name=\"email\" type=\"email\" label=\"Email\" placeholder=\"you@example.com\" hint=\"We never share it.\" leadingIcon=\"mail\" required />",
+  "meta": {
+    "group": "form",
+    "react": true,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "leadingIcon",
+        "type": "string",
+        "required": false,
+        "doc": "Icon name to display at the start of the input"
+      },
+      {
+        "name": "trailingIcon",
+        "type": "string",
+        "required": false,
+        "doc": "Icon name to display at the end of the input"
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Use Input with label/hint/error instead of wrapping it in FormField; it already wires ids and aria-describedby.",
+      "Use PasswordInput for passwords and SearchInput for search fields."
+    ]
+  }
+}

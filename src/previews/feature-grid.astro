@@ -1,0 +1,17 @@
+---
+// Made by scripts/sync.mjs from the registry example of "feature-grid". Don't edit: write src/previews/custom/feature-grid.astro instead.
+import FeatureGrid from '@/components/blocks/FeatureGrid.astro';
+---
+
+<FeatureGrid
+  eyebrow="Why Velocity"
+  title="Everything a site needs"
+  items={[
+    { icon: 'zap', title: 'Fast by default', body: 'Static HTML and no client router, so pages are ready before the click lands.' },
+    { icon: 'globe', title: 'Every language', body: 'Translated URLs, hreflang and labels in English, Spanish and French.' },
+    { icon: 'shield-check', title: 'Strict CSP', body: 'A hash-based script policy on every page, with no unsafe-inline.' },
+    { icon: 'accessibility', title: 'Accessible', body: 'Every page checked with axe in light and dark before it ships.' },
+    { icon: 'search', title: 'Search built in', body: 'A full-text index of the site, built at deploy time.' },
+    { icon: 'palette', title: 'Your brand', body: 'One file of design tokens sets colours, fonts and corners everywhere.' },
+  ]}
+/>

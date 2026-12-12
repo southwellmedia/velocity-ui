@@ -1,0 +1,80 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "type": "registry:ui",
+  "title": "Breadcrumb",
+  "description": "Trail of links to the current page (aria-current=\"page\"), chevron or slash separators, optional icons, and maxItems to fold a long middle into an ellipsis.",
+  "categories": [
+    "navigation"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/navigation/Breadcrumb/Breadcrumb.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/navigation/Breadcrumb/Breadcrumb.astro",
+      "content": "---\n/**\n * Where this page sits in the site: a trail of links that ends at the current\n * page (marked aria-current=\"page\"). Long trails fold their middle into an\n * ellipsis with maxItems. For the matching search-engine markup, use\n * seo/Breadcrumbs, which renders this and adds the JSON-LD.\n *\n *   <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: 'Hello' }]} />\n */\nimport { getLocale, useTranslations } from '@/lib/velocity-ui/i18n';\nimport Icon from '../../primitives/Icon/Icon.astro';\nimport { breadcrumbLinkVariants, type BreadcrumbVariants } from './breadcrumb.variants';\n\nexport interface BreadcrumbItem {\n  label: string;\n  /** Leave out on the last item: it is the current page */\n  href?: string;\n  /** A Lucide icon name shown before the label */\n  icon?: string;\n}\n\ninterface Props {\n  items: BreadcrumbItem[];\n  separator?: 'chevron' | 'slash';\n  /** Show the first item and the last maxItems - 1, with \"…\" between (2 or more; the \"…\" is not counted) */\n  maxItems?: number;\n  size?: NonNullable<BreadcrumbVariants['size']>;\n  class?: string;\n}\n\nconst { items, separator = 'chevron', maxItems, size = 'md', class: className } = Astro.props;\nconst t = useTranslations(getLocale(Astro));\n\ntype Shown = BreadcrumbItem | 'ellipsis';\nconst shown: Shown[] =\n  maxItems && maxItems >= 2 && items.length > maxItems\n    ? [items[0], 'ellipsis', ...items.slice(items.length - (maxItems - 1))]\n    : items;\nconst last = shown.length - 1;\n---\n\n<nav aria-label={t('a11y.breadcrumb')} class={className}>\n  <ol class=\"flex flex-wrap items-center gap-1.5 break-words\">\n    {\n      shown.map((item, index) => (\n        <li class=\"inline-flex items-center gap-1.5\">\n          {index > 0 &&\n            (separator === 'slash' ? (\n              <span class=\"text-foreground-subtle select-none\" aria-hidden=\"true\">/</span>\n            ) : (\n              <Icon name=\"chevron-right\" size=\"xs\" class=\"text-foreground-subtle\" />\n            ))}\n          {item === 'ellipsis' ? (\n            <span class=\"text-foreground-muted px-0.5\" aria-hidden=\"true\">\n              …\n            </span>\n          ) : item.href && index !== last ? (\n            <a href={item.href} class={breadcrumbLinkVariants({ size, current: false })}>\n              {item.icon && <Icon name={item.icon} size=\"xs\" />}\n              {item.label}\n            </a>\n          ) : (\n            <span class={breadcrumbLinkVariants({ size, current: true })} aria-current={index === last ? 'page' : undefined}>\n              {item.icon && <Icon name={item.icon} size=\"xs\" />}\n              {item.label}\n            </span>\n          )}\n        </li>\n      ))\n    }\n  </ol>\n</nav>\n"
+    },
+    {
+      "path": "src/components/ui/navigation/Breadcrumb/breadcrumb.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/navigation/Breadcrumb/breadcrumb.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const breadcrumbLinkVariants = cva('inline-flex items-center gap-1 rounded-sm transition-colors', {\n  variants: {\n    size: {\n      sm: 'text-xs',\n      md: 'text-sm',\n    },\n    current: {\n      true: 'text-foreground font-medium',\n      false:\n        'text-foreground-muted hover:text-foreground focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none',\n    },\n  },\n  defaultVariants: { size: 'md', current: false },\n});\n\nexport type BreadcrumbVariants = VariantProps<typeof breadcrumbLinkVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/navigation/Breadcrumb/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/navigation/Breadcrumb/index.ts",
+      "content": "export { default } from './Breadcrumb.astro';\nexport { breadcrumbLinkVariants, type BreadcrumbVariants } from './breadcrumb.variants';\n"
+    }
+  ],
+  "docs": "---\nimport Breadcrumb from '@/components/ui/navigation/Breadcrumb/Breadcrumb.astro';\n---\n\n<Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'Roofing' }]} />",
+  "meta": {
+    "group": "navigation",
+    "react": false,
+    "props": [
+      {
+        "name": "items",
+        "type": "BreadcrumbItem[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "separator",
+        "type": "'chevron' | 'slash'",
+        "required": false,
+        "doc": "",
+        "default": "'chevron'"
+      },
+      {
+        "name": "maxItems",
+        "type": "number",
+        "required": false,
+        "doc": "Show the first item and the last maxItems - 1, with \"…\" between (2 or more; the \"…\" is not counted)"
+      },
+      {
+        "name": "size",
+        "type": "NonNullable<BreadcrumbVariants['size']>",
+        "required": false,
+        "doc": "",
+        "default": "'md'"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [
+      "interface BreadcrumbItem {\n  label: string;\n  /** Leave out on the last item: it is the current page */\n  href?: string;\n  /** A Lucide icon name shown before the label */\n  icon?: string;\n}"
+    ],
+    "tips": [
+      "Use seo/Breadcrumbs on real pages: it renders Breadcrumb and adds the schema.org BreadcrumbList."
+    ]
+  }
+}

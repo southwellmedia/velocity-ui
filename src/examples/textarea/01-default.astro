@@ -1,0 +1,8 @@
+---
+import Textarea from '@/components/ui/form/Textarea/Textarea.astro';
+---
+
+<div class="flex w-full max-w-md flex-col gap-4">
+  <Textarea name="message" label="Message" placeholder="How can we help?" hint="It grows as you type." />
+  <Textarea name="bio" label="Bio" rows={3} error="Keep it under 160 characters." />
+</div>

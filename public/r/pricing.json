@@ -1,0 +1,89 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing",
+  "type": "registry:ui",
+  "title": "Pricing",
+  "description": "Plans side by side: name, price, description, included features and a button, with one plan highlighted and an optional badge.",
+  "categories": [
+    "sections"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/band.json",
+    "https://ui.deployvelocity.com/r/badge.json",
+    "https://ui.deployvelocity.com/r/card.json",
+    "https://ui.deployvelocity.com/r/button.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/Pricing.astro",
+      "type": "registry:component",
+      "target": "src/components/blocks/Pricing.astro",
+      "content": "---\n/**\n * Plans side by side: name, price, a line of description, what's included and\n * a button. Mark one plan `highlighted` to set it apart, and give it a `badge`\n * such as \"Most popular\". Prices are display text, so write them as you want\n * them shown (\"$29\", \"Free\", \"Let's talk\").\n */\nimport Badge from '@/components/ui/data-display/Badge/Badge.astro';\nimport Card from '@/components/ui/data-display/Card/Card.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Band from './Band.astro';\nimport type { BandTone } from './band.variants';\n\ninterface Plan {\n  name: string;\n  price: string;\n  /** After the price, e.g. \"/ month\" */\n  period?: string;\n  description?: string;\n  features?: string[];\n  cta: { label: string; href: string };\n  highlighted?: boolean;\n  badge?: string;\n}\n\ninterface Props {\n  plans: Plan[];\n  /** A line under the plans, e.g. taxes or a trial */\n  note?: string;\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  id?: string;\n  class?: string;\n}\n\nconst { plans, note, eyebrow, title, lead, tone = 'default', id, class: className } = Astro.props;\nconst columns = plans.length >= 4 ? 'lg:grid-cols-4' : plans.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2';\n---\n\n<Band id={id} eyebrow={eyebrow} title={title} lead={lead} tone={tone} centered={!!title} class={className}>\n  <ul class={cn('grid items-stretch gap-6 md:grid-cols-2', columns)}>\n    {\n      plans.map((plan) => (\n        <li class=\"min-w-0\">\n          <Card padding=\"lg\" class={cn('flex h-full flex-col gap-6', plan.highlighted && 'border-primary ring-primary ring-1')}>\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n              <h3 class=\"font-display text-foreground m-0 text-lg font-bold\">{plan.name}</h3>\n              {plan.badge && (\n                <Badge variant={plan.highlighted ? 'brand' : 'default'} pill>\n                  {plan.badge}\n                </Badge>\n              )}\n            </div>\n            <p class=\"m-0 flex flex-wrap items-baseline gap-x-1.5\">\n              <span class=\"font-display text-foreground text-4xl font-bold tracking-tight\">{plan.price}</span>\n              {plan.period && <span class=\"text-foreground-muted text-sm\">{plan.period}</span>}\n            </p>\n            {plan.description && <p class=\"text-foreground-secondary m-0 text-sm\">{plan.description}</p>}\n            {plan.features && plan.features.length > 0 && (\n              <ul class=\"flex flex-col gap-2.5 text-sm\">\n                {plan.features.map((feature) => (\n                  <li class=\"text-foreground-secondary flex gap-2.5\">\n                    <Icon name=\"check\" size=\"sm\" class=\"text-primary mt-0.5\" />\n                    <span>{feature}</span>\n                  </li>\n                ))}\n              </ul>\n            )}\n            <Button href={plan.cta.href} variant={plan.highlighted ? 'primary' : 'outline'} fullWidth class=\"mt-auto\">\n              {plan.cta.label}\n            </Button>\n          </Card>\n        </li>\n      ))\n    }\n  </ul>\n  {note && <p class=\"text-foreground-muted mt-8 text-center text-sm\">{note}</p>}\n</Band>\n"
+    }
+  ],
+  "docs": "---\nimport Pricing from '@/components/blocks/Pricing.astro';\n---\n\n<Pricing\n  title=\"Simple pricing\"\n  plans={[\n    { name: 'Starter', price: '$0', period: '/ month', features: ['1 site', 'Community support'], cta: { label: 'Start free', href: '/signup' } },\n    { name: 'Pro', price: '$29', period: '/ month', features: ['10 sites', 'Email support'], cta: { label: 'Go Pro', href: '/signup?plan=pro' }, highlighted: true, badge: 'Most popular' },\n  ]}\n  note=\"Prices exclude tax.\"\n/>",
+  "meta": {
+    "group": "sections",
+    "react": false,
+    "props": [
+      {
+        "name": "plans",
+        "type": "Plan[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "note",
+        "type": "string",
+        "required": false,
+        "doc": "A line under the plans, e.g. taxes or a trial"
+      },
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "lead",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "tone",
+        "type": "BandTone",
+        "required": false,
+        "doc": "",
+        "default": "'default'"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [
+      "interface Plan {\n  name: string;\n  price: string;\n  /** After the price, e.g. \"/ month\" */\n  period?: string;\n  description?: string;\n  features?: string[];\n  cta: { label: string; href: string };\n  highlighted?: boolean;\n  badge?: string;\n}"
+    ],
+    "tips": [
+      "Use Pricing for plan cards instead of hand-built price cards. Prices are display text (\"$29\", \"Free\")."
+    ]
+  }
+}

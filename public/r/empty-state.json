@@ -1,0 +1,70 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "type": "registry:ui",
+  "title": "EmptyState",
+  "description": "Centered placeholder for empty lists or results: icon, title, description and an optional action button or slot.",
+  "categories": [
+    "patterns"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json",
+    "https://ui.deployvelocity.com/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/EmptyState.astro",
+      "type": "registry:component",
+      "target": "src/components/patterns/EmptyState.astro",
+      "content": "---\n/**\n * EmptyState Pattern\n * Composition example: Icon + text + action for empty data states.\n * Shows how to compose UI primitives into a reusable pattern.\n */\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n\ninterface Props {\n  /** Icon name to display */\n  icon?: string;\n  /** Title text */\n  title: string;\n  /** Description text */\n  description?: string;\n  /** Primary action button label */\n  actionLabel?: string;\n  /** Primary action button href */\n  actionHref?: string;\n  class?: string;\n}\n\nconst {\n  icon = 'inbox',\n  title,\n  description,\n  actionLabel,\n  actionHref,\n  class: className,\n} = Astro.props;\n---\n\n<div class={cn('flex flex-col items-center justify-center text-center py-12 px-4', className)}>\n  <div class=\"w-12 h-12 rounded-xl bg-secondary flex items-center justify-center text-foreground-muted mb-4\">\n    <Icon name={icon} size=\"lg\" />\n  </div>\n  <h3 class=\"text-base font-semibold text-foreground mb-1\">{title}</h3>\n  {description && (\n    <p class=\"text-sm text-foreground-muted max-w-sm mb-4\">{description}</p>\n  )}\n  {actionLabel && (\n    <Button variant=\"secondary\" size=\"sm\" href={actionHref}>\n      {actionLabel}\n    </Button>\n  )}\n  <slot />\n</div>\n"
+    }
+  ],
+  "docs": "---\nimport EmptyState from '@/components/patterns/EmptyState.astro';\n---\n\n<EmptyState icon=\"search\" title=\"No results\" description=\"Try a different search term.\" actionLabel=\"Clear search\" actionHref=\"/search\" />",
+  "meta": {
+    "group": "patterns",
+    "react": false,
+    "props": [
+      {
+        "name": "icon",
+        "type": "string",
+        "required": false,
+        "doc": "Icon name to display",
+        "default": "'inbox'"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "doc": "Title text"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "doc": "Description text"
+      },
+      {
+        "name": "actionLabel",
+        "type": "string",
+        "required": false,
+        "doc": "Primary action button label"
+      },
+      {
+        "name": "actionHref",
+        "type": "string",
+        "required": false,
+        "doc": "Primary action button href"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": []
+  }
+}

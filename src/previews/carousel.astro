@@ -1,0 +1,13 @@
+---
+// Made by scripts/sync.mjs from the registry example of "carousel". Don't edit: write src/previews/custom/carousel.astro instead.
+import Carousel from '@/components/ui/data-display/Carousel/Carousel.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+---
+
+<Carousel label="Customer stories" perView={3}>
+  <Card><p class="text-foreground text-sm font-medium">Oakhaven Realty</p><p class="text-foreground-muted mt-1 text-sm">Listings went live in a week.</p></Card>
+  <Card><p class="text-foreground text-sm font-medium">Plinth Studio</p><p class="text-foreground-muted mt-1 text-sm">A 100 Lighthouse score on every page.</p></Card>
+  <Card><p class="text-foreground text-sm font-medium">Northline Clinic</p><p class="text-foreground-muted mt-1 text-sm">Bookings up a third since launch.</p></Card>
+  <Card><p class="text-foreground text-sm font-medium">Halcyon Travel</p><p class="text-foreground-muted mt-1 text-sm">Three languages from one site.</p></Card>
+  <Card><p class="text-foreground text-sm font-medium">Kestrel Coffee</p><p class="text-foreground-muted mt-1 text-sm">The team edits the menu daily.</p></Card>
+</Carousel>

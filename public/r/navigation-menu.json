@@ -1,0 +1,83 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu",
+  "type": "registry:ui",
+  "title": "NavigationMenu",
+  "description": "Main links where some open a panel of links with icons and descriptions (one or two columns, optional footer link). Native popovers anchored to their buttons; opens on hover with a mouse, arrow keys along the bar and through a panel.",
+  "categories": [
+    "navigation"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/navigation/NavigationMenu/NavigationMenu.astro",
+      "type": "registry:component",
+      "target": "src/components/ui/navigation/NavigationMenu/NavigationMenu.astro",
+      "content": "---\n/**\n * A site's main links, where some open a panel of links: Services with six\n * services and a line on each, Resources with the blog and guides. Panels are\n * native popovers anchored to their button, so only one is open at a time,\n * Escape and a click outside close them, and focus returns to the button.\n *\n * With a mouse a panel opens on hover too; on touch and keyboard it opens on\n * press. Arrow keys move along the bar and down through a panel's links.\n * It is for wide screens: on a phone, put the same items in a Sheet.\n *\n *   <NavigationMenu label=\"Main\" items={[\n *     { label: 'Services', items: [\n *       { label: 'Roofing', href: '/services/roofing', description: 'Repairs and new roofs', icon: 'house' },\n *       { label: 'Gutters', href: '/services/gutters', icon: 'droplets' },\n *     ] },\n *     { label: 'About', href: '/about' },\n *   ]} />\n */\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Icon from '../../primitives/Icon/Icon.astro';\nimport { navigationTriggerVariants } from './navigation-menu.variants';\n\ninterface Link {\n  label: string;\n  href: string;\n  description?: string;\n  /** A Lucide icon name */\n  icon?: string;\n  /** The page being shown, or a section it belongs to */\n  current?: boolean;\n}\n\ninterface Group {\n  label: string;\n  items: Link[];\n  /** Lay the panel's links out in one or two columns */\n  columns?: 1 | 2;\n  /** A link under the panel's list, such as \"All services\" */\n  footer?: { label: string; href: string };\n  current?: boolean;\n}\n\ntype Item = Link | Group;\n\ninterface Props {\n  /** Names the navigation for screen readers, such as \"Main\" */\n  label: string;\n  items: Item[];\n  /** Open panels when the mouse rests on their button */\n  hover?: boolean;\n  align?: 'start' | 'end';\n  class?: string;\n}\n\nconst { label, items, hover = true, align = 'start', class: className } = Astro.props;\nconst base = `nav-${Math.random().toString(36).slice(2, 9)}`;\nconst isGroup = (item: Item): item is Group => 'items' in item;\n---\n\n<nav aria-label={label} class={className} data-navigation-menu data-hover={hover ? 'true' : undefined}>\n  <ul class=\"flex items-center gap-1\">\n    {\n      items.map((item, index) =>\n        isGroup(item) ? (\n          <li>\n            <button\n              type=\"button\"\n              popovertarget={`${base}-${index}`}\n              aria-expanded=\"false\"\n              class={navigationTriggerVariants({ current: Boolean(item.current) })}\n              data-nav-trigger\n            >\n              {item.label}\n              <Icon name=\"chevron-down\" size=\"xs\" class=\"transition-transform duration-150 group-aria-expanded:rotate-180\" />\n            </button>\n            <div\n              id={`${base}-${index}`}\n              popover=\"auto\"\n              data-align={align}\n              data-nav-panel\n              class={cn(\n                'bg-popover text-popover-foreground border-border m-0 rounded-[var(--theme-radius-lg)] border p-2 shadow-lg',\n                'animate-dropdown-in',\n                item.columns === 2 ? 'w-[min(36rem,calc(100vw-2rem))]' : 'w-[min(20rem,calc(100vw-2rem))]'\n              )}\n            >\n              <ul class={cn('grid gap-1', item.columns === 2 && 'sm:grid-cols-2')}>\n                {item.items.map((link) => (\n                  <li>\n                    <a\n                      href={link.href}\n                      aria-current={link.current ? 'page' : undefined}\n                      class={cn(\n                        'flex gap-3 rounded-[var(--theme-radius-md)] p-2.5 transition-colors',\n                        'hover:bg-secondary focus-visible:bg-secondary focus-visible:outline-none',\n                        'aria-[current=page]:bg-secondary'\n                      )}\n                      data-nav-link\n                    >\n                      {link.icon && (\n                        <span class=\"bg-background-secondary text-foreground-secondary border-border flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--theme-radius-md)] border\">\n                          <Icon name={link.icon} size=\"sm\" />\n                        </span>\n                      )}\n                      <span class=\"min-w-0\">\n                        <span class=\"text-foreground block text-sm font-medium\">{link.label}</span>\n                        {link.description && <span class=\"text-foreground-muted mt-0.5 block text-sm leading-snug\">{link.description}</span>}\n                      </span>\n                    </a>\n                  </li>\n                ))}\n              </ul>\n              {item.footer && (\n                <a\n                  href={item.footer.href}\n                  class=\"text-foreground-secondary hover:text-foreground border-border hover:bg-secondary focus-visible:bg-secondary mt-1 flex items-center justify-between rounded-[var(--theme-radius-md)] border-t px-2.5 pt-3 pb-2 text-sm font-medium focus-visible:outline-none\"\n                  data-nav-link\n                >\n                  {item.footer.label}\n                  <Icon name=\"arrow-right\" size=\"xs\" />\n                </a>\n              )}\n            </div>\n          </li>\n        ) : (\n          <li>\n            <a href={item.href} aria-current={item.current ? 'page' : undefined} class={navigationTriggerVariants({ current: Boolean(item.current) })} data-nav-trigger>\n              {item.label}\n            </a>\n          </li>\n        )\n      )\n    }\n  </ul>\n</nav>\n\n<script>\n  import { anchorPopover } from '@/lib/velocity-ui/anchor';\n\n  function initMenu(nav: HTMLElement) {\n    const triggers = Array.from(nav.querySelectorAll<HTMLElement>('[data-nav-trigger]'));\n    const hover = nav.dataset.hover === 'true';\n    let timer = 0;\n\n    const panelOf = (trigger: HTMLElement) => {\n      const id = trigger.getAttribute('popovertarget');\n      return id ? document.getElementById(id) : null;\n    };\n    const later = (fn: () => void, ms: number) => {\n      window.clearTimeout(timer);\n      timer = window.setTimeout(fn, ms);\n    };\n    const links = (panel: HTMLElement) => Array.from(panel.querySelectorAll<HTMLElement>('[data-nav-link]'));\n\n    for (const trigger of triggers) {\n      const panel = panelOf(trigger);\n      if (panel) {\n        let stop = () => {};\n        panel.addEventListener('toggle', (event) => {\n          const open = (event as ToggleEvent).newState === 'open';\n          trigger.setAttribute('aria-expanded', String(open));\n          if (open) stop = anchorPopover(panel, trigger, { placement: 'bottom', align: panel.dataset.align === 'end' ? 'end' : 'start' });\n          else stop();\n        });\n\n        if (hover) {\n          const show = () => {\n            if (!panel.matches(':popover-open')) panel.showPopover();\n          };\n          trigger.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && later(show, 80));\n          // Leaving with the mouse closes the panel, unless keyboard focus is inside it.\n          const leave = (e: PointerEvent) =>\n            e.pointerType === 'mouse' &&\n            later(() => {\n              if (!panel.contains(document.activeElement)) panel.hidePopover();\n            }, 200);\n          trigger.addEventListener('pointerleave', leave);\n          panel.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && window.clearTimeout(timer));\n          panel.addEventListener('pointerleave', leave);\n          // With a mouse the panel is already open from hovering, so a click\n          // keeps it open instead of toggling it shut.\n          let mouse = false;\n          trigger.addEventListener('pointerdown', (e) => (mouse = e.pointerType === 'mouse'));\n          trigger.addEventListener('click', (e) => {\n            if (!mouse) return;\n            mouse = false;\n            e.preventDefault();\n            window.clearTimeout(timer);\n            show();\n          });\n        }\n\n        panel.addEventListener('keydown', (event) => {\n          const items = links(panel);\n          const index = items.indexOf(document.activeElement as HTMLElement);\n          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n            event.preventDefault();\n            const step = event.key === 'ArrowDown' ? 1 : -1;\n            items[(index + step + items.length) % items.length]?.focus();\n          } else if (event.key === 'Home' || event.key === 'End') {\n            event.preventDefault();\n            (event.key === 'Home' ? items[0] : items.at(-1))?.focus();\n          }\n        });\n      }\n\n      trigger.addEventListener('keydown', (event) => {\n        const index = triggers.indexOf(trigger);\n        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {\n          event.preventDefault();\n          const step = event.key === 'ArrowRight' ? 1 : -1;\n          triggers[(index + step + triggers.length) % triggers.length]?.focus();\n        } else if (event.key === 'ArrowDown' && panel) {\n          event.preventDefault();\n          if (!panel.matches(':popover-open')) panel.showPopover();\n          links(panel)[0]?.focus();\n        }\n      });\n    }\n  }\n\n  function initMenus() {\n    document.querySelectorAll<HTMLElement>('[data-navigation-menu]').forEach((nav) => {\n      if (nav.dataset.navigationMenuInit) return;\n      nav.dataset.navigationMenuInit = 'true';\n      initMenu(nav);\n    });\n  }\n\n  initMenus();\n  document.addEventListener('astro:after-swap', initMenus);\n</script>\n"
+    },
+    {
+      "path": "src/components/ui/navigation/NavigationMenu/navigation-menu.variants.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/navigation/NavigationMenu/navigation-menu.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const navigationTriggerVariants = cva(\n  [\n    'group inline-flex h-9 items-center gap-1 rounded-[var(--theme-radius-md)] px-3 text-sm font-medium transition-colors',\n    'hover:bg-secondary hover:text-foreground aria-expanded:bg-secondary aria-expanded:text-foreground',\n    'focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none',\n  ],\n  {\n    variants: {\n      current: {\n        true: 'text-foreground',\n        false: 'text-foreground-muted',\n      },\n    },\n    defaultVariants: { current: false },\n  }\n);\n\nexport type NavigationMenuVariants = VariantProps<typeof navigationTriggerVariants>;\n"
+    },
+    {
+      "path": "src/components/ui/navigation/NavigationMenu/index.ts",
+      "type": "registry:component",
+      "target": "src/components/ui/navigation/NavigationMenu/index.ts",
+      "content": "export { default } from './NavigationMenu.astro';\nexport { navigationTriggerVariants, type NavigationMenuVariants } from './navigation-menu.variants';\n"
+    }
+  ],
+  "docs": "---\nimport NavigationMenu from '@/components/ui/navigation/NavigationMenu/NavigationMenu.astro';\n---\n\n<NavigationMenu label=\"Main\" items={[\n  { label: 'Services', columns: 2, items: [\n    { label: 'Roofing', href: '/services/roofing', description: 'Repairs and new roofs', icon: 'house' },\n    { label: 'Gutters', href: '/services/gutters', description: 'Cleaning and guards', icon: 'droplets' },\n  ] },\n  { label: 'About', href: '/about' },\n]} />",
+  "meta": {
+    "group": "navigation",
+    "react": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "doc": "Names the navigation for screen readers, such as \"Main\""
+      },
+      {
+        "name": "items",
+        "type": "Item[]",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "hover",
+        "type": "boolean",
+        "required": false,
+        "doc": "Open panels when the mouse rests on their button",
+        "default": "true"
+      },
+      {
+        "name": "align",
+        "type": "'start' | 'end'",
+        "required": false,
+        "doc": "",
+        "default": "'start'"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [
+      "interface Link {\n  label: string;\n  href: string;\n  description?: string;\n  /** A Lucide icon name */\n  icon?: string;\n  /** The page being shown, or a section it belongs to */\n  current?: boolean;\n}",
+      "interface Group {\n  label: string;\n  items: Link[];\n  /** Lay the panel's links out in one or two columns */\n  columns?: 1 | 2;\n  /** A link under the panel's list, such as \"All services\" */\n  footer?: { label: string; href: string };\n  current?: boolean;\n}",
+      "type Item = Link | Group;"
+    ],
+    "tips": [
+      "For the site header, use Header (its nav and mobile menu are built in); NavigationMenu is for a custom header or a second bar.",
+      "On phones, put the same links in a Sheet; NavigationMenu is for wide screens."
+    ]
+  }
+}
