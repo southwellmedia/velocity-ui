@@ -176,20 +176,79 @@ import FaqCta from '@/components/pro/FaqCta/FaqCta.astro';
   {
     name: 'backdrops',
     title: 'Backdrops',
-    description: 'Six moving backdrops for any section: aurora, beam grid, blueprint, contours, night sky and spotlight. One prop picks the look, so a client can choose it in the CMS. Drawn in the theme’s colours, CSS only.',
-    motion: 'Drifting light, running beams, scan, flowing lines, twinkling stars, sweeping cone',
+    description: 'Six living surfaces drawn on the GPU behind any section: silk, topography, halftone, nebula, embers and light rays. Each takes the theme’s colours, leans toward the pointer and ripples on a click, runs only on screen, and holds still for anyone who asks for less motion. One prop picks the look, so a client can choose it in the CMS.',
+    motion: 'WebGL surfaces that follow the pointer and ripple on a click',
     usage: `---
 import Band from '@/components/blocks/Band.astro';
 import Backdrop from '@/components/pro/Backdrop/Backdrop.astro';
 ---
 
-<!-- night and spotlight are dark: use them on tone="invert" -->
+<!-- nebula, embers and rays are dark: use them on tone="invert" -->
 <Band tone="invert" title="Launch night" centered>
-  <Backdrop slot="background" name="night" />
+  <Backdrop slot="background" name="nebula" />
 </Band>
 
-<Band title="Built to plan" centered>
-  <Backdrop slot="background" name="blueprint" strength={0.8} />
+<Band title="Built on solid ground" centered>
+  <Backdrop slot="background" name="topography" strength={0.9} />
 </Band>`,
+  },
+  {
+    name: 'auth-split',
+    title: 'Auth split',
+    description: 'Sign in and create account on one side, a dark panel with a moving backdrop and a quote on the other. The switch between forms needs no JavaScript; each form posts to your auth provider.',
+    motion: 'Sliding switch, form fade, moving backdrop',
+    usage: `---
+import AuthSplit from '@/components/pro/AuthSplit/AuthSplit.astro';
+---
+
+<AuthSplit
+  title="Welcome back"
+  action={{ signin: '/api/auth/sign-in', signup: '/api/auth/sign-up' }}
+  providers={[{ label: 'Continue with GitHub', href: '/api/auth/github', icon: 'github' }]}
+  forgotHref="/reset-password"
+  backdrop="nebula"
+  panel={{ quote: 'Nobody has asked us how to edit a page since.', name: 'Maya Chen', role: 'Founder' }}
+  fullscreen
+/>`,
+  },
+  {
+    name: 'booking-flow',
+    title: 'Booking flow',
+    description: 'A booking asked one question at a time beside a ticket that fills in as it is answered and is stamped when it is sent. The steps are data, so it books a viewing, a table, a call or a visit; it posts to a CMS form or your own endpoint.',
+    motion: 'Step transitions, ticket fill, stamp, moving backdrop',
+    usage: `---
+import BookingFlow from '@/components/pro/BookingFlow/BookingFlow.astro';
+---
+
+<BookingFlow
+  title="Book a table"
+  action="/api/cms/submit/reservation"
+  ticketTitle="Your table"
+  steps={[
+    { kind: 'choice', name: 'guests', title: 'How many of you?', ticket: 'Guests', icon: 'users',
+      options: [{ value: '2', label: 'Two' }, { value: '4', label: 'Four' }, { value: '6', label: 'Six or more' }] },
+    { kind: 'when', title: 'When?', times: ['18:00', '19:30', '21:00'] },
+    { kind: 'details', title: 'Whose name?', phone: true },
+  ]}
+/>`,
+  },
+  {
+    name: 'estimate-calculator',
+    title: 'Estimate calculator',
+    description: 'A live budget beside your pitch: pick a type, slide the size, choose a finish and extras, and the range rolls to its new value. The rates are props, so it prices a build, a clean, a site or a shoot, and it hands the choices to your quote form.',
+    motion: 'Rolling range, filling meter, slider fill, moving backdrop',
+    usage: `---
+import EstimateCalculator from '@/components/pro/EstimateCalculator/EstimateCalculator.astro';
+---
+
+<EstimateCalculator
+  title="What will it cost?"
+  currency="USD"
+  unit={{ label: 'sq ft', min: 100, max: 3000, step: 50, start: 650 }}
+  types={[{ value: 'kitchen', label: 'Kitchen', rate: 190 }, { value: 'bathroom', label: 'Bathroom', rate: 240 }]}
+  finishes={[{ value: 'essential', label: 'Essential', factor: 1 }, { value: 'crafted', label: 'Crafted', factor: 1.3 }]}
+  extras={[{ value: 'permits', label: 'Permits handled', price: 1200 }]}
+  action="/quote"
+/>`,
   },
 ];
