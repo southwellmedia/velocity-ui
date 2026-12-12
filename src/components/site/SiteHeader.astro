@@ -35,7 +35,11 @@ const products = [
       <a href={HUB} class="-m-1 rounded-md p-1 transition-opacity hover:opacity-75" aria-label="Velocity home" title="Velocity home">
         <Logomark size={22} />
       </a>
-      <a href="/">Velocity <span class="font-normal text-foreground-muted">UI</span></a>
+      <a href="/" class="flex items-center gap-2.5">
+        <span>Velocity</span>
+        <span class="h-4 w-px bg-border" aria-hidden="true"></span>
+        <span class="text-[0.8125rem] font-medium tracking-[-0.01em] text-foreground-muted">UI</span>
+      </a>
     </div>
     <div class="hidden sm:block">
       <nav class="inline-flex items-center gap-0.5 rounded-[10px] border border-border bg-background-secondary p-[3px]" aria-label="Velocity products">
