@@ -192,4 +192,23 @@ import Backdrop from '@/components/pro/Backdrop/Backdrop.astro';
   <Backdrop slot="background" name="blueprint" strength={0.8} />
 </Band>`,
   },
+  {
+    name: 'auth-split',
+    title: 'Auth split',
+    description: 'Sign in and create account on one side, a dark panel with a moving backdrop and a quote on the other. The switch between forms needs no JavaScript; each form posts to your auth provider.',
+    motion: 'Sliding switch, form fade, moving backdrop',
+    usage: `---
+import AuthSplit from '@/components/pro/AuthSplit/AuthSplit.astro';
+---
+
+<AuthSplit
+  title="Welcome back"
+  action={{ signin: '/api/auth/sign-in', signup: '/api/auth/sign-up' }}
+  providers={[{ label: 'Continue with GitHub', href: '/api/auth/github', icon: 'github' }]}
+  forgotHref="/reset-password"
+  backdrop="night"
+  panel={{ quote: 'Nobody has asked us how to edit a page since.', name: 'Maya Chen', role: 'Founder' }}
+  fullscreen
+/>`,
+  },
 ];
