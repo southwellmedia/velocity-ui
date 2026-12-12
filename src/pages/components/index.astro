@@ -1,6 +1,8 @@
 ---
 /** Every component, by group. */
 import DocsLayout from '@/layouts/DocsLayout.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { components, grouped } from '@/lib/site/docs';
 import { exampleCount } from '@/lib/site/examples';
 ---
@@ -18,7 +20,7 @@ import { exampleCount } from '@/lib/site/examples';
   {grouped.map((group) => (
     <section class="mt-12" aria-labelledby={`group-${group.id}`}>
       <h2 id={`group-${group.id}`} class="flex scroll-mt-20 items-baseline gap-2 text-sm font-medium text-foreground">
-        {group.label} <span class="font-mono text-xs font-normal text-foreground-muted">{group.components.length}</span>
+        {group.label} <Badge size="sm" pill class="tabular-nums shadow-none">{group.components.length}</Badge>
       </h2>
       <ul class="mt-3 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 xl:grid-cols-3">
         {group.components.map((c) => (
@@ -26,11 +28,14 @@ import { exampleCount } from '@/lib/site/examples';
             <a href={`/components/${c.name}/`} class="group flex h-full flex-col p-4 transition-colors hover:bg-secondary/50">
               <span class="flex items-center justify-between gap-2 text-sm font-medium text-foreground">
                 {c.title}
-                {exampleCount(c.name) > 0 && (
-                  <span class="font-mono text-[0.6875rem] font-normal text-foreground-muted">{exampleCount(c.name) + 1} examples</span>
-                )}
+                <Icon name="arrow-up-right" size="sm" class="text-foreground-muted opacity-0 transition-opacity group-hover:opacity-100" />
               </span>
               <span class="mt-1 line-clamp-2 text-[0.8125rem] leading-relaxed text-foreground-muted">{c.description}</span>
+              <span class="mt-auto flex flex-wrap gap-1.5 pt-3">
+                <Badge size="sm" pill class="tabular-nums shadow-none"><Icon name="layout-grid" size="xs" />{`${exampleCount(c.name) + 1} ${exampleCount(c.name) === 0 ? 'example' : 'examples'}`}</Badge>
+                {c.sizes && c.sizes.length > 0 && <Badge size="sm" pill class="shadow-none"><Icon name="ruler" size="xs" />{`${c.sizes.length} sizes`}</Badge>}
+                {c.react && <Badge variant="info" size="sm" pill class="shadow-none"><Icon name="atom" size="xs" />React</Badge>}
+              </span>
             </a>
           </li>
         ))}
