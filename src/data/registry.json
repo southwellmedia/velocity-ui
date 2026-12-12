@@ -3443,7 +3443,7 @@
       "description": "A row of customer or partner logos under a short label, muted until hovered; imported images or public/ paths.",
       "group": "sections",
       "react": false,
-      "example": "---\nimport LogoCloud from '@/components/blocks/LogoCloud.astro';\nimport acme from '@/assets/logos/acme.svg';\n---\n\n<LogoCloud\n  label=\"Trusted by teams at\"\n  logos={[\n    { name: 'Acme', src: acme },\n    { name: 'Globex', src: '/logos/globex.svg', href: 'https://example.com' },\n  ]}\n/>",
+      "example": "---\nimport LogoCloud from '@/components/blocks/LogoCloud.astro';\n// Files in public/logos/ are addressed by path; an imported SVG or PNG works too.\n---\n\n<LogoCloud\n  label=\"Trusted by teams at\"\n  logos={[\n    { name: 'Acme', src: '/logos/acme.svg' },\n    { name: 'Globex', src: '/logos/globex.svg', href: 'https://example.com' },\n  ]}\n/>",
       "props": [
         {
           "name": "logos",
