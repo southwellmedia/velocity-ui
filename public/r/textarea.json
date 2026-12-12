@@ -40,7 +40,7 @@
       "content": "export { default } from './Textarea.astro';\nexport { Textarea } from './Textarea';\nexport { textareaVariants, type TextareaVariants } from './textarea.variants';\n"
     }
   ],
-  "docs": "---\nimport Textarea from '@/components/ui/form/Textarea/Textarea.astro';\n---\n\n<Textarea name=\"message\" label=\"Message\" rows={6} error=\"Please enter a message.\" />",
+  "docs": "---\nimport Textarea from '@/components/ui/form/Textarea/Textarea.astro';\n---\n\n<Textarea\n  class=\"w-full max-w-sm\"\n  name=\"message\"\n  label=\"Message\"\n  rows={4}\n  placeholder=\"Tell us about your project\"\n  hint=\"A few lines is plenty. We reply within a day.\"\n/>",
   "meta": {
     "group": "form",
     "react": true,

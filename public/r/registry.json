@@ -1360,7 +1360,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/icon.json"
       ],
       "files": [
         {
@@ -2170,7 +2171,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://ui.deployvelocity.com/r/init.json",
+        "https://ui.deployvelocity.com/r/input.json"
       ],
       "files": [
         {

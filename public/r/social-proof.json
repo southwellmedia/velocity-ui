@@ -9,14 +9,15 @@
   ],
   "dependencies": [],
   "registryDependencies": [
-    "https://ui.deployvelocity.com/r/init.json"
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/icon.json"
   ],
   "files": [
     {
       "path": "src/components/ui/marketing/SocialProof/SocialProof.astro",
       "type": "registry:component",
       "target": "src/components/ui/marketing/SocialProof/SocialProof.astro",
-      "content": "---\n/**\n * SocialProof Component\n * Displays avatar circles with supporting trust text\n */\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Props {\n  /** Array of avatar image URLs (if not provided, shows placeholder circles) */\n  avatars?: string[];\n  /** Number of placeholder circles to display (only used when avatars not provided) */\n  avatarCount?: number;\n  /** Trust indicator text */\n  text: string;\n  /** Size of avatars */\n  size?: 'sm' | 'md';\n  /** Additional CSS classes */\n  class?: string;\n}\n\nconst {\n  avatars,\n  avatarCount = 3,\n  text,\n  size = 'sm',\n  class: className,\n} = Astro.props;\n\nconst sizes = {\n  sm: 'h-8 w-8 text-[10px]',\n  md: 'h-10 w-10 text-xs',\n};\n\n// Use provided avatars or generate placeholder array\nconst displayAvatars = avatars || Array.from({ length: avatarCount }, () => null);\n---\n\n<div class={cn('flex items-center gap-4 text-sm text-foreground-subtle', className)}>\n  <div class=\"flex -space-x-2\" role=\"img\" aria-label={`${displayAvatars.length} contributors`}>\n    {displayAvatars.map((src, i) => (\n      src ? (\n        <img\n          src={src}\n          alt=\"\"\n          class={cn(\n            'rounded-full border-2 object-cover ring-2 ring-background',\n            sizes[size]\n          )}\n          loading=\"lazy\"\n          decoding=\"async\"\n        />\n      ) : (\n        <div\n          class={cn(\n            'flex items-center justify-center rounded-full border-2 font-bold',\n            'border-background bg-border text-foreground-muted',\n            sizes[size]\n          )}\n          aria-hidden=\"true\"\n        >\n          {i === displayAvatars.length - 1 ? '+' : ''}\n        </div>\n      )\n    ))}\n  </div>\n  <p>{text}</p>\n</div>\n"
+      "content": "---\n/**\n * SocialProof Component\n * Displays avatar circles with supporting trust text. Without images, each\n * circle shows initials (`initials`) or a person icon on a soft tint.\n */\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Props {\n  /** Array of avatar image URLs (if not provided, shows placeholder circles) */\n  avatars?: string[];\n  /** Number of placeholder circles to display (only used when avatars not provided) */\n  avatarCount?: number;\n  /** Initials for the circles, when there are no images */\n  initials?: string[];\n  /** Trust indicator text */\n  text: string;\n  /** Size of avatars */\n  size?: 'sm' | 'md';\n  /** Additional CSS classes */\n  class?: string;\n}\n\nconst {\n  avatars,\n  avatarCount = 3,\n  initials,\n  text,\n  size = 'sm',\n  class: className,\n} = Astro.props;\n\nconst sizes = {\n  sm: 'h-8 w-8 text-[10px]',\n  md: 'h-10 w-10 text-xs',\n};\n\n// Use provided avatars or generate placeholder array\nconst displayAvatars = avatars || Array.from({ length: initials?.length || avatarCount }, () => null);\nconst tints = [\n  'bg-brand-100 text-brand-800 dark:bg-brand-900 dark:text-brand-100',\n  'bg-secondary text-foreground',\n  'bg-brand-200 text-brand-900 dark:bg-brand-800 dark:text-brand-50',\n  'bg-muted text-foreground-secondary',\n];\n---\n\n<div class={cn('flex items-center gap-4 text-sm text-foreground-muted', className)}>\n  <div class=\"flex -space-x-2\" aria-hidden=\"true\">\n    {displayAvatars.map((src, i) => (\n      src ? (\n        <img\n          src={src}\n          alt=\"\"\n          class={cn(\n            'rounded-full border-2 object-cover ring-2 ring-background',\n            sizes[size]\n          )}\n          loading=\"lazy\"\n          decoding=\"async\"\n        />\n      ) : (\n        <div\n          class={cn(\n            'flex items-center justify-center rounded-full border-2 border-background font-semibold',\n            tints[i % tints.length],\n            sizes[size]\n          )}\n        >\n          {initials?.[i] ?? <Icon name=\"user\" size=\"xs\" />}\n        </div>\n      )\n    ))}\n  </div>\n  <p>{text}</p>\n</div>\n"
     },
     {
       "path": "src/components/ui/marketing/SocialProof/index.ts",
@@ -25,7 +26,7 @@
       "content": "export { default } from './SocialProof.astro';\n"
     }
   ],
-  "docs": "---\nimport SocialProof from '@/components/ui/marketing/SocialProof/SocialProof.astro';\n---\n\n<SocialProof text=\"Trusted by 2,000+ teams\" avatarCount={4} size=\"md\" />",
+  "docs": "---\nimport SocialProof from '@/components/ui/marketing/SocialProof/SocialProof.astro';\n---\n\n<SocialProof text=\"Trusted by 2,000+ teams\" initials={['AR', 'SL', 'PN', 'JB']} size=\"md\" />",
   "meta": {
     "group": "marketing",
     "react": false,
@@ -42,6 +43,12 @@
         "required": false,
         "doc": "Number of placeholder circles to display (only used when avatars not provided)",
         "default": "3"
+      },
+      {
+        "name": "initials",
+        "type": "string[]",
+        "required": false,
+        "doc": "Initials for the circles, when there are no images"
       },
       {
         "name": "text",

@@ -32,7 +32,7 @@
       "content": "export { default } from './Toggle.astro';\nexport { toggleVariants, type ToggleVariants } from './toggle.variants';\n"
     }
   ],
-  "docs": "---\nimport Toggle from '@/components/ui/form/Toggle/Toggle.astro';\n---\n\n<Toggle label=\"Bold\" icon=\"bold\" iconOnly />\n<Toggle name=\"open\" value=\"1\" variant=\"outline\">Open now</Toggle>",
+  "docs": "---\nimport Toggle from '@/components/ui/form/Toggle/Toggle.astro';\n---\n\n<div class=\"border-border flex items-center gap-1 rounded-lg border p-1\">\n  <Toggle label=\"Bold\" icon=\"bold\" iconOnly pressed />\n  <Toggle label=\"Italic\" icon=\"italic\" iconOnly />\n  <Toggle label=\"Underline\" icon=\"underline\" iconOnly />\n</div>\n<Toggle name=\"open\" value=\"1\" variant=\"outline\" icon=\"clock\">Open now</Toggle>",
   "meta": {
     "group": "form",
     "react": false,

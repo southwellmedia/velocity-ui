@@ -32,7 +32,7 @@
       "path": "src/components/ui/form/Select/select.variants.ts",
       "type": "registry:component",
       "target": "src/components/ui/form/Select/select.variants.ts",
-      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const selectVariants = cva(\n  [\n    'w-full rounded-lg border bg-background appearance-none cursor-pointer',\n    'transition-colors duration-(--transition-fast)',\n    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',\n    'disabled:cursor-not-allowed disabled:opacity-50',\n    'border-border',\n  ],\n  {\n    variants: {\n      size: {\n        sm: 'h-8 px-3 text-sm',\n        md: 'h-10 px-4 text-sm',\n        lg: 'h-12 px-4 text-base',\n      },\n    },\n    defaultVariants: {\n      size: 'md',\n    },\n  }\n);\n\nexport type SelectVariants = VariantProps<typeof selectVariants>;\n"
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\n\nexport const selectVariants = cva(\n  [\n    'w-full rounded-lg border bg-background appearance-none cursor-pointer',\n    'transition-colors duration-(--transition-fast)',\n    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',\n    'disabled:cursor-not-allowed disabled:opacity-50',\n    'border-border',\n  ],\n  {\n    variants: {\n      size: {\n        sm: 'h-8 pl-3 pr-9 text-sm',\n        md: 'h-10 pl-4 pr-10 text-sm',\n        lg: 'h-12 pl-4 pr-11 text-base',\n      },\n    },\n    defaultVariants: {\n      size: 'md',\n    },\n  }\n);\n\nexport type SelectVariants = VariantProps<typeof selectVariants>;\n"
     },
     {
       "path": "src/components/ui/form/Select/index.ts",
@@ -41,7 +41,7 @@
       "content": "export { default } from './Select.astro';\nexport { Select } from './Select';\nexport { selectVariants, type SelectVariants } from './select.variants';\n"
     }
   ],
-  "docs": "---\nimport Select from '@/components/ui/form/Select/Select.astro';\n---\n\n<Select\n  name=\"plan\"\n  label=\"Plan\"\n  placeholder=\"Choose a plan\"\n  options={[\n    { value: 'starter', label: 'Starter' },\n    { value: 'pro', label: 'Pro' },\n  ]}\n/>",
+  "docs": "---\nimport Select from '@/components/ui/form/Select/Select.astro';\n---\n\n<Select\n  class=\"w-full max-w-xs\"\n  name=\"plan\"\n  label=\"Plan\"\n  placeholder=\"Choose a plan\"\n  hint=\"You can change plans at any time.\"\n  options={[\n    { value: 'starter', label: 'Starter, free' },\n    { value: 'pro', label: 'Pro, $29 a month' },\n    { value: 'team', label: 'Team, $79 a month' },\n  ]}\n/>",
   "meta": {
     "group": "form",
     "react": true,

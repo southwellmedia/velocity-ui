@@ -1,7 +1,10 @@
 ---
 // Made by scripts/sync.mjs from the registry example of "label". Don't edit: write src/previews/custom/label.astro instead.
 import Label from '@/components/ui/form/Label/Label.astro';
+import Input from '@/components/ui/form/Input/Input.astro';
 ---
 
-<Label for="company" required>Company</Label>
-<input id="company" name="company" required />
+<div class="grid w-full max-w-xs gap-1.5">
+  <Label for="company" required>Company</Label>
+  <Input id="company" name="company" placeholder="Acme Inc." required />
+</div>

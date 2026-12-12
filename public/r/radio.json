@@ -40,7 +40,7 @@
       "content": "export { default } from './Radio.astro';\nexport { Radio } from './Radio';\nexport { radioCircleVariants, radioCardVariants, type RadioVariants } from './radio.variants';\n"
     }
   ],
-  "docs": "---\nimport Radio from '@/components/ui/form/Radio/Radio.astro';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\n---\n\n<fieldset class=\"space-y-3\">\n  <legend class=\"text-sm font-medium\">Billing</legend>\n  <Radio name=\"billing\" value=\"monthly\" label=\"Monthly\" checked />\n  <Radio name=\"billing\" value=\"yearly\" label=\"Yearly\" description=\"Two months free\" variant=\"card\">\n    <Icon slot=\"media\" name=\"calendar\" />\n  </Radio>\n</fieldset>",
+  "docs": "---\nimport Radio from '@/components/ui/form/Radio/Radio.astro';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\n---\n\n<fieldset class=\"grid w-full max-w-sm gap-3\">\n  <legend class=\"mb-3 text-sm font-medium\">Billing</legend>\n  <Radio name=\"billing\" value=\"monthly\" label=\"Monthly\" description=\"$29 a month, cancel any time\" variant=\"card\" checked>\n    <Icon slot=\"media\" name=\"calendar-days\" />\n  </Radio>\n  <Radio name=\"billing\" value=\"yearly\" label=\"Yearly\" description=\"$290 a year, two months free\" variant=\"card\">\n    <Icon slot=\"media\" name=\"calendar-check\" />\n  </Radio>\n</fieldset>",
   "meta": {
     "group": "form",
     "react": true,

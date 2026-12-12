@@ -78,7 +78,7 @@ export const installCommand = (name: string) => `${CLI} add ${name}`;
 
 /** Sections, heroes and bars fill the width; everything else is centred. */
 export const isWide = (c: Pick<Component, 'name' | 'group'>) =>
-  (['sections', 'hero'].includes(c.group) && c.name !== 'hours') || c.name === 'announcement-bar';
+  (['sections', 'hero'].includes(c.group) && c.name !== 'hours') || ['announcement-bar', 'page-header', 'section'].includes(c.name);
 
 /** Words for a page's head: `<h1>` and the like as plain words. */
 export const plainText = (text: string) => text.replace(/<\/?([a-z][\w-]*)\s*\/?>/gi, '$1');

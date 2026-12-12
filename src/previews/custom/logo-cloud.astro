@@ -2,10 +2,28 @@
 // Hand-written preview: the registry example imports logo files a project has.
 import LogoCloud from '@/components/blocks/LogoCloud.astro';
 
-// Wordmarks drawn as SVG, so the docs ship no logo files.
-const wordmark = (name: string) =>
-  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${name.length * 15 + 8}' height='40'><text x='4' y='28' font-family='Arial, sans-serif' font-size='24' font-weight='700' fill='#71717a'>${name}</text></svg>`)}`;
-const logos = ['Northline', 'Oakhaven', 'Plinth', 'Velocity Health'].map((name) => ({ name, src: wordmark(name) }));
+// Sample logos drawn as SVG (a mark and a wordmark), so the docs ship no logo files.
+const marks: Record<string, string> = {
+  circle: "<circle cx='14' cy='20' r='10'/>",
+  square: "<rect x='4' y='10' width='20' height='20' rx='5'/>",
+  triangle: "<path d='M14 9 25 30H3z'/>",
+  ring: "<circle cx='14' cy='20' r='8' fill='none' stroke='#71717a' stroke-width='4'/>",
+  bars: "<rect x='4' y='12' width='5' height='18' rx='1.5'/><rect x='11.5' y='8' width='5' height='22' rx='1.5'/><rect x='19' y='16' width='5' height='14' rx='1.5'/>",
+  diamond: "<path d='M14 8 26 20 14 32 2 20z'/>",
+};
+const logo = (name: string, mark: string, weight = 700) => ({
+  name,
+  src: `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' width='${name.length * 12 + 40}' height='40' fill='#71717a'>${marks[mark]}<text x='34' y='27' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='${weight}' letter-spacing='-0.4'>${name}</text></svg>`
+  )}`,
+});
+const logos = [
+  logo('Northline', 'triangle'),
+  logo('Oakhaven', 'circle', 600),
+  logo('Plinth', 'square'),
+  logo('Halcyon', 'ring', 600),
+  logo('Meridian', 'bars'),
+];
 ---
 
 <LogoCloud label="Trusted by teams at" logos={logos} />

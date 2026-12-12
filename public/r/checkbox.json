@@ -41,7 +41,7 @@
       "content": "export { default } from './Checkbox.astro';\nexport { Checkbox } from './Checkbox';\nexport { checkboxBoxVariants, type CheckboxVariants } from './checkbox.variants';\n"
     }
   ],
-  "docs": "---\nimport Checkbox from '@/components/ui/form/Checkbox/Checkbox.astro';\n---\n\n<Checkbox name=\"updates\" label=\"Send me product updates\" description=\"You can unsubscribe at any time.\" />\n\n<Checkbox name=\"terms\" required>\n  I agree to the <a href=\"/terms\" class=\"underline\">terms</a>\n</Checkbox>",
+  "docs": "---\nimport Checkbox from '@/components/ui/form/Checkbox/Checkbox.astro';\n---\n\n<div class=\"grid gap-4\">\n  <Checkbox name=\"updates\" label=\"Send me product updates\" description=\"One email a month. Unsubscribe at any time.\" checked />\n  <Checkbox name=\"terms\" required>\n    I agree to the <a href=\"/terms\" class=\"underline underline-offset-2\">terms</a>\n  </Checkbox>\n</div>",
   "meta": {
     "group": "form",
     "react": true,

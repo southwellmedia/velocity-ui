@@ -25,7 +25,7 @@
       "content": "export { default } from './HoverCard.astro';\n"
     }
   ],
-  "docs": "---\nimport HoverCard from '@/components/ui/overlay/HoverCard/HoverCard.astro';\n---\n\n<p>Designed by{' '}\n  <HoverCard>\n    <a slot=\"trigger\" href=\"/team/ana\">Ana Ruiz</a>\n    <span class=\"block font-medium\">Ana Ruiz</span>\n    <span class=\"text-foreground-muted block text-sm\">Lead designer, 9 years at the studio.</span>\n  </HoverCard>\n</p>",
+  "docs": "---\nimport HoverCard from '@/components/ui/overlay/HoverCard/HoverCard.astro';\n---\n\n<p class=\"text-sm\">Designed by{' '}\n  <HoverCard>\n    <a slot=\"trigger\" href=\"/team/ana\" class=\"font-medium underline decoration-border underline-offset-4 hover:decoration-current\">Ana Ruiz</a>\n    <span class=\"block font-medium\">Ana Ruiz</span>\n    <span class=\"text-foreground-muted block text-sm\">Lead designer, 9 years at the studio.</span>\n  </HoverCard>\n</p>",
   "meta": {
     "group": "overlay",
     "react": false,

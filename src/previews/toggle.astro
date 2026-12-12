@@ -3,5 +3,9 @@
 import Toggle from '@/components/ui/form/Toggle/Toggle.astro';
 ---
 
-<Toggle label="Bold" icon="bold" iconOnly />
-<Toggle name="open" value="1" variant="outline">Open now</Toggle>
+<div class="border-border flex items-center gap-1 rounded-lg border p-1">
+  <Toggle label="Bold" icon="bold" iconOnly pressed />
+  <Toggle label="Italic" icon="italic" iconOnly />
+  <Toggle label="Underline" icon="underline" iconOnly />
+</div>
+<Toggle name="open" value="1" variant="outline" icon="clock">Open now</Toggle>

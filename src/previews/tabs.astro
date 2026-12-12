@@ -3,7 +3,17 @@
 import Tabs from '@/components/ui/overlay/Tabs/Tabs.astro';
 ---
 
-<Tabs tabs={[{ id: 'overview', label: 'Overview' }, { id: 'pricing', label: 'Pricing' }]}>
-  <div data-tab-content="overview">Overview content</div>
-  <div data-tab-content="pricing">Pricing content</div>
+<Tabs tabs={[{ id: 'overview', label: 'Overview' }, { id: 'pricing', label: 'Pricing' }, { id: 'faq', label: 'FAQ' }]}>
+  <div data-tab-content="overview">
+    <p class="text-foreground font-medium">A site that's fast from the first page.</p>
+    <p class="text-foreground-muted mt-1 text-sm">Static pages, translated routes and an accessible design system, ready to deploy.</p>
+  </div>
+  <div data-tab-content="pricing">
+    <p class="text-foreground font-medium">Free and MIT licensed.</p>
+    <p class="text-foreground-muted mt-1 text-sm">Premium templates start at $49.</p>
+  </div>
+  <div data-tab-content="faq">
+    <p class="text-foreground font-medium">Can I use it for client work?</p>
+    <p class="text-foreground-muted mt-1 text-sm">Yes, on as many sites as you like.</p>
+  </div>
 </Tabs>

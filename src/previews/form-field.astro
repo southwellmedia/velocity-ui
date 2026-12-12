@@ -3,6 +3,14 @@
 import FormField from '@/components/patterns/FormField.astro';
 ---
 
-<FormField label="Favorite color" for="color" hint="Pick any color." required>
-  <input slot="input" id="color" type="color" name="color" aria-describedby="color-hint" class="h-10 w-16 rounded-md border border-border" />
-</FormField>
+<div class="grid w-full max-w-sm gap-5">
+  <FormField label="Site address" for="subdomain" error="That address is taken. Try another." required>
+    <div slot="input" class="border-destructive bg-background focus-within:ring-ring flex h-10 overflow-hidden rounded-lg border text-sm focus-within:ring-2">
+      <input id="subdomain" name="subdomain" value="northline" aria-invalid="true" aria-describedby="subdomain-error" class="min-w-0 flex-1 bg-transparent px-3 outline-none" />
+      <span class="bg-background-secondary text-foreground-muted border-border flex items-center border-l px-3">.velocity.site</span>
+    </div>
+  </FormField>
+  <FormField label="Launch date" for="launch" hint="We'll have a preview ready a week before.">
+    <input slot="input" id="launch" type="date" name="launch" value="2027-02-01" aria-describedby="launch-hint" class="border-border bg-background text-foreground focus-visible:ring-ring h-10 w-full rounded-lg border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none" />
+  </FormField>
+</div>

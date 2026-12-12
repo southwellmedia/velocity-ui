@@ -4,11 +4,14 @@ import Select from '@/components/ui/form/Select/Select.astro';
 ---
 
 <Select size="sm"
+  class="w-full max-w-xs"
   name="plan"
   label="Plan"
   placeholder="Choose a plan"
+  hint="You can change plans at any time."
   options={[
-    { value: 'starter', label: 'Starter' },
-    { value: 'pro', label: 'Pro' },
+    { value: 'starter', label: 'Starter, free' },
+    { value: 'pro', label: 'Pro, $29 a month' },
+    { value: 'team', label: 'Team, $79 a month' },
   ]}
 />

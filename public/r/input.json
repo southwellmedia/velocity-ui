@@ -40,7 +40,7 @@
       "content": "export { default } from './Input.astro';\nexport { Input } from './Input';\nexport { inputVariants, inputSizeConfig, type InputVariants } from './input.variants';\n"
     }
   ],
-  "docs": "---\nimport Input from '@/components/ui/form/Input/Input.astro';\n---\n\n<Input name=\"email\" type=\"email\" label=\"Email\" hint=\"We never share it.\" leadingIcon=\"mail\" required />",
+  "docs": "---\nimport Input from '@/components/ui/form/Input/Input.astro';\n---\n\n<Input class=\"w-full max-w-xs\" name=\"email\" type=\"email\" label=\"Email\" placeholder=\"you@example.com\" hint=\"We never share it.\" leadingIcon=\"mail\" required />",
   "meta": {
     "group": "form",
     "react": true,

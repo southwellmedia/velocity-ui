@@ -9,7 +9,8 @@
   ],
   "dependencies": [],
   "registryDependencies": [
-    "https://ui.deployvelocity.com/r/init.json"
+    "https://ui.deployvelocity.com/r/init.json",
+    "https://ui.deployvelocity.com/r/input.json"
   ],
   "files": [
     {
@@ -25,7 +26,7 @@
       "content": "export { default } from './Label.astro';\n"
     }
   ],
-  "docs": "---\nimport Label from '@/components/ui/form/Label/Label.astro';\n---\n\n<Label for=\"company\" required>Company</Label>\n<input id=\"company\" name=\"company\" required />",
+  "docs": "---\nimport Label from '@/components/ui/form/Label/Label.astro';\nimport Input from '@/components/ui/form/Input/Input.astro';\n---\n\n<div class=\"grid w-full max-w-xs gap-1.5\">\n  <Label for=\"company\" required>Company</Label>\n  <Input id=\"company\" name=\"company\" placeholder=\"Acme Inc.\" required />\n</div>",
   "meta": {
     "group": "form",
     "react": false,
