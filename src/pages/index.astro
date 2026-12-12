@@ -17,14 +17,15 @@ import Kbd from '@/components/ui/content/Kbd/Kbd.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import StatCard from '@/components/patterns/StatCard.astro';
 import { CLI, components, grouped } from '@/lib/site/docs';
+import { PRO_CHECKOUT, PRO_PRICE, proBlocks } from '@/lib/site/pro';
 
 const facts = [
-  { icon: 'copy', title: 'Copied in, yours to change', text: 'Components land in your project as source files. No package to update, no styles to override.' },
-  { icon: 'accessibility', title: 'Accessible by default', text: 'Native dialogs and popovers, full keyboard support, every component checked with axe in light and dark.' },
-  { icon: 'languages', title: 'Translated', text: 'Built-in labels in English, Spanish and French, read from the page’s language. Add your own in one file.' },
-  { icon: 'palette', title: 'Themed with tokens', text: 'OKLCH design tokens and light and dark themes. Change a few variables and every component follows.' },
-  { icon: 'zap', title: 'Astro first, React too', text: 'Zero-JavaScript Astro components, with React versions where an island needs one.' },
-  { icon: 'blocks', title: 'Sections included', text: 'Heroes, feature grids, pricing, testimonials and more, built from the same parts.' },
+  { id: 'copy', icon: 'copy', title: 'Copied in, yours to change', text: 'Components land in your project as source files. No package to update, no styles to override.' },
+  { id: 'a11y', icon: 'accessibility', title: 'Accessible by default', text: 'Native dialogs and popovers, full keyboard support, every component checked with axe in light and dark.' },
+  { id: 'i18n', icon: 'languages', title: 'Translated', text: 'Built-in labels in English, Spanish and French, read from the page’s language. Add your own in one file.' },
+  { id: 'tokens', icon: 'palette', title: 'Themed with tokens', text: 'OKLCH design tokens and light and dark themes. Change a few variables and every component follows.' },
+  { id: 'react', icon: 'zap', title: 'Astro first, React too', text: 'Zero-JavaScript Astro components, with React versions where an island needs one.' },
+  { id: 'sections', icon: 'blocks', title: 'Sections included', text: 'Heroes, feature grids, pricing, testimonials and more, built from the same parts.' },
 ];
 ---
 
@@ -98,16 +99,96 @@ const facts = [
       </div>
     </section>
 
+    <section class="border-t border-border" aria-labelledby="pro">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div class="invert-section pro-band relative isolate overflow-hidden rounded-2xl border border-border bg-background px-6 py-10 text-foreground sm:px-10 sm:py-12">
+          <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-xl">
+              <Badge variant="brand" size="sm" pill class="shadow-none text-brand-300"><Icon name="sparkles" size="xs" />Velocity UI Pro</Badge>
+              <h2 id="pro" class="mt-4 text-3xl font-semibold tracking-tight text-balance text-foreground">Blocks that make a site feel expensive.</h2>
+              <p class="mt-3 text-pretty text-foreground-secondary">{proBlocks.length} animated sections built on Velocity UI: WebGL backdrops, booking flows, auth, pricing and more. One price, every block, updates included.</p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <Button variant="brand" href="/pro/" trailingIcon="arrow-right">See the Pro blocks</Button>
+                <Button variant="outline" href={PRO_CHECKOUT}>{`Get Pro, ${PRO_PRICE}`}</Button>
+              </div>
+            </div>
+            <ul class="flex max-w-md flex-wrap gap-2 lg:justify-end">
+              {proBlocks.map((b) => (
+                <li><a href={`/pro/${b.name}/`} class="inline-flex items-center rounded-full border border-border bg-background/60 px-3 py-1 text-[0.8125rem] text-foreground-secondary backdrop-blur transition-colors hover:border-brand-500/60 hover:text-foreground">{b.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="border-t border-border" aria-labelledby="why">
       <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <p class="text-[0.8125rem] font-medium text-brand-600 dark:text-brand-400">Why Velocity UI</p>
         <h2 id="why" class="mt-2 max-w-xl text-3xl font-semibold tracking-tight text-foreground">The parts a real site needs, done properly.</h2>
-        <ul class="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {facts.map((fact) => (
-            <li class="bg-background p-6">
-              <Icon name={fact.icon} size="sm" class="text-foreground" />
-              <h3 class="mt-4 text-sm font-medium text-foreground">{fact.title}</h3>
-              <p class="mt-1.5 text-[0.8125rem] leading-relaxed text-foreground-muted">{fact.text}</p>
+            <li class="group flex flex-col overflow-hidden rounded-2xl border border-border bg-background transition-colors hover:border-border-strong">
+              <div class="fact-stage relative flex h-40 items-center justify-center overflow-hidden border-b border-border bg-background-secondary/50 px-6" aria-hidden="true">
+                {fact.id === 'copy' && (
+                  <div class="w-full max-w-72 rounded-lg border border-border bg-background p-3 font-mono text-[0.6875rem] leading-6 whitespace-nowrap text-foreground-muted shadow-sm">
+                    <p class="text-foreground"><span class="text-brand-600 dark:text-brand-400">$</span> npx @velocity-astro/ui add dialog</p>
+                    <p class="flex items-center gap-1.5"><Icon name="check" size="xs" class="text-[var(--success)]" />ui/overlay/Dialog.astro</p>
+                    <p class="flex items-center gap-1.5"><Icon name="check" size="xs" class="text-[var(--success)]" />dialog.variants.ts</p>
+                  </div>
+                )}
+                {fact.id === 'a11y' && (
+                  <div class="flex flex-col items-center gap-3">
+                    <div class="flex items-center gap-1.5"><Kbd>Tab</Kbd><Kbd>Enter</Kbd><Kbd>Esc</Kbd><Kbd>↑</Kbd><Kbd>↓</Kbd></div>
+                    <Badge variant="success" size="sm" pill class="shadow-none"><Icon name="shield-check" size="xs" />axe: 0 violations, light and dark</Badge>
+                  </div>
+                )}
+                {fact.id === 'i18n' && (
+                  <div class="flex flex-col gap-2">
+                    {[['EN', 'Close dialog'], ['ES', 'Cerrar diálogo'], ['FR', 'Fermer la boîte']].map(([code, word], i) => (
+                      <span class:list={['flex items-center gap-2.5 rounded-full border border-border bg-background py-1 pl-1 pr-3.5 text-xs text-foreground shadow-sm', i === 1 && 'translate-x-5', i === 2 && 'translate-x-10']}>
+                        <Badge variant={i === 0 ? 'brand' : 'default'} size="sm" pill class:list={['font-mono shadow-none', i === 0 && 'text-brand-700 dark:text-brand-400']}>{code}</Badge>{word}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {fact.id === 'tokens' && (
+                  <div class="flex flex-col items-center gap-3">
+                    <div class="flex -space-x-2">
+                      {['bg-brand-200', 'bg-brand-300', 'bg-brand-400', 'bg-brand-500', 'bg-brand-600', 'bg-brand-700', 'bg-brand-800'].map((c) => <span class:list={['size-8 rounded-full ring-2 ring-background', c]} />)}
+                    </div>
+                    <code class="rounded-md border border-border bg-background px-2 py-1 font-mono text-[0.6875rem] text-foreground-muted">--brand-500 → every part</code>
+                  </div>
+                )}
+                {fact.id === 'react' && (
+                  <div class="flex items-center gap-3">
+                    <span class="flex flex-col items-center gap-2 rounded-xl border border-border bg-background px-5 py-4 shadow-sm">
+                      <Icon name="rocket" size="md" class="text-brand-600 dark:text-brand-400" />
+                      <span class="text-xs font-medium text-foreground">Astro</span>
+                      <Badge variant="success" size="sm" pill class="shadow-none">0 KB JS</Badge>
+                    </span>
+                    <Icon name="plus" size="sm" class="text-foreground-muted" />
+                    <span class="flex flex-col items-center gap-2 rounded-xl border border-border bg-background px-5 py-4 shadow-sm">
+                      <Icon name="atom" size="md" class="text-[var(--info)]" />
+                      <span class="text-xs font-medium text-foreground">React</span>
+                      <Badge variant="info" size="sm" pill class="shadow-none">{`${components.filter((c) => c.react).length} in React`}</Badge>
+                    </span>
+                  </div>
+                )}
+                {fact.id === 'sections' && (
+                  <div class="flex w-full max-w-56 flex-col gap-1.5">
+                    {['Hero', 'Feature grid', 'Pricing'].map((name, i) => (
+                      <span class:list={['flex items-center justify-between rounded-md border bg-background px-2.5 py-1.5 text-[0.6875rem] text-foreground shadow-sm', i === 1 ? 'border-brand-500/50 ring-2 ring-brand-500/15' : 'border-border']}>
+                        {name}<span class="h-1.5 w-10 rounded-full bg-secondary" />
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="flex items-center gap-2 text-sm font-medium text-foreground"><Icon name={fact.icon} size="sm" class="text-brand-600 dark:text-brand-400" />{fact.title}</h3>
+                <p class="mt-1.5 text-[0.8125rem] leading-relaxed text-foreground-muted">{fact.text}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -129,7 +210,7 @@ const facts = [
               <a href={`/components/${group.components[0]?.name}/`} class="group flex h-full flex-col rounded-xl border border-border p-5 transition-colors hover:border-border-strong hover:bg-secondary/40">
                 <span class="flex items-center justify-between text-sm font-medium text-foreground">
                   {group.label}
-                  <span class="font-mono text-xs font-normal text-foreground-muted">{group.components.length}</span>
+                  <Badge size="sm" pill class="tabular-nums shadow-none">{group.components.length}</Badge>
                 </span>
                 <span class="mt-2 line-clamp-2 text-[0.8125rem] leading-relaxed text-foreground-muted">{group.components.map((c) => c.title).join(', ')}</span>
               </a>
@@ -155,6 +236,15 @@ const facts = [
 </Layout>
 
 <style>
+  .pro-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 90% at 85% 10%, color-mix(in oklch, var(--color-brand-500) 38%, transparent), transparent 70%),
+      radial-gradient(50% 70% at 10% 100%, color-mix(in oklch, var(--color-brand-700) 30%, transparent), transparent 70%);
+  }
   .hero-glow {
     background:
       radial-gradient(45% 60% at 50% 0%, color-mix(in oklch, var(--brand-500) 14%, transparent), transparent 75%);
