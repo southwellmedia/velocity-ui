@@ -1,6 +1,7 @@
 ---
 /** The docs: every component by group in a side column (a menu on a phone), the page, and what's on it. */
 import Layout from './Layout.astro';
+import SiteAnnouncement from '@/components/site/SiteAnnouncement.astro';
 import SiteHeader from '@/components/site/SiteHeader.astro';
 import SiteFooter from '@/components/site/SiteFooter.astro';
 import Badge from '@/components/ui/data-display/Badge/Badge.astro';
@@ -34,6 +35,7 @@ const countBrand = 'tabular-nums shadow-none text-brand-700 dark:text-brand-400'
 ---
 
 <Layout title={title} description={description}>
+  <SiteAnnouncement />
   <SiteHeader current={section} />
   <div class="mx-auto max-w-[90rem] px-4 sm:px-6 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[15rem_minmax(0,1fr)_13rem]">
     <details class="mt-4 rounded-lg border border-border lg:hidden">

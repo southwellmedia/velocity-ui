@@ -79,6 +79,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/announcement.json",
+      "destination": "https://deployvelocity.com/api/announcement.json"
+    },
+    {
       "source": "/",
       "destination": "https://deployvelocity.com/ui/"
     },

@@ -1,0 +1,74 @@
+---
+/**
+ * The Velocity mark that builds itself, as the CMS editor's loading mark does: its three pieces
+ * arrive from their own sides as grey shapes and take their colour, the cap first. It plays once
+ * when the page opens and again whenever the pointer comes onto (or the keyboard reaches) the link
+ * it sits in (`[data-build-mark-host]`). Same as the header of deployvelocity.com. People who ask for less motion see the finished mark.
+ */
+const TOP = 'M35.1288 23.8398L45.1667 49.4151L56.2482 23.8398H87.1082C86.5647 23.3764 85.9776 22.9637 85.3616 22.5944L48.6165 0.704798C46.377 -0.0699896 43.4273 -0.439281 41.2675 0.842377L3.36286 23.3692C3.13819 23.5067 2.92801 23.666 2.72508 23.8326H35.1288V23.8398Z';
+const LEFT = 'M0.144951 28.8578C0.079723 29.2851 0.0434853 29.7123 0.0434853 30.1323L0 72.036C0 76.1778 1.95684 78.3936 5.26172 80.3631L39.4919 100.703L0.144951 28.8578Z';
+const RIGHT = 'M89.9203 28.7058L50.0588 101L86.6661 79.1539C88.7027 77.9374 90 75.0265 90 72.6442L89.9783 29.6037C89.9783 29.2923 89.9493 28.9954 89.913 28.6985L89.9203 28.7058Z';
+const pieces = [
+  { d: TOP, cls: 'bm-p1', colour: 'bm-top' },
+  { d: LEFT, cls: 'bm-p2', colour: 'logomark-side' },
+  { d: RIGHT, cls: 'bm-p3', colour: 'logomark-side' },
+];
+---
+
+<svg class="build-mark" viewBox="0 0 90 101" width="20" height="22" aria-hidden="true" focusable="false">
+  {
+    pieces.map((piece) => (
+      <g class={piece.cls}>
+        <path class="bm-grey" d={piece.d} />
+        <path class:list={['bm-colour', piece.colour]} d={piece.d} />
+      </g>
+    ))
+  }
+</svg>
+
+<style is:global>
+  .build-mark { display: block; width: 20px; height: auto; overflow: visible; }
+  .build-mark .bm-grey { fill: var(--border, #e5e5e5); }
+  .build-mark .bm-top { fill: #ee4000; }
+  .dark .build-mark .bm-grey { fill: oklch(32% 0 0); }
+  .build-mark g { transform-box: fill-box; }
+  .build-mark .bm-p1 { --x: 0px; --y: -18px; }
+  .build-mark .bm-p2 { --x: -18px; --y: 10px; --d: 110ms; }
+  .build-mark .bm-p3 { --x: 18px; --y: 10px; --d: 220ms; }
+  /* Plays as the page opens; each toggle of .flip swaps to an identical animation, which plays it again. */
+  .build-mark g { animation: build-mark-arrive 760ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both; }
+  .build-mark .bm-colour { animation: build-mark-colour 900ms cubic-bezier(0.2, 0, 0, 1) var(--d, 0ms) both; }
+  .build-mark.flip g { animation-name: build-mark-arrive-again; }
+  .build-mark.flip .bm-colour { animation-name: build-mark-colour-again; }
+  @keyframes build-mark-arrive { 0% { opacity: 0; transform: translate(var(--x), var(--y)); } 100% { opacity: 1; transform: translate(0, 0); } }
+  @keyframes build-mark-arrive-again { 0% { opacity: 0; transform: translate(var(--x), var(--y)); } 100% { opacity: 1; transform: translate(0, 0); } }
+  @keyframes build-mark-colour { 0%, 40% { opacity: 0; } 85%, 100% { opacity: 1; } }
+  @keyframes build-mark-colour-again { 0%, 40% { opacity: 0; } 85%, 100% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .build-mark g, .build-mark .bm-colour { animation: none; }
+  }
+</style>
+
+<script>
+  // The mark builds as the page opens (CSS). Each time the pointer or the keyboard comes to its
+  // link, once the last build is over, it builds again.
+  const init = () => {
+    for (const mark of document.querySelectorAll<SVGElement>('.build-mark')) {
+      if (mark.dataset['ready']) continue;
+      mark.dataset['ready'] = '1';
+      let busy = true;
+      const last = mark.querySelector('.bm-p3 .bm-colour');
+      last?.addEventListener('animationend', () => (busy = false));
+      const again = () => {
+        if (busy) return;
+        busy = true;
+        mark.classList.toggle('flip');
+      };
+      const host = mark.closest('[data-build-mark-host]');
+      host?.addEventListener('pointerenter', again);
+      host?.addEventListener('focusin', again);
+    }
+  };
+  init();
+  document.addEventListener('astro:after-swap', init);
+</script>
