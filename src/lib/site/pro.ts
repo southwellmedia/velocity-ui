@@ -43,6 +43,176 @@ import shot from '@/assets/dashboard.png';
 </HeroShowcase>`,
   },
   {
+    name: 'hero-pearl',
+    title: 'Hero: Pearl',
+    description: "A centred opening on soft folds of pearl light (the Eclipse sky in dark mode), with a window below that settles flat as it arrives and shows a live editor typing your headlines. Swap the editor for your own picture with the media slot.",
+    motion: "Folds of light (WebGL), the window settles, words type",
+    usage: `---
+import HeroPearl from '@/components/pro/HeroPearl/HeroPearl.astro';
+---
+
+<HeroPearl
+  badge={{ tag: 'New', label: 'Edit any section right on the page', href: '/changelog' }}
+  title="Sites your clients edit without calling you"
+  highlight="edit"
+  lead="Hand over a site that is finished, fast and theirs to change."
+  actions={[{ label: 'Start building', href: '/start' }, { label: 'See it live', href: '/demo' }]}
+  demo={{
+    address: 'northline.studio/admin',
+    site: 'Northline studio',
+    titles: ['Brand and web for teams who sweat the details', 'Websites your customers remember'],
+    editor: 'Dana is editing',
+  }}
+/>
+
+<!-- or your own picture in the window -->
+<HeroPearl title="…">
+  <img slot="media" src="/editor.png" alt="The editor" />
+</HeroPearl>`,
+  },
+  {
+    name: 'hero-canvas',
+    title: 'Hero: Canvas',
+    description: "A split opening that shows editing as it happens: a section bar in glass with your palette as swatches, a card that recolours itself, a cursor at work and a row of faces as proof.",
+    motion: "The card recolours, the cursor drifts",
+    usage: `---
+import HeroCanvas from '@/components/pro/HeroCanvas/HeroCanvas.astro';
+---
+
+<HeroCanvas
+  badge={{ tag: 'Live', label: 'Changes appear as they are typed' }}
+  title="Change the page by touching the page."
+  lead="Click a heading and type. Pick a colour from your palette."
+  actions={[{ label: 'Try the editor', href: '/demo' }, { label: 'Watch 60s', href: '#video', icon: 'play' }]}
+  proof={{ people: ['AM', 'JK', 'RS', 'LT'], text: 'Used by small studios and their clients' }}
+  site={{ name: 'Copperleaf Dental', title: 'Gentle care for the whole family', button: 'Book a visit', points: ['Same-week visits', 'Kids welcome', 'Open Saturdays'] }}
+  palette={['#ea580c', '#2563eb', '#0f766e', '#be185d']}
+  cursor="Maya"
+/>`,
+  },
+  {
+    name: 'hero-eclipse',
+    title: 'Hero: Eclipse',
+    description: "The edge of a planet at sunrise, lit in your brand colour under slow stars. The title sits above the horizon and your logos stand on the planet. A dark scene by design: it stays dark on a light site, like a night photograph.",
+    motion: "Breathing atmosphere and stars (WebGL)",
+    usage: `---
+import HeroEclipse from '@/components/pro/HeroEclipse/HeroEclipse.astro';
+---
+
+<HeroEclipse
+  badge={{ tag: '2.0', label: 'Out of beta', href: '/changelog' }}
+  title="Launch the site the night before. Sleep anyway."
+  lead="Pages that load before the click lands, on any host."
+  actions={[{ label: 'Start the trial', href: '/start' }, { label: 'Read the docs', href: '/docs' }]}
+  logos={[{ name: 'Northline', src: '/logos/northline.svg' }, { name: 'Oakhaven', wordmark: 'serif' }]}
+  horizon="low"
+/>`,
+  },
+  {
+    name: 'hero-devices',
+    title: 'Hero: Devices',
+    description: "The site on a laptop and a phone side by side, the phone stepping through a booking. Use your own screenshots or let the brand-coloured art stand in, with points ticked beside the title.",
+    motion: "The phone steps through its slots, the laptop settles",
+    usage: `---
+import HeroDevices from '@/components/pro/HeroDevices/HeroDevices.astro';
+import menu from '@/assets/menu.jpg';
+---
+
+<HeroDevices
+  title="A table by the fire, two taps away."
+  lead="Seasonal plates, a short wine list and a room that stays warm all winter."
+  points={['Tables held for 15 minutes', 'Menus change every Thursday']}
+  actions={[{ label: 'Book a table', href: '/book', variant: 'primary' }, { label: 'See the menu', href: '/menu' }]}
+  laptop={{ address: 'oakhaven.kitchen', image: menu, alt: 'The winter menu' }}
+  phone={{ title: 'Tonight', label: 'Party of 2 · Friday', slots: ['6:00', '7:30', '8:15', '9:00'], cta: 'Reserve' }}
+/>`,
+  },
+  {
+    name: 'hero-command',
+    title: 'Hero: Command',
+    description: "One command, typed out in a field lit by a turning ring of light, with a copy button that works and the results it gives ticked off underneath. For a developer tool, a CLI or an install step.",
+    motion: "Typing commands, turning ring",
+    usage: `---
+import HeroCommand from '@/components/pro/HeroCommand/HeroCommand.astro';
+---
+
+<HeroCommand
+  badge={{ tag: 'v4', label: 'Now with a diff before every change', href: '/changelog' }}
+  title="One command. A finished section."
+  lead="Copies the component into your project, styled with your tokens."
+  commands={[
+    { command: 'npx kestrel add hero-pearl', results: ['Copied hero-pearl.astro', 'Uses your tokens'] },
+    { command: 'npx kestrel add auth-passkey', results: ['Copied auth-passkey.astro', 'No new packages'] },
+  ]}
+  actions={[{ label: 'Read the docs', href: '/docs' }, { label: 'View on GitHub', href: 'https://github.com/…', icon: 'github' }]}
+/>`,
+  },
+  {
+    name: 'hero-booking',
+    title: 'Hero: Book now',
+    description: "An opening with a booking card that really works: choose a day and a time (taken times are crossed out), see the appointment in the ticket line and send it. A rating sits above the title.",
+    motion: "Days and times answer at once, the ticket updates",
+    usage: `---
+import HeroBooking from '@/components/pro/HeroBooking/HeroBooking.astro';
+---
+
+<HeroBooking
+  rating={{ value: 4.9, label: '4.9 out of 5', count: '310 reviews' }}
+  title="Gentle care. Booked in a minute."
+  lead="Check-ups, cleaning and emergency visits for the whole family."
+  actions={[{ label: 'See treatments', href: '/treatments', variant: 'outline' }]}
+  booking={{
+    title: 'Choose a time',
+    month: 'December',
+    service: 'Check-up',
+    action: '/api/book',
+    days: [
+      { label: 'Mon', date: '14', value: '2026-12-14', taken: ['9:00'] },
+      { label: 'Tue', date: '15', value: '2026-12-15' },
+    ],
+    times: ['9:00', '9:45', '10:30', '11:15', '1:30', '2:15'],
+    submit: 'Book',
+  }}
+/>`,
+  },
+  {
+    name: 'hero-horizon',
+    title: 'Hero: Horizon',
+    description: "A centred title over a glowing line chart that climbs to a marked point, with the numbers that matter counting up beside it. For a report, a launch or a result worth showing.",
+    motion: "The line draws, the numbers count up",
+    usage: `---
+import HeroHorizon from '@/components/pro/HeroHorizon/HeroHorizon.astro';
+---
+
+<HeroHorizon
+  badge={{ tag: 'Report', label: 'What a faster site did for 40 shops', href: '/report' }}
+  title="Every second you cut shows up here."
+  lead="Week by week, what visitors do with the time they get back."
+  actions={[{ label: 'See your numbers', href: '/report' }]}
+  points={[18, 20, 19, 23, 27, 26, 31, 36, 42, 47, 55, 62, 70, 83, 90]}
+  marker={{ label: 'Bookings', value: '+38%' }}
+  stats={[{ value: 1.2, decimals: 1, suffix: 's', label: 'Median load' }, { value: 38, prefix: '+', suffix: '%', label: 'Bookings' }]}
+/>`,
+  },
+  {
+    name: 'hero-orbit',
+    title: 'Hero: Orbit',
+    description: "A waitlist opening: rings of light turn slowly around the title with the initials of people already on the list, and one field signs a visitor up. Says thank you in place when it has nowhere to post.",
+    motion: "Turning rings and travelling arcs of light",
+    usage: `---
+import HeroOrbit from '@/components/pro/HeroOrbit/HeroOrbit.astro';
+---
+
+<HeroOrbit
+  badge={{ tag: 'Soon', label: 'Brightwater opens in March' }}
+  title="Be first in the water."
+  lead="Members on the list choose their hours first."
+  form={{ action: '/api/waitlist', label: 'Email', placeholder: 'you@example.com', submit: 'Join the list', done: 'You’re on the list.' }}
+  people={['RS', 'AM', 'OP', 'MV', 'LT', 'JK', 'HW']}
+  count="1,240 people waiting"
+/>`,
+  },
+  {
     name: 'bento-features',
     title: 'Bento features',
     description: 'Features in a bento grid, each tile with a small live picture of what it says: a score that counts, words that change language, a theme that sweeps from light to dark.',
@@ -175,7 +345,7 @@ import FaqCta from '@/components/pro/FaqCta/FaqCta.astro';
   {
     name: 'backdrops',
     title: 'Backdrops',
-    description: 'Six living surfaces drawn on the GPU behind any section: silk, topography, halftone, nebula, embers and light rays. Each takes the theme’s colours, leans toward the pointer and ripples on a click, runs only on screen, and holds still for anyone who asks for less motion. One prop picks the look, so a client can choose it in the CMS.',
+    description: 'Eight living surfaces drawn on the GPU behind any section: silk, topography, halftone, pearl folds of light, nebula, embers, light rays and the Eclipse sky. Each takes the theme’s colours, leans toward the pointer and ripples on a click, runs only on screen, and holds still for anyone who asks for less motion. One prop picks the look, so a client can choose it in the CMS.',
     motion: 'WebGL surfaces that follow the pointer and ripple on a click',
     usage: `---
 import Band from '@/components/blocks/Band.astro';
@@ -208,6 +378,122 @@ import AuthSplit from '@/components/pro/AuthSplit/AuthSplit.astro';
   backdrop="nebula"
   panel={{ quote: 'Nobody has asked us how to edit a page since.', name: 'Maya Chen', role: 'Founder' }}
   fullscreen
+/>`,
+  },
+  {
+    name: 'auth-scene',
+    title: 'Sign in: Split with a scene',
+    description: "The form on one side and a lit panel on the other, with a quote in glass and a toast that arrives a moment later. Pearl light in light mode, the Eclipse sky in dark.",
+    motion: "Drifting light (WebGL), arriving toast",
+    usage: `---
+import AuthScene from '@/components/pro/AuthScene/AuthScene.astro';
+---
+
+<AuthScene
+  title="Welcome back"
+  lead="Sign in to keep working on your sites."
+  action="/api/auth/sign-in"
+  forgotHref="/forgot"
+  providers={[{ label: 'Google', href: '/api/auth/google', icon: 'google' }, { label: 'GitHub', href: '/api/auth/github', icon: 'github' }]}
+  footer={{ text: 'New here?', link: 'Create an account', href: '/sign-up' }}
+  toast={{ title: 'Home page published', text: 'Live a second later' }}
+  quote={{ text: 'Support calls went from weekly to almost never.', name: 'Ana Moreno', role: 'Studio lead' }}
+  fullscreen
+/>`,
+  },
+  {
+    name: 'auth-passkey',
+    title: 'Sign in: Passkey',
+    description: "A glowing key tile with a fingerprint being read and rings going out from it, the device used last time, one button and a link by email for any device without a passkey.",
+    motion: "Rings go out, the fingerprint is read",
+    usage: `---
+import AuthPasskey from '@/components/pro/AuthPasskey/AuthPasskey.astro';
+---
+
+<AuthPasskey
+  title="Sign in with your passkey"
+  lead="Use Face ID, Touch ID or your device's lock. Nothing to remember."
+  device="Dana's MacBook · used today"
+  emailHref="/sign-in/email"
+/>
+
+<script>
+  // With no href, the button sends pro:passkey: ask the browser here
+  document.addEventListener('pro:passkey', () => signIn.passkey());
+</script>`,
+  },
+  {
+    name: 'auth-code',
+    title: 'Sign in: Code from your inbox',
+    description: "Six boxes for a one-time code that take a pasted code at once, move on by themselves and fill from the phone’s suggestion, with a timer before a new code can be asked for. One real input underneath, so password managers fill it like any other, and the form sends itself when the last digit is in.",
+    motion: "The box in use glows, resend counts down",
+    usage: `---
+import AuthCode from '@/components/pro/AuthCode/AuthCode.astro';
+---
+
+<AuthCode
+  title="Check your inbox"
+  lead="We sent a 6-digit code to"
+  email="dana@northline.studio"
+  action="/api/auth/verify"
+  resendHref="/api/auth/resend"
+  resendAfter={30}
+/>`,
+  },
+  {
+    name: 'auth-glass',
+    title: 'Sign in: Glass on Eclipse',
+    description: "A frosted card over the Eclipse sky, lit at its lower edge by the sunrise. Sign in with another service or a link by email. A dark scene in both themes.",
+    motion: "Breathing atmosphere and stars (WebGL)",
+    usage: `---
+import AuthGlass from '@/components/pro/AuthGlass/AuthGlass.astro';
+---
+
+<AuthGlass
+  title="Sign in to Halcyon"
+  lead="Pick up where your team left off."
+  action="/api/auth/email-link"
+  emailLabel="Work email"
+  placeholder="you@company.com"
+  providers={[{ label: 'Google', href: '/api/auth/google', icon: 'google' }, { label: 'GitHub', href: '/api/auth/github', icon: 'github' }]}
+  fullscreen
+/>`,
+  },
+  {
+    name: 'auth-workspaces',
+    title: 'Sign in: Choose a site',
+    description: "After signing in, for someone with several sites or workspaces: each with its mark, its address, a live dot and their role, and a way to start a new one.",
+    motion: "Rows light up on hover and focus",
+    usage: `---
+import AuthWorkspaces from '@/components/pro/AuthWorkspaces/AuthWorkspaces.astro';
+---
+
+<AuthWorkspaces
+  title="Which site today?"
+  lead="You have access to four sites."
+  sites={[
+    { name: 'Northline studio', address: 'northline.studio', href: '/s/northline', role: 'Owner', live: true, color: '#c2410c' },
+    { name: 'Copperleaf Dental', address: 'copperleafdental.com', href: '/s/copperleaf', role: 'Editor', live: true },
+  ]}
+  newSite={{ href: '/new' }}
+/>`,
+  },
+  {
+    name: 'auth-signup-plan',
+    title: 'Sign up with the plan',
+    description: "Create the account and see exactly what it costs on one screen: a monthly / yearly switch changes the price, the saving and the total. The switch is two radio buttons sent with the form and needs no JavaScript.",
+    motion: "Prices follow the switch",
+    usage: `---
+import AuthSignupPlan from '@/components/pro/AuthSignupPlan/AuthSignupPlan.astro';
+---
+
+<AuthSignupPlan
+  title="Create your account"
+  lead="Free for 14 days, then the plan beside it."
+  action="/api/auth/sign-up"
+  plan={{ name: 'Studio', monthly: 30, yearly: 24, features: ['10 sites and unlimited editors', 'Forms, contacts and deals'] }}
+  consent="Send me the monthly product notes"
+  footer={{ text: 'Already have an account?', link: 'Sign in', href: '/sign-in' }}
 />`,
   },
   {
