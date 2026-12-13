@@ -339,7 +339,7 @@ import FaqCta from '@/components/pro/FaqCta/FaqCta.astro';
   title="Questions, answered"
   faqs={[{ question: 'Can I use it on client sites?', answer: 'Yes, on as many as you like.' }]}
   contact={{ title: 'Still deciding?', label: 'Ask a question', href: '/contact' }}
-  cta={{ title: 'Make the next site feel expensive', actions: [{ label: 'Get started', href: '/start' }] }}
+  cta={{ title: 'Ship the next site finished', actions: [{ label: 'Get started', href: '/start' }] }}
 />`,
   },
   {
