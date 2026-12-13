@@ -213,6 +213,214 @@ import HeroOrbit from '@/components/pro/HeroOrbit/HeroOrbit.astro';
 />`,
   },
   {
+    name: 'hero-search',
+    title: "Hero: Search",
+    description: "An opening section whose main action is a search: tabs that each bring their own fields and send to their own page, a large photo, and a card for the newest thing found. For homes, rentals, cars, jobs and stays.",
+    motion: "Words rise, tab panels fade in",
+    usage: `---
+import HeroSearch from '@/components/pro/HeroSearch/HeroSearch.astro';
+---
+
+<HeroSearch
+  pill="Real estate and property management"
+  title="Find a place you'll love coming home to."
+  highlight="coming home to."
+  lead="…"
+  tabs={[
+    { label: 'Buy', action: '/homes-for-sale/', submit: 'Search homes', fields: [
+      { name: 'q', label: 'Location', placeholder: 'City, neighborhood or ZIP', icon: 'map-pin', wide: true },
+      { name: 'type', label: 'Property type', options: ['Any type', 'House', 'Condo'] },
+    ] },
+    …
+  ]}
+  photo={{ src: '/photos/living.jpg', alt: '…' }}
+  spotlight={{ eyebrow: 'Just listed · Lakeshore', title: '$1,185,000', text: '6214 Lakeshore Drive', image: {…}, href: '/homes/6214' }}
+  points={['Licensed brokerage', 'Local and independent']}
+  backdrop="photo"
+/>`,
+  },
+  {
+    name: 'hero-reserve',
+    title: "Hero: Reserve bar",
+    description: "A photo across the whole width, a large line over it, and one bar to book from: guests, date and time, then the button. The answers arrive on your booking page. For restaurants, salons, studios and tours.",
+    motion: "Photo settles, words rise",
+    usage: `---
+import HeroReserve from '@/components/pro/HeroReserve/HeroReserve.astro';
+---
+
+<HeroReserve
+  eyebrow="18 Calloway Row, Portland / Dinner Tuesday to Sunday"
+  title="Dinner by candle, and by coal."
+  lead="A 40-seat dining room built around one oak fire."
+  photo={{ src: '/photos/room.jpg', alt: '' }}
+  form={{
+    action: '/reserve/', submit: 'Find a table', label: 'Book a table',
+    fields: [
+      { name: 'guests', label: 'Guests', options: ['1 guest', '2 guests', …], value: '2 guests' },
+      { name: 'date', label: 'Date', type: 'date' },
+      { name: 'time', label: 'Time', options: ['5:30 PM', '7:30 PM'] },
+    ],
+    daysAhead: 60,
+  }}
+/>`,
+  },
+  {
+    name: 'hero-quote',
+    title: "Hero: Instant quote",
+    description: "A large headline beside the pitch, then a wide photo with a price builder docked on it: choose a size, a package and extras, and the price rolls to its new value. The choices go to your booking page. For any service with a price list.",
+    motion: "Words rise, the price rolls",
+    usage: `---
+import HeroQuote from '@/components/pro/HeroQuote/HeroQuote.astro';
+---
+
+<HeroQuote
+  eyebrow="Detailing studio and mobile service · Denver"
+  title="Showroom finish," muted="kept that way."
+  lead="…"
+  actions={[{ label: 'Build your detail', href: '/book/' }, { label: 'See results', href: '/results/' }]}
+  photo={{ src: '/photos/car.jpg', alt: '…' }}
+  caption={{ label: 'In the bay', text: 'Two-stage correction and a ceramic coat' }}
+  quote={{
+    title: 'Price your detail', tag: 'Sample', currency: 'USD',
+    sizes: { label: 'Vehicle', options: [{ value: 'coupe', label: 'Coupe or hatch', factor: 1 }, …] },
+    packages: { label: 'Package', options: [{ value: 'signature', label: 'Signature', meta: '1 day · studio', price: 449 }, …] },
+    extras: { label: 'Extras', options: [{ value: 'glass', label: 'Glass coating', price: 120 }] },
+    total: 'Estimate', action: '/book/', submit: 'Book this',
+  }}
+  points={['One car per bay', 'Paint depth measured before we polish']}
+/>`,
+  },
+  {
+    name: 'hero-intake',
+    title: "Hero: Intake",
+    description: "A dark photo with the pitch beside an intake card. Two questions show who the visitor would speak with, how fees work, the first step and how fast you reply, before they send anything. For firms, clinics and advisers.",
+    motion: "Words rise, the answer changes in place",
+    usage: `---
+import HeroIntake from '@/components/pro/HeroIntake/HeroIntake.astro';
+---
+
+<HeroIntake
+  eyebrow="Attorneys at law · Boston"
+  title="When it matters, you want a lawyer who picks up." highlight="who picks up."
+  lead="…"
+  actions={[{ label: 'Request a consultation', href: '/consultation/' }, { label: 'Call (617) 555-0128', href: 'tel:+16175550128' }]}
+  photo={{ src: '/photos/office.jpg', alt: '' }}
+  intake={{
+    title: 'Free case evaluation', lead: 'Two questions. See who you would speak with.',
+    about: { label: 'It concerns', options: [{ value: 'business', label: 'A business', person: 'marian', fee: 'Fixed fee, quoted before we start' }, …] },
+    stage: { label: 'Right now', options: [{ value: 'question', label: 'I have a question first', step: 'A 30-minute call, at no charge', reply: 'Within one business day' }, …] },
+    people: [{ id: 'marian', name: 'Marian Ashcombe', photo: { src: '/people/marian.jpg', alt: '' } }],
+    speak: 'You would speak with', fee: 'Fees', step: 'First step', reply: 'Reply',
+    action: '/consultation/', submit: 'Request this consultation',
+  }}
+/>`,
+  },
+  {
+    name: 'hero-appointment',
+    title: "Hero: Appointment",
+    description: "A rounded photo stage with the pitch beside a booking card, and fact tiles across its bottom edge. Name, reason, who and when, with a choice of the best time of day, sent to your booking page. For clinics, studios and salons.",
+    motion: "Words rise, tiles follow",
+    usage: `---
+import HeroAppointment from '@/components/pro/HeroAppointment/HeroAppointment.astro';
+---
+
+<HeroAppointment
+  pill="Accepting new patients"
+  title="Care for the whole family, close to home." highlight="close to home."
+  lead="…"
+  actions={[{ label: 'Book an appointment', href: '/book/', icon: 'calendar' }, { label: 'Call (555) 010-2040', href: 'tel:…', icon: 'phone' }]}
+  photo={{ src: '/photos/visit.jpg', alt: 'A doctor talking with a patient' }}
+  booking={{
+    title: 'Book a visit', lead: 'No account needed. We confirm by text within the hour.',
+    action: '/book/', submit: 'Find a time',
+    fields: [{ name: 'name', label: 'Full name', autocomplete: 'name', wide: true }, { name: 'reason', label: 'Reason', options: ['Sick visit', 'Check-up'] }, …],
+    times: { label: 'Best time', options: ['Morning', 'Afternoon', 'Evening'] },
+    note: 'For emergencies, call 911.',
+  }}
+  facts={[{ icon: 'calendar', title: 'Open 7 days', text: 'Weekdays to 7 PM' }, …]}
+/>`,
+  },
+  {
+    name: 'hero-live',
+    title: "Hero: Live product",
+    description: "A big two-tone headline beside the pitch and an install line, then the product itself, playing: a window whose step track, chart, numbers, status and activity log move together as a control bar plays or jumps between steps. For software and apps.",
+    motion: "Plays once in view; still for reduced motion",
+    usage: `---
+import HeroLive from '@/components/pro/HeroLive/HeroLive.astro';
+---
+
+<HeroLive
+  pill="v4.2 · Scheduled rollouts" pillHref="/changelog/"
+  title="Release is a dial," muted="not a switch."
+  lead="…"
+  actions={[{ label: 'Start free', href: '/signup/' }, { label: 'Book a demo', href: '/demo/' }]}
+  install="npm i @acme/sdk" note="Free for up to five seats."
+  product={{
+    app: 'Acme', nav: [{ label: 'Flags', count: 24 }, …],
+    path: 'flags / checkout-v2', name: 'New checkout',
+    stats: ['Audience', 'Error rate', 'Conversion'],
+    steps: [{ label: '1%', value: 12, status: 'Rolling out · 1%', stats: ['1% of users', '0.18%', '+1.1%'], log: { time: 'Tue 09:00', text: 'Step team → 1%' } }, …],
+    play: 'Play', pause: 'Pause', activity: 'Activity',
+  }}
+/>`,
+  },
+  {
+    name: 'hero-spotlight',
+    title: "Hero: Spotlight",
+    description: "Poster type on a blurred photo beside a tall product panel. A card spotlights one product with colours and Add to bag, thumbnails swap the panel to another product, and stars with a review count sit under the buttons. For shops and drops.",
+    motion: "Words rise, products swap in place",
+    usage: `---
+import HeroSpotlight from '@/components/pro/HeroSpotlight/HeroSpotlight.astro';
+---
+
+<HeroSpotlight
+  pill="New drop · AW26"
+  title="Built for bad weather" highlight="bad weather"
+  lead="…"
+  actions={[{ label: 'Shop outerwear', href: '/outerwear/' }, { label: 'Shop new in', href: '/new/' }]}
+  backdrop={{ src: '/photos/forest.jpg', alt: '' }}
+  rating={{ value: 4.5, text: '4.5 from 22 reviews', href: '/reviews/' }}
+  spotlight="Spotlight" add="Add to bag" added="Added" colour="Colour"
+  products={[{ id: 'shell', name: 'Glen Shell', price: '$340', href: '/p/glen-shell/', image: { src: '/p/shell.jpg', alt: 'An olive rain shell' }, colours: [{ name: 'Olive', value: '#5b5e3c' }] }, …]}
+  action="/cart/add"
+/>`,
+  },
+  {
+    name: 'hero-slides',
+    title: "Hero: Slides",
+    description: "Full-bleed photos that change on their own under a large headline, with one numbered tab per slide along the bottom whose line fills while it shows. Tabs, arrow keys and a pause button steer it. For travel, property and portfolios.",
+    motion: "Photos cross-fade and drift; still for reduced motion",
+    usage: `---
+import HeroSlides from '@/components/pro/HeroSlides/HeroSlides.astro';
+---
+
+<HeroSlides
+  title="Go where the map runs out."
+  lead="…"
+  actions={[{ label: 'Start planning', href: '/plan/' }, { label: 'Browse journeys', href: '/journeys/' }]}
+  slides={[{ title: 'Dolomites', text: 'Italy', meta: '46.41° N, 11.84° E', href: '/dolomites/', photo: { src: '/photos/dolomites.jpg', alt: '…' } }, …]}
+  label="Destinations" pause="Pause" play="Play"
+/>`,
+  },
+  {
+    name: 'hero-collage',
+    title: "Hero: Collage",
+    description: "A centred title with a second line in a flowing italic, the pitch and two buttons, then three photos fanned below that open up and settle as the page scrolls, with a note on the middle one. For weddings, events and studios.",
+    motion: "The italic line writes itself in; the photos open on scroll",
+    usage: `---
+import HeroCollage from '@/components/pro/HeroCollage/HeroCollage.astro';
+---
+
+<HeroCollage
+  eyebrow="Wedding planning and design in the hill country"
+  title="Your day," script="beautifully planned"
+  lead="…"
+  actions={[{ label: 'Check your date', href: '/date/' }, { label: 'See our weddings', href: '/weddings/' }]}
+  photos={[{ src: '/p/bouquet.jpg', alt: '…' }, { src: '/p/sunset.jpg', alt: '…' }, { src: '/p/gazebo.jpg', alt: '…' }]}
+  note={{ label: 'Now booking', text: '2027 · six Saturdays left' }}
+/>`,
+  },
+  {
     name: 'bento-features',
     title: 'Bento features',
     description: 'Features in a bento grid, each tile with a small live picture of what it says: a score that counts, words that change language, a theme that sweeps from light to dark.',
@@ -230,25 +438,6 @@ import BentoFeatures from '@/components/pro/BentoFeatures/BentoFeatures.astro';
     { title: 'Light and dark', text: 'Two themes from one set of tokens.', visual: 'theme' },
     { title: 'Reusable sections', text: 'Built from the same parts.', visual: 'stack', span: 2 },
   ]}
-/>`,
-  },
-  {
-    name: 'logo-marquee',
-    title: 'Logo marquee',
-    description: 'Logos that scroll endlessly and fade at the edges, stopping for the pointer and keyboard. Each logo is an image or a mark beside a wordmark, eight demo brands included, and the pause button at the row’s edge can be hidden.',
-    motion: 'Endless scroll, edge fade, pause on hover',
-    usage: `---
-import LogoMarquee from '@/components/pro/LogoMarquee/LogoMarquee.astro';
----
-
-<LogoMarquee
-  title="Trusted by teams at"
-  logos={[
-    { name: 'Northline', src: '/logos/northline.svg' },  // your client's logo
-    { name: 'Oakhaven', mark: '<path d="…" />', wordmark: 'serif' },
-    { name: 'Plinth', wordmark: 'caps' },
-  ]}
-  pauseButton={false}
 />`,
   },
   {
@@ -343,23 +532,242 @@ import FaqCta from '@/components/pro/FaqCta/FaqCta.astro';
 />`,
   },
   {
-    name: 'backdrops',
-    title: 'Backdrops',
-    description: 'Eight living surfaces drawn on the GPU behind any section: silk, topography, halftone, pearl folds of light, nebula, embers, light rays and the Eclipse sky. Each takes the theme’s colours, leans toward the pointer and ripples on a click, runs only on screen, and holds still for anyone who asks for less motion. One prop picks the look, so a client can choose it in the CMS.',
-    motion: 'WebGL surfaces that follow the pointer and ripple on a click',
+    name: 'stacking-cards',
+    title: "Stacking cards",
+    description: "One large card per case study or project, each in its own colours, with a photo, the story, a headline number and who said so. On wide screens the cards stick a little lower each time and pile up as the page scrolls, the one beneath stepping back.",
+    motion: "Cards stack and step back on scroll; still for reduced motion",
     usage: `---
-import Band from '@/components/blocks/Band.astro';
-import Backdrop from '@/components/pro/Backdrop/Backdrop.astro';
+import StackingCards from '@/components/pro/StackingCards/StackingCards.astro';
 ---
 
-<!-- nebula, embers and rays are dark: use them on tone="invert" -->
-<Band tone="invert" title="Launch night" centered>
-  <Backdrop slot="background" name="nebula" />
-</Band>
+<StackingCards
+  eyebrow="Selected work" title="Work that moved a number." lead="…"
+  action={{ label: 'All work', href: '/work/' }}
+  cards={[{
+    title: 'Northwind', year: '2025', summary: '…', tags: ['Brand system', 'Website'],
+    photo: { src: '/work/northwind.jpg', alt: '…' },
+    result: { value: '£2.1m', label: 'raised from 1,900 new members' },
+    person: { name: 'Rhian Owen', role: 'Chair, Northwind' },
+    href: '/work/northwind/', tone: 'navy',
+  }, …]}
+  cta="View case study"
+/>`,
+  },
+  {
+    name: 'before-after',
+    title: "Before and after",
+    description: "Two photos of the same thing, one over the other, with a line to drag between them and thumbnails for more pairs, beside the pitch and a lettered list. The line is a range input, so keys work too. For detailing, renovation and retouching.",
+    motion: "The line nudges once to show it moves",
+    usage: `---
+import BeforeAfter from '@/components/pro/BeforeAfter/BeforeAfter.astro';
+---
 
-<Band title="Built on solid ground" centered>
-  <Backdrop slot="background" name="topography" strength={0.9} />
-</Band>`,
+<BeforeAfter
+  eyebrow="Results" title="Drag the line." muted="That is the work."
+  lead="…" points={['Swirl marks removed', 'Depth and gloss brought back']}
+  before="Before" after="After" label="Compare before and after"
+  pairs={[{ title: 'Paint', text: 'Two-stage correction', before: { src: '/r/paint-before.jpg', alt: '…' }, after: { src: '/r/paint.jpg', alt: '…' } }, …]}
+/>`,
+  },
+  {
+    name: 'case-viewer',
+    title: "Case viewer",
+    description: "Case studies you can play: a tab per project, the old site and the new in a browser frame with a line to drag between them, and beside it the client, the scope, three results and a week-by-week timeline. Tabs switch with no script.",
+    motion: "Panels rise in, the timeline fills week by week",
+    usage: `---
+import CaseViewer from '@/components/pro/CaseViewer/CaseViewer.astro';
+---
+
+<CaseViewer
+  hint="Drag to compare before and after" before="Before" after="After" compare="Compare the old site and the new"
+  timeline="Timeline" weeks="weeks" cta="Read the full case study"
+  cases={[{
+    name: 'Halden Coffee Co.', meta: 'Speciality coffee, Bristol', address: 'haldencoffee.example',
+    tags: ['Identity', 'Packaging', 'Shop'],
+    before: { src: '/work/halden-old.png', alt: 'The old site: a beige page of placeholders' },
+    after: { src: '/work/halden.jpg', alt: '…' }, nav: ['Coffee', 'Subscriptions', 'Bag (2)'],
+    stats: [{ value: '+38%', label: 'online orders, Q1' }, …],
+    phases: [{ label: 'Workshop', start: 0, length: 2 }, …], total: 12,
+    href: '/work/halden/',
+  }, …]}
+/>`,
+  },
+  {
+    name: 'shop-the-look',
+    title: "Shop the look",
+    description: "A photo with numbered dots on what is worn or used, beside the list of those things with a size to pick and a switch to leave one out, and one button that adds the whole look for its total. A dot and its row light up together.",
+    motion: "Dots pulse; rows light with their dot",
+    usage: `---
+import ShopTheLook from '@/components/pro/ShopTheLook/ShopTheLook.astro';
+---
+
+<ShopTheLook
+  eyebrow="Shop the look" title="First frost, low sun" lead="…"
+  photo={{ src: '/looks/frost.jpg', alt: '…' }}
+  currency="USD" size="Size" include="In the look" total="The whole look"
+  submit="Add the look" action="/cart/add"
+  items={[{ id: 'beanie', name: 'Ribbed Wool Beanie', price: 65, x: 38, y: 12, image: { src: '/p/beanie.jpg', alt: '' }, href: '/p/beanie/' },
+          { id: 'trucker', name: 'Sherpa Trucker', price: 340, x: 49, y: 55, sizes: ['S', 'M', 'L', 'XL'] }, …]}
+/>`,
+  },
+  {
+    name: 'expanding-panels',
+    title: "Expanding panels",
+    description: "A row of tall photo panels where the chosen one opens wide. Two looks: places, with names running up the narrow panels and a link on the open one, and chapters, with a step over each name and what the open chapter holds laid out below. No script needed.",
+    motion: "Panels open and close smoothly",
+    usage: `---
+import ExpandingPanels from '@/components/pro/ExpandingPanels/ExpandingPanels.astro';
+---
+
+<ExpandingPanels
+  look="places" title="5 places we keep going back to." action={{ label: 'All destinations', href: '/destinations/' }}
+  label="Destinations" explore="Explore"
+  panels={[{ title: 'Dolomites', text: 'Italy. Limestone towers, long lunches.', href: '/dolomites/', photo: { src: '…', alt: '…' } }, …]}
+/>`,
+  },
+  {
+    name: 'stage-timeline',
+    title: "Stage timeline",
+    description: "How working with you goes, a stage at a time: when it happens, what happens, who is involved, what you need and what the client leaves with. Two layouts: numbered dots on a line that fills, or a list of stages beside a photo. No script needed.",
+    motion: "The line fills; stages rise in",
+    usage: `---
+import StageTimeline from '@/components/pro/StageTimeline/StageTimeline.astro';
+---
+
+<StageTimeline
+  layout="line" eyebrow="What to expect" title="From first call to closed file," highlight="in five stages."
+  lead="…" label="Stages" back="Back" next="Next" of="of" stageWord="Stage"
+  stages={[{ title: 'Consultation', when: 'Within one business day', text: '…', photo: { src: '…', alt: '' },
+             columns: [{ label: 'Who is involved', text: '…', icon: 'users' }, { label: 'What we need from you', text: '…', icon: 'file-text' }],
+             outcome: { label: 'You leave with', text: '…' } }, …]}
+/>`,
+  },
+  {
+    name: 'menu-photos',
+    title: "Menu with photos",
+    description: "A menu as rows of dishes with a tall plate photo that follows the pointer, several menus switched by tabs, a small photo on each row on a phone.",
+    motion: "Plate crossfade",
+    usage: `---
+import MenuPhotos from '@/components/pro/MenuPhotos/MenuPhotos.astro';
+---
+
+<MenuPhotos
+  eyebrow="Tonight" title="The menu," titleEm="written this morning."
+  hint="Point at a dish to see the plate." label="Menus"
+  action={{ label: 'The full menu', href: '/menu/' }} note="Dishes change with the day."
+  menus={[
+    { label: 'Dinner', note: 'From 5.30pm', items: [
+      { name: 'Hearth bread', description: 'Cultured butter, smoked salt', price: '9', tags: ['V'], photo: { src: '…', alt: '…' }, href: '/menu/#bread' },
+    ] },
+    { label: 'Tasting', note: 'Six courses, 95 per guest', items: [ … ] },
+  ]}
+/>`,
+  },
+  {
+    name: 'service-explorer',
+    title: "Service explorer",
+    description: "Your services as a list beside a board of sample work for the chosen one: brand marks, swatches, type, a small website with scores, numbers and photos, then what the client gets, how long it takes and where pricing starts. No script needed.",
+    motion: "Tiles rise in",
+    usage: `---
+import ServiceExplorer from '@/components/pro/ServiceExplorer/ServiceExplorer.astro';
+---
+
+<ServiceExplorer
+  title="One team, sketch" titleEm="to launch day." lead="Pick a discipline…" label="Services"
+  timeline="Typical timeline" from="Projects from"
+  services={[{
+    name: 'Brand identity', summary: 'Strategy, naming and a complete identity system.',
+    deliverables: ['Positioning', 'Logo', 'Guidelines'], weeks: '6–10 wks', price: '$35K',
+    href: '/services/brand/', more: 'More about Brand identity',
+    tiles: [
+      { kind: 'mark', text: 'halden', bg: '#203a2e', fg: '#f3ead8', accent: '#e8b84a', size: 'l', tall: true },
+      { kind: 'photo', photo: { src: '…', alt: '…' }, size: 's', tall: true },
+      { kind: 'swatches', colours: ['#203a2e', '#a0441d', '#e8b84a', '#f3ead8'], size: 'm' },
+      { kind: 'type', sample: 'Aa', name: 'Halden Grotesk', note: 'Display and text, 6 weights', size: 'm' },
+    ],
+  }, …]}
+/>`,
+  },
+  {
+    name: 'edge-globe',
+    title: "Globe",
+    description: "A globe of dots that turns slowly, with arcs from a home base to each of your places and a pulse along every arc. Drag to spin it; pick a place from the list to turn to it. Drawn as SVG from the theme, no library.",
+    motion: "Turns; pulses run along the arcs",
+    usage: `---
+import EdgeGlobe from '@/components/pro/EdgeGlobe/EdgeGlobe.astro';
+---
+
+<EdgeGlobe
+  title="Decided at the edge, next to your users" lead="Rules sync to…"
+  facts={[{ label: 'Evaluated in your app', value: 'server · client · edge' }]}
+  badge={{ value: '18 ms', label: 'Median flag check' }}
+  origin={{ code: 'iad', name: 'Virginia', lat: 38.9, lon: -77.4 }}
+  places={[{ code: 'fra', name: 'Frankfurt', lat: 50.1, lon: 8.7, note: '14 ms' }, …]}
+  label="Edge locations"
+/>`,
+  },
+  {
+    name: 'code-tour',
+    title: "Code tour",
+    description: "How your product is used, a step at a time: each step with its words and what you get, beside an editor showing that step's file with the lines that matter lit and what running it prints. Highlighted at build, copy button.",
+    motion: "Lines light; output types in",
+    usage: `---
+import CodeTour from '@/components/pro/CodeTour/CodeTour.astro';
+---
+
+<CodeTour
+  title="Three lines to your first rollout" label="Steps"
+  languages={['TypeScript', 'React', 'Go']} copy="Copy" copied="Copied"
+  steps={[{
+    label: 'Wrap', title: 'Wrap the change', text: 'Put new code behind a flag…',
+    points: ['Typed flag keys', 'Safe defaults'],
+    file: 'checkout.tsx', lang: 'tsx', marks: [2, 4],
+    code: "// Ship the code dark\\nconst on = await flags.isEnabled('checkout-v2', { user });\\n\\nreturn on ? <NewCheckout /> : <Checkout />;",
+    output: ['✓ checkout-v2 created, off everywhere'],
+  }, …]}
+/>`,
+  },
+  {
+    name: 'product-drop',
+    title: "Product drop",
+    description: "One product, launched: poster type on your colour, the facts in big figures and a photo with a buying card on it. Before the drop the card counts down and takes emails; once live it offers sizes (sold out struck through) and Add to bag, with a bar of how many are left.",
+    motion: "Counts down; the stock bar fills",
+    usage: `---
+import ProductDrop from '@/components/pro/ProductDrop/ProductDrop.astro';
+---
+
+<ProductDrop
+  eyebrow="The drop" title="Denim work jacket" text="14 oz Japanese selvedge…"
+  specs={[{ label: 'Fabric', value: '14 oz denim' }, { label: 'Made in', value: 'Portugal' }]}
+  pill="Small run · Made in Portugal" badges={['New', 'Best seller']}
+  photo={{ src: '/p/jacket.jpg', alt: 'A denim jacket with a corduroy collar' }}
+  colour="#0d5c32" product="denim-work-jacket" price="$285"
+  sizes={[{ label: 'S' }, { label: 'M' }, { label: 'L', soldOut: true }, { label: 'XL' }]}
+  stock={{ left: 38, total: 120 }}
+  at="2026-12-19T10:00:00Z" action="/cart/add" notifyAction="/notify"
+/>`,
+  },
+  {
+    name: 'header',
+    title: "Header",
+    description: "A site header in five layouts: an announcement with search and its shortcut, a floating bar, a centred name with today's hours, a strip of hours and contacts, and large menus with a featured card. Sticky, tightens on scroll, phone drawer.",
+    motion: "Tightens on scroll; menus drop",
+    usage: `---
+import ProHeader from '@/components/pro/ProHeader/ProHeader.astro';
+---
+
+<ProHeader
+  layout="mega"
+  brand={{ name: 'Oakhaven', mark: '<path …/>', href: '/' }}
+  nav={[
+    { label: 'Buy', menu: { columns: [{ title: 'Search', links: [{ label: 'All homes', href: '/homes/' }] }],
+                            feature: { eyebrow: 'Featured home', title: '$1,185,000', text: '6214 Lakeshore Drive', href: '/homes/6214/', photo: { src: '…', alt: '…' } } } },
+    { label: 'Agents', href: '/agents/' },
+  ]}
+  cta={{ label: 'Schedule a tour', href: '/tour/', icon: 'calendar' }}
+  icons={[{ icon: 'heart', label: 'Saved homes', href: '/saved/', count: 2 }]}
+  hours={{ timeZone: 'America/Chicago', week: [null, ['09:00', '18:00'], …] }}
+/>`,
   },
   {
     name: 'auth-split',
@@ -537,21 +945,6 @@ import EstimateCalculator from '@/components/pro/EstimateCalculator/EstimateCalc
 />`,
   },
   {
-    name: 'marquee',
-    title: 'Marquee',
-    description: 'A row of anything that scrolls on its own: tickers, ribbons, review cards. It stops for the pointer and keyboard, has a pause button where you want it, and wears any look: gap, fade, speed and a class for each part.',
-    motion: 'Endless scroll, edge fade, pause',
-    usage: `---
-import Marquee from '@/components/pro/Marquee/Marquee.astro';
----
-
-<Marquee label="This week" duration={45} gap="1.5rem" fade="5%" toggle="below">
-  <li>Free shipping over $80</li>
-  <li>New: the Glen rain shell</li>
-  <li>Repairs for life</li>
-</Marquee>`,
-  },
-  {
     name: 'step-form',
     title: 'Step form',
     description: 'A form asked one step at a time, in your own design: the steps are your markup, and it moves on, checks each step, jumps back, sends in place and works without JavaScript. The Premium templates\' booking flows are built on it.',
@@ -628,16 +1021,5 @@ import Testimonials from '@/components/pro/Testimonials/Testimonials.astro';
 >
   <h2 slot="intro">What our clients say</h2>
 </Testimonials>`,
-  },
-  {
-    name: 'rating',
-    title: 'Rating',
-    description: 'Five stars with the value filled, half stars included, read as one image ("4.6 out of 5, 23 reviews"), in four sizes, with the value and count beside it if you like.',
-    motion: 'None: it is still',
-    usage: `---
-import Rating from '@/components/pro/Rating/Rating.astro';
----
-
-<Rating value={4.6} count={23} label="4.6 out of 5" countLabel="23 reviews" size="sm" showValue />`,
   },
 ];
