@@ -39,7 +39,10 @@ export const exampleAt = (component: Component, size: string) => withSize(compon
 export const REGISTRY = 'https://deployvelocity.com/ui/r';
 /** The command that installs components. */
 export const CLI = 'npx @velocity-astro/ui';
+/** Where each component's source lives (the starter), for its "View source" link. */
 export const GITHUB = 'https://github.com/southwellmedia/velocity';
+/** Velocity UI's own repository (this site and the command): where the header's and the footer's GitHub links lead. */
+export const UI_REPO = 'https://github.com/southwellmedia/velocity-ui';
 
 /** Groups of the side column, in order. */
 export const GROUPS = [
