@@ -67,8 +67,17 @@ function setUp(group: HTMLElement) {
   group.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
     // Only along the items' own row: the pill does not chase the pointer over the rest of the group.
-    const first = items()[0];
-    if (!first) return;
+    // A link or button of the group that is not one of its items (Get started) lights nothing, and
+    // neither does the space before the first item or after the last.
+    const list = items();
+    if (!list.length) return;
+    const other = e.target instanceof Element ? e.target.closest<HTMLElement>('a, button') : null;
+    const left = list[0].getBoundingClientRect().left;
+    const right = list[list.length - 1].getBoundingClientRect().right;
+    if ((other && !list.includes(other)) || e.clientX < left || e.clientX > right) {
+      rest();
+      return;
+    }
     place(under(e.clientX));
   });
   group.addEventListener('pointerleave', () => rest());
