@@ -44,6 +44,13 @@ const pieces = [
   @keyframes build-mark-arrive-again { 0% { opacity: 0; transform: translate(var(--x), var(--y)); } 100% { opacity: 1; transform: translate(0, 0); } }
   @keyframes build-mark-colour { 0%, 40% { opacity: 0; } 85%, 100% { opacity: 1; } }
   @keyframes build-mark-colour-again { 0%, 40% { opacity: 0; } 85%, 100% { opacity: 1; } }
+  /* The logo it sits in is pressed while the pointer is on it (Michael, 2026-12-13, option A): it
+     sinks to 96% as the mark rebuilds, a click presses a touch further, and leaving lets it rise. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-build-mark-host] { transform-origin: 22px 50%; transition: scale 0.45s cubic-bezier(0.32, 0.72, 0, 1); }
+    [data-build-mark-host]:hover, [data-build-mark-host]:focus-visible { scale: 0.96; }
+    [data-build-mark-host]:active { scale: 0.93; transition-duration: 0.1s; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .build-mark g, .build-mark .bm-colour { animation: none; }
   }
