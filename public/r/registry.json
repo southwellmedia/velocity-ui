@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "velocity",
-  "homepage": "https://ui.deployvelocity.com",
+  "homepage": "https://deployvelocity.com/ui/",
   "items": [
     {
       "name": "init",
@@ -101,8 +101,8 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -143,8 +143,8 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -185,8 +185,8 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -228,8 +228,8 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -271,8 +271,8 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -313,8 +313,8 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -355,7 +355,7 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -394,8 +394,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -426,7 +426,7 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -467,7 +467,7 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -508,7 +508,7 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -549,8 +549,8 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/avatar.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/avatar.json"
       ],
       "files": [
         {
@@ -586,8 +586,8 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -624,8 +624,8 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -666,7 +666,7 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -707,7 +707,7 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -746,9 +746,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json",
-        "https://ui.deployvelocity.com/r/card.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json",
+        "https://deployvelocity.com/ui/r/card.json"
       ],
       "files": [
         {
@@ -780,8 +780,8 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -823,7 +823,7 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -869,8 +869,8 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/button.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/button.json"
       ],
       "files": [
         {
@@ -904,7 +904,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -936,9 +936,9 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json",
-        "https://ui.deployvelocity.com/r/button.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json",
+        "https://deployvelocity.com/ui/r/button.json"
       ],
       "files": [
         {
@@ -972,9 +972,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json",
-        "https://ui.deployvelocity.com/r/button.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json",
+        "https://deployvelocity.com/ui/r/button.json"
       ],
       "files": [
         {
@@ -1005,9 +1005,9 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json",
-        "https://ui.deployvelocity.com/r/button.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json",
+        "https://deployvelocity.com/ui/r/button.json"
       ],
       "files": [
         {
@@ -1041,7 +1041,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -1072,7 +1072,7 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -1109,8 +1109,8 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -1147,8 +1147,8 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -1189,7 +1189,7 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -1232,7 +1232,7 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -1271,8 +1271,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -1301,7 +1301,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -1330,8 +1330,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -1360,8 +1360,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -1392,7 +1392,7 @@
         "react"
       ],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -1421,8 +1421,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -1451,8 +1451,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -1481,8 +1481,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/label.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/label.json"
       ],
       "files": [
         {
@@ -1506,8 +1506,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/input.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/input.json"
       ],
       "files": [
         {
@@ -1531,9 +1531,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/input.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/input.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -1557,9 +1557,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/card.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/card.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -1583,9 +1583,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json",
-        "https://ui.deployvelocity.com/r/button.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json",
+        "https://deployvelocity.com/ui/r/button.json"
       ],
       "files": [
         {
@@ -1609,9 +1609,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/badge.json",
-        "https://ui.deployvelocity.com/r/button.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/badge.json",
+        "https://deployvelocity.com/ui/r/button.json"
       ],
       "files": [
         {
@@ -1645,9 +1645,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/band.json",
-        "https://ui.deployvelocity.com/r/button.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/band.json",
+        "https://deployvelocity.com/ui/r/button.json"
       ],
       "files": [
         {
@@ -1671,7 +1671,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -1695,8 +1695,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -1720,7 +1720,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -1749,10 +1749,10 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/band.json",
-        "https://ui.deployvelocity.com/r/breadcrumb.json",
-        "https://ui.deployvelocity.com/r/button.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/band.json",
+        "https://deployvelocity.com/ui/r/breadcrumb.json",
+        "https://deployvelocity.com/ui/r/button.json"
       ],
       "files": [
         {
@@ -1776,9 +1776,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/band.json",
-        "https://ui.deployvelocity.com/r/button.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/band.json",
+        "https://deployvelocity.com/ui/r/button.json"
       ],
       "files": [
         {
@@ -1802,8 +1802,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/band.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/band.json"
       ],
       "files": [
         {
@@ -1827,10 +1827,10 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/band.json",
-        "https://ui.deployvelocity.com/r/card.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/band.json",
+        "https://deployvelocity.com/ui/r/card.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -1854,8 +1854,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/band.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/band.json"
       ],
       "files": [
         {
@@ -1879,10 +1879,10 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/band.json",
-        "https://ui.deployvelocity.com/r/card.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/band.json",
+        "https://deployvelocity.com/ui/r/card.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -1906,11 +1906,11 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/band.json",
-        "https://ui.deployvelocity.com/r/media-slot.json",
-        "https://ui.deployvelocity.com/r/icon.json",
-        "https://ui.deployvelocity.com/r/button.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/band.json",
+        "https://deployvelocity.com/ui/r/media-slot.json",
+        "https://deployvelocity.com/ui/r/icon.json",
+        "https://deployvelocity.com/ui/r/button.json"
       ],
       "files": [
         {
@@ -1934,12 +1934,12 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/band.json",
-        "https://ui.deployvelocity.com/r/badge.json",
-        "https://ui.deployvelocity.com/r/card.json",
-        "https://ui.deployvelocity.com/r/button.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/band.json",
+        "https://deployvelocity.com/ui/r/badge.json",
+        "https://deployvelocity.com/ui/r/card.json",
+        "https://deployvelocity.com/ui/r/button.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -1963,8 +1963,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/band.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/band.json"
       ],
       "files": [
         {
@@ -1988,9 +1988,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/band.json",
-        "https://ui.deployvelocity.com/r/stat-card.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/band.json",
+        "https://deployvelocity.com/ui/r/stat-card.json"
       ],
       "files": [
         {
@@ -2014,8 +2014,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/band.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/band.json"
       ],
       "files": [
         {
@@ -2039,10 +2039,10 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/band.json",
-        "https://ui.deployvelocity.com/r/media-slot.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/band.json",
+        "https://deployvelocity.com/ui/r/media-slot.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -2066,8 +2066,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -2101,8 +2101,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -2136,8 +2136,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -2171,8 +2171,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/input.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/input.json"
       ],
       "files": [
         {
@@ -2201,7 +2201,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -2235,9 +2235,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json",
-        "https://ui.deployvelocity.com/r/input.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json",
+        "https://deployvelocity.com/ui/r/input.json"
       ],
       "files": [
         {
@@ -2266,8 +2266,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json"
       ],
       "files": [
         {
@@ -2301,8 +2301,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/button.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/button.json"
       ],
       "files": [
         {
@@ -2336,9 +2336,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/icon.json",
-        "https://ui.deployvelocity.com/r/button.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/icon.json",
+        "https://deployvelocity.com/ui/r/button.json"
       ],
       "files": [
         {
@@ -2372,8 +2372,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/checkbox.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/checkbox.json"
       ],
       "files": [
         {
@@ -2402,9 +2402,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json",
-        "https://ui.deployvelocity.com/r/dialog.json",
-        "https://ui.deployvelocity.com/r/button.json"
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/dialog.json",
+        "https://deployvelocity.com/ui/r/button.json"
       ],
       "files": [
         {
@@ -2433,7 +2433,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -2462,7 +2462,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -2496,7 +2496,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {
@@ -2525,7 +2525,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://ui.deployvelocity.com/r/init.json"
+        "https://deployvelocity.com/ui/r/init.json"
       ],
       "files": [
         {

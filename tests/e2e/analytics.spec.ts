@@ -24,7 +24,7 @@ test.describe('outside Europe (opt out)', () => {
 
   test('the tag starts with consent defaults first, no banner, and the floating button opts out', async ({ page }) => {
     const tags = await serve(page, analytics);
-    await page.goto('/components/button/');
+    await page.goto('/ui/components/button/');
     await expect(page.locator('#consent-reopener')).toBeVisible();
     await expect(page.locator('#consent-banner')).toBeHidden();
     expect(tags).toEqual(['https://www.googletagmanager.com/gtag/js?id=G-XSXKTE2W15']);
@@ -52,7 +52,7 @@ test.describe('in Europe', () => {
     test(`the banner asks first and passes axe in ${colorScheme} mode`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce', colorScheme });
       await serve(page, analytics);
-      await page.goto('/components/');
+      await page.goto('/ui/components/');
       const banner = page.locator('#consent-banner');
       await expect(banner).toBeVisible();
       await expect(banner.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', 'https://deployvelocity.com/privacy/');
@@ -69,10 +69,10 @@ test.describe('in Europe', () => {
 
 test('nothing loads when analytics is off, and previews never count', async ({ page }) => {
   const tags = await serve(page, { analytics: null });
-  await page.goto('/components/button/');
+  await page.goto('/ui/components/button/');
   await page.waitForLoadState('networkidle');
   await expect(page.locator('#consent-reopener')).toBeHidden();
-  await page.goto('/preview/button/');
+  await page.goto('/ui/preview/button/');
   await page.waitForLoadState('networkidle');
   expect(await page.locator('#consent-reopener').count()).toBe(0);
   expect(tags).toEqual([]);

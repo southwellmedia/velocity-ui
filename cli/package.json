@@ -1,6 +1,6 @@
 {
   "name": "@velocity-astro/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Velocity UI: accessible, translated components for Astro and Tailwind CSS v4, copied into your project as source.",
   "type": "module",
   "bin": {
@@ -22,7 +22,7 @@
     "ui",
     "velocity"
   ],
-  "homepage": "https://ui.deployvelocity.com",
+  "homepage": "https://deployvelocity.com/ui/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/southwellmedia/velocity-ui.git",

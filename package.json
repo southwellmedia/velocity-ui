@@ -2,7 +2,7 @@
   "name": "velocity-ui-site",
   "type": "module",
   "private": true,
-  "description": "ui.deployvelocity.com: the Velocity UI component docs, built from the Velocity UI registry.",
+  "description": "deployvelocity.com/ui: the Velocity UI component docs, built from the Velocity UI registry.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

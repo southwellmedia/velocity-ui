@@ -25,7 +25,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DEFAULT_REGISTRY = 'https://demo.deployvelocity.com/r';
 const DATA = 'src/data/registry.json';
 /** Where this site serves the registry again, for `npx @velocity-astro/ui` (and any shadcn-format client). */
-export const SITE_REGISTRY = 'https://ui.deployvelocity.com/r';
+export const SITE_REGISTRY = 'https://deployvelocity.com/ui/r';
 const SERVED = 'public/r';
 const LIST = 'src/data/synced-files.json';
 const PREVIEWS = 'src/previews';
@@ -63,7 +63,7 @@ export async function fromRegistry(registry) {
   const served = (item) => (item.registryDependencies ? { ...item, registryDependencies: item.registryDependencies.map(here) } : item);
   const files = new Map();
   for (const item of items) for (const file of item.files) files.set(file.target || file.path, file.content);
-  files.set(`${SERVED}/registry.json`, `${JSON.stringify({ ...index, homepage: 'https://ui.deployvelocity.com', items: index.items.map(served) }, null, 2)}\n`);
+  files.set(`${SERVED}/registry.json`, `${JSON.stringify({ ...index, homepage: 'https://deployvelocity.com/ui/', items: index.items.map(served) }, null, 2)}\n`);
   for (const item of items) files.set(`${SERVED}/${item.name}.json`, `${JSON.stringify(served(item), null, 2)}\n`);
 
   const components = items

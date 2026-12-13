@@ -9,11 +9,11 @@
   ],
   "dependencies": [],
   "registryDependencies": [
-    "https://ui.deployvelocity.com/r/init.json",
-    "https://ui.deployvelocity.com/r/band.json",
-    "https://ui.deployvelocity.com/r/media-slot.json",
-    "https://ui.deployvelocity.com/r/icon.json",
-    "https://ui.deployvelocity.com/r/button.json"
+    "https://deployvelocity.com/ui/r/init.json",
+    "https://deployvelocity.com/ui/r/band.json",
+    "https://deployvelocity.com/ui/r/media-slot.json",
+    "https://deployvelocity.com/ui/r/icon.json",
+    "https://deployvelocity.com/ui/r/button.json"
   ],
   "files": [
     {
