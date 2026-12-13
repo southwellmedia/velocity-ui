@@ -9,6 +9,7 @@ import Breadcrumb from '@/components/ui/navigation/Breadcrumb/Breadcrumb.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { CLI, GITHUB, exampleAt, components, groupLabel, installCommand, isWide, parts, type Component } from '@/lib/site/docs';
 import { examplesOf } from '@/lib/site/examples';
+import { componentTitle, spaced } from '@/lib/site/seo';
 
 export const getStaticPaths = (() =>
   components.map((component, i) => ({
@@ -37,7 +38,13 @@ const toc = [
 ];
 ---
 
-<DocsLayout title={`${c.title} · Velocity UI`} description={c.description} current={c.name} toc={toc}>
+<DocsLayout
+  title={componentTitle(c.title)}
+  description={c.description}
+  current={c.name}
+  toc={toc}
+  crumbs={[{ name: 'Velocity UI', path: '/ui/' }, { name: 'Components', path: '/ui/components/' }, { name: spaced(c.title), path: `/ui/components/${c.name}/` }]}
+>
   <Breadcrumb class="mb-3" size="sm" items={[{ label: 'Components', href: '/ui/components/' }, { label: groupLabel(c.group), href: `/ui/components/#group-${c.group}` }, { label: c.title }]} />
 
   <h1 class="text-3xl font-semibold tracking-tight text-foreground">{c.title}</h1>

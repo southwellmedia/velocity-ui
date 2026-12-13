@@ -10,6 +10,7 @@ import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { CLI } from '@/lib/site/docs';
 import { PRO_ORIGIN, proBlocks, type ProBlock } from '@/lib/site/pro';
+import { proTitle } from '@/lib/site/seo';
 
 export const getStaticPaths = (() =>
   proBlocks.map((block, i) => ({ params: { name: block.name }, props: { block, prev: proBlocks[i - 1], next: proBlocks[i + 1] } }))) satisfies GetStaticPaths;
@@ -29,7 +30,14 @@ const toc = [
 ];
 ---
 
-<DocsLayout title={`${block.title} · Velocity UI Pro`} description={block.description} current={`pro:${block.name}`} section="pro" toc={toc}>
+<DocsLayout
+  title={proTitle(block.title)}
+  description={block.description}
+  current={`pro:${block.name}`}
+  section="pro"
+  toc={toc}
+  crumbs={[{ name: 'Velocity UI', path: '/ui/' }, { name: 'Pro', path: '/ui/pro/' }, { name: block.title, path: `/ui/pro/${block.name}/` }]}
+>
   <Breadcrumb class="mb-3" size="sm" items={[{ label: 'Pro', href: '/ui/pro/' }, { label: block.title }]} />
   <div class="flex items-center gap-3">
     <h1 class="text-3xl font-semibold tracking-tight text-foreground">{block.title}</h1>

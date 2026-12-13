@@ -17,9 +17,12 @@ interface Props {
   section?: 'components' | 'docs' | 'pro';
   /** The page's sections, for the "On this page" column. */
   toc?: { id: string; label: string }[];
+  noindex?: boolean;
+  /** The trail to this page, for search results. */
+  crumbs?: { name: string; path: string }[];
 }
 
-const { title, description, current, section = 'components', toc = [] } = Astro.props;
+const { title, description, current, section = 'components', toc = [], noindex = false, crumbs = [] } = Astro.props;
 const currentTitle = components.find((c) => c.name === current)?.title;
 const guides = [
   { href: '/ui/docs/installation/', label: 'Installation', id: 'installation' },
@@ -35,7 +38,7 @@ const count = 'tabular-nums shadow-none';
 const countBrand = 'tabular-nums shadow-none text-brand-700 dark:text-brand-400';
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} noindex={noindex} crumbs={crumbs} image={section === 'pro' ? 'pro' : 'free'}>
   <SiteAnnouncement />
   <SiteHeader current={section} />
   <div class="mx-auto max-w-[90rem] px-4 sm:px-6 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[15rem_minmax(0,1fr)_13rem]">

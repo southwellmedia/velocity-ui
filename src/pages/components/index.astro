@@ -8,8 +8,9 @@ import { exampleCount } from '@/lib/site/examples';
 ---
 
 <DocsLayout
-  title="Components · Velocity UI"
-  description={`All ${components.length} Velocity UI components for Astro and Tailwind CSS v4, by group.`}
+  title={`${components.length} Astro Components for Tailwind CSS v4 · Velocity UI`}
+  description={`All ${components.length} Velocity UI components for Astro and Tailwind CSS v4, by group: forms, overlays, navigation, page sections and more. Accessible, translated, free and MIT.`}
+  crumbs={[{ name: 'Velocity UI', path: '/ui/' }, { name: 'Components', path: '/ui/components/' }]}
   current="all"
   toc={grouped.map((g) => ({ id: `group-${g.id}`, label: g.label }))}
 >

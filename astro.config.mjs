@@ -36,7 +36,7 @@ export default defineConfig({
   outDir: './dist/ui',
   trailingSlash: 'always',
   // The home and Pro pages (/ui/, /ui/pro/) are the main site's, and in its sitemap.
-  integrations: [react(), sitemap({ filter: (page) => !page.includes('/preview/') && !page.includes('/embed/') })],
+  integrations: [react(), sitemap({ filter: (page) => !page.includes('/preview/') && !page.includes('/embed/') && !page.includes('/pro/thanks/') })],
   vite: { plugins: [tailwindcss()] },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   fonts: [

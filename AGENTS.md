@@ -22,6 +22,7 @@ deployvelocity.com/ui/: the docs for Velocity UI, the component kit of the Veloc
 - `src/layouts/`: `Layout.astro` (head, fonts, theme), `DocsLayout.astro` (side column).
 - `src/components/site/`: header, footer, `CodePanel` (Shiki, light and dark, copy button), `Preview` (the frame, width switch, theme sync).
 - `src/lib/site/`: `docs.ts` (the data, groups, install command), `previews.ts`, `frame.ts` (the preview page's side of the frame).
+- **What a page tells search engines** is `src/lib/site/seo.ts`: titles that say what a page is for Astro and fit 60 characters (`componentTitle`, `proTitle`), descriptions cut to 160 on a whole sentence (`searchDescription`), the two share images (`public/og/`, served through the main site's `/ui/og/` rewrite) and breadcrumbs as structured data (`crumbs` on a layout). `tests/unit/seo.test.ts` checks every component and Pro block. A page that is not for search (`/ui/pro/thanks/`) says `noindex` and is left out of the sitemap.
 
 ## Rules
 
