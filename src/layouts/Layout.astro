@@ -4,17 +4,24 @@ import '@/styles/site.css';
 import { Font } from 'astro:assets';
 import themeScript from '@/lib/site/theme-script.js?raw';
 import { plainText } from '@/lib/site/docs';
+import { SHARE_IMAGE, breadcrumbSchema, searchDescription } from '@/lib/site/seo';
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
   bodyClass?: string;
+  /** Which share image: the free components' or Pro's. */
+  image?: keyof typeof SHARE_IMAGE;
+  /** The trail to this page, for search results (paths on this site, this page last). */
+  crumbs?: { name: string; path: string }[];
 }
 
-const { title, description, noindex = false, bodyClass } = Astro.props;
+const { title, description, noindex = false, bodyClass, image = 'free', crumbs = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const words = plainText(description);
+const words = searchDescription(plainText(description).replace(/`/g, ''));
+const shareImage = new URL(SHARE_IMAGE[image], Astro.site);
+const imageAlt = image === 'pro' ? 'Velocity UI Pro: premium blocks for Astro' : 'Velocity UI: accessible components for Astro';
 ---
 
 <!doctype html>
@@ -30,7 +37,14 @@ const words = plainText(description);
     <meta property="og:description" content={words} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Velocity UI" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@deployvelocity" />
+    <meta name="twitter:image" content={shareImage} />
+    {crumbs.length > 1 && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema(crumbs))} />}
     <link rel="icon" type="image/svg+xml" href="/ui/favicon.svg" />
     <Font cssVariable="--font-geist" preload />
     <Font cssVariable="--font-geist-mono" />
