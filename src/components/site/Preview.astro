@@ -21,16 +21,21 @@ interface Props {
   size?: string;
   /** Where the preview pages are served: this site's own (/ui), or another (Pro blocks: their own private build). */
   base?: string;
+  /**
+   * Draw the page at a real screen's width and scale it down to fit (Pro blocks: 1440), so a
+   * block shows its desktop layout first. Tablet and phone are then their real widths too.
+   */
+  desktop?: number;
 }
 
-const { path: firstPath, title, code: firstCode, wide = false, sizes = [], size, base = '/ui' } = Astro.props;
+const { path: firstPath, title, code: firstCode, wide = false, sizes = [], size, base = '/ui', desktop } = Astro.props;
 const first = sizes.find((s) => s.size === size) ?? sizes[0];
 const path = first?.path ?? firstPath;
 const codes = sizes.length ? sizes : [{ size: '', path, code: firstCode }];
 const widths = [
   { id: 'full', label: 'Desktop width', icon: 'monitor' },
-  { id: '768px', label: 'Tablet width', icon: 'tablet' },
-  { id: '390px', label: 'Phone width', icon: 'smartphone' },
+  { id: '768', label: 'Tablet width', icon: 'tablet' },
+  { id: '390', label: 'Phone width', icon: 'smartphone' },
 ];
 const id = `preview-${Math.random().toString(36).slice(2, 8)}`;
 ---
@@ -68,14 +73,16 @@ const id = `preview-${Math.random().toString(36).slice(2, 8)}`;
       </div>
     </div>
   </div>
-  <div data-pane="preview" class="flex justify-center bg-background-secondary/40">
-    <iframe
-      src={`${base}/preview/${path}/`}
-      title={`${title} preview`}
-      loading="lazy"
-      class:list={['block w-full bg-background transition-[max-width] duration-300', wide ? 'h-[32rem]' : 'h-[17rem]']}
-      data-preview-frame
-    ></iframe>
+  <div data-pane="preview" class="flex justify-center overflow-hidden bg-background-secondary/40" data-desktop={desktop}>
+    <div data-stage class:list={['relative', !desktop && 'w-full']}>
+      <iframe
+        src={`${base}/preview/${path}/`}
+        title={`${title} preview`}
+        loading="lazy"
+        class:list={['block w-full bg-background', desktop ? 'origin-top-left' : 'mx-auto transition-[max-width] duration-300', wide ? 'h-[32rem]' : 'h-[17rem]']}
+        data-preview-frame
+      ></iframe>
+    </div>
   </div>
   <div data-pane="code" hidden class="max-h-[32rem] overflow-auto">
     {codes.map((c) => (
@@ -99,8 +106,32 @@ const id = `preview-${Math.random().toString(36).slice(2, 8)}`;
     const frame = frames().find((f) => f.contentWindow === event.source);
     if (!frame || event.origin !== originOf(frame)) return;
     const height = Number(event.data.height);
-    if (height > 0) frame.style.height = `${Math.max(height, 240)}px`;
+    if (!(height > 0)) return;
+    frame.style.height = `${Math.max(height, 240)}px`;
+    fit(frame);
   });
+
+  // A frame drawn at a real screen's width (data-desktop) is scaled down to fit its pane: the
+  // stage around it takes the scaled size, so the page around it lays out as if it were that big.
+  function fit(frame: HTMLIFrameElement) {
+    const pane = frame.closest<HTMLElement>('[data-pane]');
+    const stage = frame.parentElement;
+    const desktop = Number(pane?.dataset.desktop);
+    if (!pane || !stage || !desktop) return;
+    const room = pane.clientWidth;
+    if (!room) return;
+    const chosen = frame.dataset.width ?? (room < 640 ? '390' : 'full');
+    const width = chosen === 'full' ? desktop : Number(chosen);
+    const scale = Math.min(1, room / width);
+    const height = frame.offsetHeight;
+    frame.style.width = `${width}px`;
+    frame.style.transform = scale < 1 ? `scale(${scale})` : '';
+    stage.style.width = `${width * scale}px`;
+    stage.style.height = `${height * scale}px`;
+  }
+  const fitAll = () => frames().forEach(fit);
+  new ResizeObserver(fitAll).observe(document.body);
+  fitAll();
   for (const frame of frames()) frame.addEventListener('load', () => tellTheme(frame));
   new MutationObserver(() => frames().forEach(tellTheme)).observe(document.documentElement, {
     attributes: true,
@@ -128,7 +159,11 @@ const id = `preview-${Math.random().toString(36).slice(2, 8)}`;
     );
     preview.querySelectorAll<HTMLInputElement>('input[data-width]').forEach((input) =>
       input.addEventListener('change', () => {
-        if (frame) frame.style.maxWidth = input.value === 'full' ? '' : input.value;
+        if (!frame) return;
+        if (frame.closest<HTMLElement>('[data-pane]')?.dataset.desktop) {
+          frame.dataset.width = input.value;
+          fit(frame);
+        } else frame.style.maxWidth = input.value === 'full' ? '' : `${input.value}px`;
       })
     );
   });
