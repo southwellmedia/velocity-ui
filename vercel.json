@@ -5,9 +5,9 @@
   "framework": "astro",
   "redirects": [
     {
-      "source": "/ui/:path*",
+      "source": "/ui/:path(.*)",
       "has": [{ "type": "host", "value": "ui.deployvelocity.com" }],
-      "destination": "https://deployvelocity.com/ui/:path*",
+      "destination": "https://deployvelocity.com/ui/:path",
       "statusCode": 308
     },
     {
