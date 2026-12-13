@@ -19,7 +19,7 @@ const repos = [
 ---
 
 <button
-  class="repo-menu-btn inline-flex size-8 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground"
+  class="repo-menu-btn ui-icon inline-flex size-8 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground"
   type="button"
   popovertarget="repo-menu"
   aria-label="Velocity on GitHub"
@@ -30,7 +30,7 @@ const repos = [
   <p class="repo-menu-head">Open source on GitHub</p>
   <nav aria-label="Repositories on GitHub">
     {repos.map((item) => (
-      <a href={`https://github.com/${item.repo}`} aria-current={item.current ? 'true' : undefined}>
+      <a href={`https://github.com/${item.repo}`} target="_blank" rel="noopener" aria-current={item.current ? 'true' : undefined}>
         <span class="repo-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d={GITHUB_PATH} /></svg></span>
         <span class="repo-menu-name">Velocity {item.label}</span>
         <span class="repo-menu-stars" data-repo={item.repo} hidden><Icon name="star" class="repo-menu-star" strokeWidth={0} /><span></span></span>

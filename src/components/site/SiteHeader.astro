@@ -3,6 +3,7 @@
 import BuildMark from './BuildMark.astro';
 import Logomark from './Logomark.astro';
 import RepoMenu from './RepoMenu.astro';
+import GlideStyles from './GlideStyles.astro';
 import ThemeToggle from '@/components/ui/navigation/ThemeToggle/ThemeToggle.astro';
 import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
@@ -31,6 +32,7 @@ const products = [
 ];
 ---
 
+<GlideStyles />
 <header class="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
   <div class="mx-auto flex h-14 max-w-[90rem] items-center gap-6 px-4 sm:px-6">
     <a href={HUB} class="-m-1 flex items-center gap-2.5 rounded-md p-1 text-[0.9375rem] font-semibold tracking-tight text-foreground" title="Velocity home" data-build-mark-host>
@@ -40,12 +42,13 @@ const products = [
       <span class="text-[0.8125rem] font-medium tracking-[-0.01em] text-foreground-muted">UI</span>
     </a>
     <div class="hidden sm:block">
-      <nav class="inline-flex items-center gap-0.5 rounded-[10px] border border-border bg-background-secondary p-[3px]" aria-label="Velocity products">
+      <nav class="ui-switch inline-flex items-center gap-0.5 rounded-[10px] border border-border bg-background-secondary p-[3px]" aria-label="Velocity products" data-glide="ink">
+        <span class="glide-pill" data-glide-pill aria-hidden="true"></span>
         {products.map((p) => (
           <a
             href={p.href}
             aria-current={p.current ? 'page' : undefined}
-            class="group/p inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-[7px] px-2.5 text-[0.8125rem] font-medium text-foreground-muted transition-colors hover:text-foreground aria-[current=page]:bg-background aria-[current=page]:text-foreground aria-[current=page]:shadow-sm aria-[current=page]:ring-1 aria-[current=page]:ring-border"
+            class="group/p inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-[7px] px-2.5 text-[0.8125rem] font-medium text-foreground-muted hover:text-foreground"
           >
             <span class="size-1.5 rounded-[2px] bg-border-strong group-aria-[current=page]/p:bg-brand-500" aria-hidden="true"></span>
             {p.label}
@@ -54,11 +57,12 @@ const products = [
         ))}
       </nav>
     </div>
-    <nav class="hidden items-center gap-6 lg:flex" aria-label="Site">
+    <nav class="ui-links hidden items-center gap-0.5 lg:flex" aria-label="Site" data-glide="soft">
+      <span class="glide-pill" data-glide-pill aria-hidden="true"></span>
       {links.map((link) => (
         <a
           href={link.href}
-          class="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-foreground-muted transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+          class="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[0.8125rem] font-medium text-foreground-muted hover:text-foreground aria-[current=page]:text-foreground"
           aria-current={link.id && link.id === current ? 'page' : undefined}
         >
           {link.label}
@@ -77,18 +81,22 @@ const products = [
       <span class="mr-2 hidden rounded-full border border-border px-2 py-0.5 font-mono text-[0.6875rem] text-foreground-muted xl:inline">
         Free · MIT
       </span>
-      <RepoMenu />
-      <ThemeToggle id="theme-toggle" />
+      <span class="ui-icons flex items-center gap-0.5" data-glide="soft" data-glide-items=":scope > a, :scope > button">
+        <span class="glide-pill" data-glide-pill aria-hidden="true"></span>
+        <RepoMenu />
+        <ThemeToggle id="theme-toggle" class="ui-icon" />
+      </span>
       <Button variant="ghost" size="sm" icon leadingIcon="menu" aria-label="Open menu" class="lg:hidden" data-sheet-open="site-menu" />
     </div>
   </div>
   <div class="border-t border-border px-4 py-2 sm:hidden">
-    <nav class="grid grid-cols-3 items-center gap-0.5 rounded-[10px] border border-border bg-background-secondary p-[3px]" aria-label="Velocity products, on a phone">
+    <nav class="ui-switch grid grid-cols-3 items-center gap-0.5 rounded-[10px] border border-border bg-background-secondary p-[3px]" aria-label="Velocity products, on a phone" data-glide="ink">
+        <span class="glide-pill" data-glide-pill aria-hidden="true"></span>
         {products.map((p) => (
           <a
             href={p.href}
             aria-current={p.current ? 'page' : undefined}
-            class="group/p inline-flex h-8 items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] px-2.5 text-[0.8125rem] font-medium text-foreground-muted transition-colors hover:text-foreground aria-[current=page]:bg-background aria-[current=page]:text-foreground aria-[current=page]:shadow-sm aria-[current=page]:ring-1 aria-[current=page]:ring-border"
+            class="group/p inline-flex h-8 items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] px-2.5 text-[0.8125rem] font-medium text-foreground-muted hover:text-foreground"
           >
             <span class="size-1.5 rounded-[2px] bg-border-strong group-aria-[current=page]/p:bg-brand-500" aria-hidden="true"></span>
             {p.label}
@@ -123,3 +131,9 @@ const products = [
     <span class="mt-1 block text-[0.8125rem] leading-relaxed text-foreground-muted">{proBlocks.length} animated sections: WebGL backdrops, booking flows, pricing, auth and more.</span>
   </a>
 </Sheet>
+
+<script>
+  import { glides } from '@/scripts/glide';
+  glides();
+  document.addEventListener('astro:after-swap', glides);
+</script>
