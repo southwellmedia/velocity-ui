@@ -435,6 +435,14 @@ import Icon from '@/components/ui/primitives/Icon/Icon.astro';
     transform: scale(1);
   }
 
+  /* From lg the side column runs to the bottom of the window, so the button sits on the right. */
+  @media (min-width: 1024px) {
+    .consent-reopener {
+      right: 1rem;
+      left: auto;
+    }
+  }
+
   .footer-in-view .consent-reopener--visible {
     opacity: 0;
     pointer-events: none;
