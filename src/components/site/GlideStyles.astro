@@ -1,0 +1,35 @@
+---
+/**
+ * The sliding highlight in the header, as on deployvelocity.com (velocity-marketing has the same
+ * file for its /ui pages): the "Ink" pill on the products and a soft pill on the links and icons,
+ * from Velocity's own tokens. The script is src/scripts/glide.ts. Keep both alike.
+ */
+---
+
+<style is:global>
+  :root { --glide-ease: cubic-bezier(0.32, 0.72, 0, 1); }
+  [data-glide] { position: relative; isolation: isolate; }
+  [data-glide] > .glide-pill {
+    position: absolute; left: 0; top: 0; z-index: 0; width: 0; height: 0; opacity: 0; pointer-events: none;
+    transition: translate 0.42s var(--glide-ease), width 0.42s var(--glide-ease), height 0.42s var(--glide-ease), opacity 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  [data-glide] > a, [data-glide] > button, [data-glide] > .ui-icon { position: relative; z-index: 1; }
+  /* Products: a solid pill in the text colour, words turned over it. */
+  .ui-switch > .glide-pill { border-radius: 7px; background: var(--foreground); box-shadow: 0 1px 2px oklch(0% 0 0 / 0.18), 0 6px 16px -8px oklch(0% 0 0 / 0.45); }
+  .ui-switch > a { transition: color 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .ui-switch > a[aria-current='page'], .ui-switch > a[aria-current='page']:hover { background: var(--foreground); color: var(--background); }
+  .ui-switch[data-glide-on] > a[aria-current='page'] { background: transparent; color: var(--foreground); }
+  .ui-switch[data-glide-on] > a.is-lit, .ui-switch[data-glide-on] > a.is-lit:hover { color: var(--background); }
+  .ui-switch > a.is-lit:not([aria-current='page']) > span:first-child { background: color-mix(in oklch, var(--background) 45%, transparent); }
+  /* Links and icons: a soft pill. */
+  .ui-links > .glide-pill, .ui-icons > .glide-pill { border-radius: 8px; background: color-mix(in oklch, var(--foreground) 6.5%, transparent); }
+  .ui-links > a, .ui-icons > .ui-icon { transition: color 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .ui-links > a.is-lit, .ui-icons > .is-lit { color: var(--foreground); }
+  .ui-icons[data-glide-on] > .ui-icon:hover { background: transparent; }
+  .ui-icons > .ui-icon svg { transition: transform 0.45s var(--glide-ease); }
+  .ui-icons > a.is-lit svg, .ui-icons > button.repo-menu-btn.is-lit svg { transform: rotate(-8deg) scale(1.06); }
+  .ui-icons > #theme-toggle.is-lit svg { transform: rotate(-22deg); }
+  @media (prefers-reduced-motion: reduce) {
+    [data-glide] > .glide-pill, .ui-icons > .ui-icon svg { transition: none; }
+  }
+</style>
