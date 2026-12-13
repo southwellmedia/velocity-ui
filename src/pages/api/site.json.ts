@@ -4,14 +4,14 @@
  * components and the Pro blocks. Built with the site, so it always matches the registry.
  */
 import type { APIRoute } from 'astro';
-import { CLI, GITHUB, components, grouped } from '@/lib/site/docs';
+import { CLI, UI_REPO, components, grouped } from '@/lib/site/docs';
 import { PRO_ORIGIN, proBlocks } from '@/lib/site/pro';
 
 export const GET: APIRoute = () =>
   new Response(
     JSON.stringify({
       cli: CLI,
-      github: GITHUB,
+      github: UI_REPO,
       proOrigin: PRO_ORIGIN,
       components: components.length,
       react: components.filter((c) => c.react).length,
