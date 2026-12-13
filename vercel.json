@@ -83,6 +83,10 @@
       "destination": "https://deployvelocity.com/api/announcement.json"
     },
     {
+      "source": "/api/analytics.json",
+      "destination": "https://deployvelocity.com/api/analytics.json"
+    },
+    {
       "source": "/",
       "destination": "https://deployvelocity.com/ui/"
     },

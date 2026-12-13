@@ -1,0 +1,471 @@
+---
+/**
+ * Google Analytics and the cookie consent banner, the same ones deployvelocity.com runs: the
+ * measurement ID (or Tag Manager container) and the consent mode are set in that site's editor
+ * (Plugins, Analytics), so the whole of ui.deployvelocity.com reports to one property. These pages are
+ * built ahead of time, so the settings are asked for as the page opens (`/api/analytics.json`, a
+ * rewrite to the main site, made there from the same values its own pages use) and the tags start
+ * the way that site's Analytics.astro starts them: Consent Mode defaults first, then the tag. The
+ * banner, its settings and the floating button behave as that site's ConsentBanner and keep the
+ * choice under the same key, so it holds on every page of this address (its home and Pro page are
+ * that site's pages, drawn here). Nothing loads when analytics is off or the settings cannot be read.
+ *
+ * On the docs pages only: a preview and the showcase are framed by a page that already counts.
+ */
+import Button from '@/components/ui/form/Button/Button.astro';
+import Switch from '@/components/ui/form/Switch/Switch.astro';
+import Dialog from '@/components/ui/overlay/Dialog/Dialog.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+---
+
+<div id="consent-banner" class="consent-banner" role="dialog" aria-modal="false" aria-labelledby="consent-banner-heading" hidden>
+  <div class="consent-banner-inner">
+    <div class="consent-banner-content">
+      <p class="consent-banner-heading" id="consent-banner-heading" data-say="heading"></p>
+      <p class="consent-banner-description">
+        <span data-say="description"></span>
+        <a class="consent-privacy-link" id="consent-privacy-link" data-say="privacyPolicyLabel" hidden></a>
+      </p>
+    </div>
+    <div class="consent-banner-actions">
+      <Button variant="primary" size="sm" type="button" id="consent-accept-all" data-say="acceptAll" />
+      <Button variant="secondary" size="sm" type="button" id="consent-decline-all" data-say="declineAll" />
+      <Button variant="link" size="sm" type="button" id="consent-customize" data-say="customize" />
+    </div>
+  </div>
+</div>
+
+<Dialog id="consent-settings" title="Privacy settings" size="md">
+  <div id="consent-rows"></div>
+  <div slot="footer" class="consent-settings-footer">
+    <Button variant="primary" size="sm" fullWidth type="button" id="consent-save-preferences" data-say="savePreferences" />
+  </div>
+</Dialog>
+
+<template id="consent-row-template">
+  <div class="consent-category">
+    <div class="consent-category-info">
+      <span class="consent-category-label" data-row="label"></span>
+      <span class="consent-category-badge" data-row="badge"></span>
+      <p class="consent-category-description" data-row="description"></p>
+    </div>
+    <Switch id="consent-row" size="sm" class="mt-0.5 shrink-0" />
+  </div>
+</template>
+
+<button type="button" id="consent-reopener" class="consent-reopener" aria-label="Open cookie settings">
+  <Icon name="shield" size="sm" />
+</button>
+
+<script>
+  interface Category {
+    key: string;
+    label: string;
+    description: string;
+    required: boolean;
+  }
+  interface Consent {
+    ui: Record<string, string | undefined>;
+    categories: Category[];
+    privacyUrl: string | null;
+    showDelay: number;
+  }
+  interface Analytics {
+    gtmId: string | null;
+    gaId: string | null;
+    storageKey: string;
+    configVersion: number;
+    gcmDefaults: Record<string, string>;
+    categoryDefaults: Record<string, boolean>;
+    categoryGcmMap: Record<string, string[]>;
+    analyticsCategoryKey: string;
+    mode: 'consent_mode_v2' | 'strict' | 'opt_out' | null;
+    optInRegions: string[];
+    gcmDenied: Record<string, string>;
+    consent: Consent | null;
+  }
+  type Categories = Record<string, boolean>;
+  interface TagWindow {
+    dataLayer: unknown[];
+    gtag: (...args: unknown[]) => void;
+    openConsentSettings?: () => void;
+  }
+
+  const w = window as unknown as TagWindow;
+  const GA_ID = /^G-[A-Z0-9]+$/;
+  const GTM_ID = /^GTM-[A-Z0-9]+$/;
+
+  /** The tag itself, once. Ids are checked again here: they go into an address. */
+  let loaded = false;
+  function loadTag(a: Analytics) {
+    if (loaded) return;
+    loaded = true;
+    const gtm = a.gtmId && GTM_ID.test(a.gtmId) ? a.gtmId : null;
+    const ga = !gtm && a.gaId && GA_ID.test(a.gaId) ? a.gaId : null;
+    const script = document.createElement('script');
+    script.async = true;
+    if (gtm) {
+      w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      script.src = `https://www.googletagmanager.com/gtm.js?id=${gtm}`;
+    } else if (ga) {
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${ga}`;
+      w.gtag('js', new Date());
+      w.gtag('config', ga);
+    } else return;
+    document.head.appendChild(script);
+  }
+
+  function stored(a: Analytics): Categories | null {
+    try {
+      const saved = JSON.parse(localStorage.getItem(a.storageKey) ?? 'null');
+      return saved && saved.version === a.configVersion && saved.categories ? saved.categories : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function gcmOf(a: Analytics, categories: Categories) {
+    const gcm: Record<string, string> = {};
+    for (const [key, types] of Object.entries(a.categoryGcmMap)) {
+      for (const type of types) gcm[type] = categories[key] ? 'granted' : 'denied';
+    }
+    return gcm;
+  }
+
+  /** Consent Mode defaults before any tag, as the main site's consent-defaults.js sets them. */
+  function setDefaults(a: Analytics): { decided: boolean; categories: Categories } {
+    const saved = stored(a);
+    if (saved) {
+      w.gtag('consent', 'default', { ...a.gcmDefaults, ...gcmOf(a, saved) });
+      return { decided: true, categories: saved };
+    }
+    const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+    if (a.mode === 'opt_out' && nav.globalPrivacyControl === true) {
+      // Global Privacy Control is an opt-out request: honour it as a decision.
+      w.gtag('consent', 'default', { ...a.gcmDenied });
+      const categories: Categories = {};
+      for (const [key, types] of Object.entries(a.categoryGcmMap)) categories[key] = types.length > 0 && a.gcmDenied[types[0]] === 'granted';
+      return { decided: true, categories };
+    }
+    if (a.mode === 'opt_out' && a.optInRegions.length) {
+      // Opt-in regions start denied; Google applies the regional default by the visitor's IP.
+      w.gtag('consent', 'default', { region: a.optInRegions, ...a.gcmDenied });
+    }
+    w.gtag('consent', 'default', { ...a.gcmDefaults });
+    return { decided: false, categories: { ...a.categoryDefaults } };
+  }
+
+  /** In opt_out mode the banner is for visitors in Europe only; the browser knows them by time zone. */
+  function inOptInRegion() {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      return tz.startsWith('Europe/') || ['Atlantic/Reykjavik', 'Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Faroe'].includes(tz);
+    } catch {
+      return false;
+    }
+  }
+
+  function wireConsent(a: Analytics, consent: Consent, state: { decided: boolean; categories: Categories }) {
+    const banner = document.getElementById('consent-banner');
+    const dialog = document.getElementById('consent-settings') as HTMLDialogElement | null;
+    const rows = document.getElementById('consent-rows');
+    const rowTemplate = document.getElementById('consent-row-template') as HTMLTemplateElement | null;
+    const reopener = document.getElementById('consent-reopener');
+    if (!banner || !dialog || !rows || !rowTemplate || !reopener) return;
+
+    // The words, as text.
+    document.querySelectorAll<HTMLElement>('[data-say]').forEach((el) => {
+      const words = consent.ui[el.dataset.say ?? ''];
+      if (words) el.textContent = words;
+    });
+    const title = document.getElementById('consent-settings-title');
+    if (title && consent.ui.settingsHeading) title.textContent = consent.ui.settingsHeading;
+    const privacy = document.getElementById('consent-privacy-link') as HTMLAnchorElement | null;
+    if (privacy && consent.privacyUrl && /^https:\/\//.test(consent.privacyUrl)) {
+      privacy.href = consent.privacyUrl;
+      privacy.hidden = false;
+    }
+
+    // One row per category, each with its switch.
+    const switches = new Map<string, HTMLInputElement>();
+    for (const cat of consent.categories) {
+      const row = rowTemplate.content.firstElementChild?.cloneNode(true) as HTMLElement | undefined;
+      if (!row) continue;
+      const part = (name: string) => row.querySelector<HTMLElement>(`[data-row="${name}"]`);
+      part('label')!.textContent = cat.label;
+      part('description')!.textContent = cat.description;
+      const badge = part('badge')!;
+      if (cat.required && consent.ui.alwaysOnLabel) badge.textContent = consent.ui.alwaysOnLabel;
+      else badge.remove();
+      const input = row.querySelector<HTMLInputElement>('input[role="switch"]')!;
+      const id = `consent-${cat.key}`;
+      row.querySelector('label[for="consent-row"]')?.setAttribute('for', id);
+      input.id = id;
+      input.setAttribute('aria-label', cat.label);
+      input.disabled = cat.required;
+      input.addEventListener('change', () => input.setAttribute('aria-checked', String(input.checked)));
+      switches.set(cat.key, input);
+      rows.append(row);
+    }
+
+    const optIn = a.mode === 'opt_out' && inOptInRegion();
+    const needsBanner = a.mode !== 'opt_out' || optIn;
+    const allOf = (granted: boolean) => Object.fromEntries(consent.categories.map((c) => [c.key, granted || c.required]));
+    const fromSwitches = () => Object.fromEntries(consent.categories.map((c) => [c.key, c.required || !!switches.get(c.key)?.checked]));
+
+    let hiding: ReturnType<typeof setTimeout> | undefined;
+    const showBanner = () => {
+      clearTimeout(hiding);
+      banner.hidden = false;
+      requestAnimationFrame(() => banner.classList.add('consent-banner--visible'));
+    };
+    const hideBanner = () => {
+      banner.classList.remove('consent-banner--visible');
+      clearTimeout(hiding);
+      hiding = setTimeout(() => (banner.hidden = true), 300);
+    };
+    const showReopener = () => reopener.classList.add('consent-reopener--visible');
+
+    const apply = (categories: Categories) => {
+      try {
+        localStorage.setItem(a.storageKey, JSON.stringify({ version: a.configVersion, timestamp: new Date().toISOString(), categories }));
+      } catch {
+        /* a browser that keeps nothing still gets this page's choice */
+      }
+      w.gtag('consent', 'update', { security_storage: 'granted', ...gcmOf(a, categories) });
+      state.decided = true;
+      state.categories = categories;
+      if (a.mode === 'strict' && categories[a.analyticsCategoryKey]) loadTag(a);
+      hideBanner();
+      if (dialog.open) dialog.close();
+      showReopener();
+    };
+
+    const openSettings = () => {
+      const current = state.decided ? state.categories : optIn ? allOf(false) : state.categories;
+      for (const [key, input] of switches) {
+        input.checked = !!current[key];
+        input.setAttribute('aria-checked', String(input.checked));
+      }
+      dialog.showModal();
+    };
+    w.openConsentSettings = openSettings;
+
+    document.getElementById('consent-accept-all')?.addEventListener('click', () => apply(allOf(true)));
+    document.getElementById('consent-decline-all')?.addEventListener('click', () => apply(allOf(false)));
+    document.getElementById('consent-customize')?.addEventListener('click', () => {
+      hideBanner();
+      openSettings();
+    });
+    document.getElementById('consent-save-preferences')?.addEventListener('click', () => apply(fromSwitches()));
+    reopener.addEventListener('click', () => {
+      reopener.classList.remove('consent-reopener--visible');
+      openSettings();
+    });
+    dialog.addEventListener('close', () => (!state.decided && needsBanner ? showBanner() : showReopener()));
+
+    if (state.decided || !needsBanner) showReopener();
+    else setTimeout(showBanner, consent.showDelay);
+  }
+
+  function start(a: Analytics) {
+    w.dataLayer = w.dataLayer || [];
+    // GA4 reads the Arguments object, not an array.
+    // eslint-disable-next-line prefer-rest-params
+    w.gtag = function () { w.dataLayer.push(arguments); };
+    const state = a.mode ? setDefaults(a) : { decided: true, categories: { ...a.categoryDefaults } };
+    if (a.mode !== 'strict' || (state.decided && state.categories[a.analyticsCategoryKey])) loadTag(a);
+    if (a.mode && a.consent) wireConsent(a, a.consent, state);
+  }
+
+  // The floating button steps aside while the footer is on screen, so it never covers a link there.
+  const footer = document.querySelector('footer');
+  if (footer && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => document.documentElement.classList.toggle('footer-in-view', entry.isIntersecting)).observe(footer);
+  }
+
+  fetch('/api/analytics.json')
+    .then((answer) => (answer.ok ? answer.json() : null))
+    .then((body: { analytics?: Analytics | null } | null) => body?.analytics && start(body.analytics))
+    .catch(() => undefined);
+</script>
+
+<style is:global>
+  /* As deployvelocity.com's ConsentBanner draws them. */
+  .consent-banner {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 50;
+    transform: translateY(100%);
+    transition: transform var(--transition-slow) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .consent-banner--visible {
+    transform: translateY(0);
+  }
+
+  .consent-banner-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+    background: var(--background-elevated);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 24px rgb(0 0 0 / 0.08);
+  }
+
+  .consent-banner-content {
+    flex: 1 1 0%;
+    min-width: 280px;
+  }
+
+  .consent-banner-heading {
+    margin: 0 0 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--foreground);
+  }
+
+  .consent-banner-description {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--foreground-muted);
+  }
+
+  .consent-privacy-link {
+    margin-left: 0.25rem;
+    font-weight: 500;
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .consent-banner-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .consent-settings-footer {
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .consent-category {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+  }
+
+  .consent-category + .consent-category {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .consent-category-info {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+
+  .consent-category-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  .consent-category-badge {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    background: var(--muted);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--foreground-muted);
+    vertical-align: middle;
+  }
+
+  .consent-category-description {
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--foreground-subtle);
+  }
+
+  .consent-reopener {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 49;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background-elevated);
+    color: var(--foreground-muted);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transform: scale(0.8);
+    transition:
+      opacity var(--transition-normal),
+      visibility var(--transition-normal),
+      transform var(--transition-normal),
+      color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .consent-reopener--visible {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transform: scale(1);
+  }
+
+  .footer-in-view .consent-reopener--visible {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .consent-reopener:hover {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+
+  .consent-reopener:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+  }
+
+  @media (max-width: 640px) {
+    .consent-banner-inner {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .consent-banner-actions {
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .consent-banner,
+    .consent-reopener {
+      transition: none;
+    }
+  }
+</style>
