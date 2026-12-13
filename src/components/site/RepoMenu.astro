@@ -1,0 +1,107 @@
+---
+/**
+ * The GitHub button of the header and the list it opens: every Velocity product's repository,
+ * Velocity UI first. The same list as the main site's (velocity-marketing,
+ * src/components/site/RepoMenu.astro): keep the two alike. Stars are asked for as the page opens
+ * (`/api/repos.json`, the main site's own, since these pages are read on its address); a row
+ * shows none until they come.
+ */
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+
+const GITHUB_PATH =
+  'M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z';
+/** In the main site's switcher order, starting from this product. */
+const repos = [
+  { label: 'UI', repo: 'southwellmedia/velocity-ui', current: true },
+  { label: 'Starter Kit', repo: 'southwellmedia/velocity' },
+  { label: 'CMS', repo: 'Velocity-Astro/velocity-cms' },
+];
+---
+
+<button
+  class="repo-menu-btn inline-flex size-8 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground"
+  type="button"
+  popovertarget="repo-menu"
+  aria-label="Velocity on GitHub"
+>
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d={GITHUB_PATH} /></svg>
+</button>
+<div id="repo-menu" class="repo-menu" popover>
+  <p class="repo-menu-head">Open source on GitHub</p>
+  <nav aria-label="Repositories on GitHub">
+    {repos.map((item) => (
+      <a href={`https://github.com/${item.repo}`} aria-current={item.current ? 'true' : undefined}>
+        <span class="repo-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d={GITHUB_PATH} /></svg></span>
+        <span class="repo-menu-name">Velocity {item.label}</span>
+        <span class="repo-menu-stars" data-repo={item.repo} hidden><Icon name="star" class="repo-menu-star" strokeWidth={0} /><span></span></span>
+        <span class="repo-menu-path">{item.repo}</span>
+      </a>
+    ))}
+  </nav>
+</div>
+
+<style is:global>
+  .repo-menu {
+    inset: auto; position: fixed; top: 60px; right: 12px; left: auto; margin: 0;
+    width: min(340px, calc(100vw - 24px)); padding: 6px; border: 0; border-radius: 14px;
+    background: oklch(17% 0 0); color: oklch(92% 0 0);
+    font-family: var(--font-geist), 'Geist', ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.35; letter-spacing: normal; text-align: left;
+    box-shadow: 0 0 0 1px oklch(100% 0 0 / 0.08) inset, 0 24px 50px -18px oklch(0% 0 0 / 0.55);
+  }
+  .dark .repo-menu { box-shadow: 0 0 0 1px oklch(32% 0 0) inset, 0 24px 50px -18px oklch(0% 0 0 / 0.85); }
+  .repo-menu-head { margin: 0; padding: 8px 10px 6px; font-size: 12.5px; line-height: 1.4; color: oklch(68% 0 0); }
+  /* Rows sit 2px apart and the highlight and the icon fade together, so the pointer moving down the list never shows two half-lit rows. */
+  .repo-menu nav { display: grid; gap: 2px; }
+  .repo-menu a {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center;
+    padding: 10px; border-radius: 10px; color: inherit; text-decoration: none; background: transparent;
+    transition: background-color 0.12s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .repo-menu a:hover, .repo-menu a:focus-visible { background-color: oklch(100% 0 0 / 0.07); }
+  .repo-menu-icon {
+    grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+    background-color: oklch(100% 0 0 / 0.08); color: inherit;
+    transition: background-color 0.12s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.12s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .repo-menu a:hover .repo-menu-icon, .repo-menu a:focus-visible .repo-menu-icon { background-color: oklch(58.5% 0.215 36); color: oklch(100% 0 0); }
+  .repo-menu-icon svg { width: 16px; height: 16px; }
+  .repo-menu-name { font-size: 14px; line-height: 1.35; font-weight: 600; }
+  .repo-menu-stars { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; color: oklch(68% 0 0); font-variant-numeric: tabular-nums; }
+  .repo-menu-stars[hidden] { display: none; }
+  .repo-menu-star { width: 12px; height: 12px; fill: currentColor; }
+  .repo-menu-path { grid-column: 2 / 4; font: 12px/1.4 var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; color: oklch(68% 0 0); opacity: 0.8; }
+</style>
+
+<script>
+  // The list opens under its button and closes on scroll; its stars come from the main site.
+  function initRepos() {
+    const list = document.getElementById('repo-menu');
+    const button = document.querySelector<HTMLElement>('.repo-menu-btn');
+    if (!list || !button || list.dataset.ready) return;
+    list.dataset.ready = 'true';
+    list.addEventListener('beforetoggle', (event) => {
+      if ((event as ToggleEvent).newState !== 'open') return;
+      const box = button.getBoundingClientRect();
+      list.style.top = `${Math.round(box.bottom + 8)}px`;
+      const width = document.documentElement.clientWidth;
+      const room = width - Math.min(340, width - 24) - 12;
+      list.style.right = `${Math.max(12, Math.min(room, Math.round(width - box.right - 8)))}px`;
+    });
+    window.addEventListener('scroll', () => list.matches(':popover-open') && list.hidePopover(), { passive: true });
+    fetch('/api/repos.json')
+      .then((res) => (res.ok ? res.json() : undefined))
+      .then((data: { repos?: { repo?: string; stars?: string | null }[] } | undefined) => {
+        for (const { repo, stars } of data?.repos ?? []) {
+          const slot = list.querySelector<HTMLElement>(`[data-repo="${CSS.escape(repo ?? '')}"]`);
+          if (!slot || typeof stars !== 'string') continue;
+          slot.setAttribute('aria-label', `${stars} stars`);
+          slot.lastElementChild!.textContent = stars;
+          slot.hidden = false;
+        }
+      })
+      .catch(() => undefined);
+  }
+  initRepos();
+  document.addEventListener('astro:after-swap', initRepos);
+</script>
