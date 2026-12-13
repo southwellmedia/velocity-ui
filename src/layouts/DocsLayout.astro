@@ -22,8 +22,8 @@ interface Props {
 const { title, description, current, section = 'components', toc = [] } = Astro.props;
 const currentTitle = components.find((c) => c.name === current)?.title;
 const guides = [
-  { href: '/docs/installation/', label: 'Installation', id: 'installation' },
-  { href: '/components/', label: 'All components', id: 'all', count: components.length },
+  { href: '/ui/docs/installation/', label: 'Installation', id: 'installation' },
+  { href: '/ui/components/', label: 'All components', id: 'all', count: components.length },
 ];
 const link =
   'flex h-8 items-center rounded-md px-2.5 text-[0.8125rem] text-foreground-muted transition-colors hover:bg-secondary/70 hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:font-medium aria-[current=page]:text-foreground';
@@ -54,9 +54,9 @@ const countBrand = 'tabular-nums shadow-none text-brand-700 dark:text-brand-400'
             <Badge variant="brand" size="sm" pill class={countBrand}>{proBlocks.length}</Badge>
           </p>
           <ul class="grid grid-cols-2">
-            <li><a href="/pro/" aria-current={current === 'pro' ? 'page' : undefined} class={proLink}>Overview</a></li>
+            <li><a href="/ui/pro/" aria-current={current === 'pro' ? 'page' : undefined} class={proLink}>Overview</a></li>
             {proBlocks.map((b) => (
-              <li><a href={`/pro/${b.name}/`} aria-current={current === `pro:${b.name}` ? 'page' : undefined} class={proLink}>{b.title}</a></li>
+              <li><a href={`/ui/pro/${b.name}/`} aria-current={current === `pro:${b.name}` ? 'page' : undefined} class={proLink}>{b.title}</a></li>
             ))}
           </ul>
         </div>
@@ -65,7 +65,7 @@ const countBrand = 'tabular-nums shadow-none text-brand-700 dark:text-brand-400'
             <p class={heading}>{group.label}</p>
             <ul class="grid grid-cols-2">
               {group.components.map((c) => (
-                <li><a href={`/components/${c.name}/`} aria-current={c.name === current ? 'page' : undefined} class={link}>{c.title}</a></li>
+                <li><a href={`/ui/components/${c.name}/`} aria-current={c.name === current ? 'page' : undefined} class={link}>{c.title}</a></li>
               ))}
             </ul>
           </div>
@@ -85,9 +85,9 @@ const countBrand = 'tabular-nums shadow-none text-brand-700 dark:text-brand-400'
             <Badge variant="brand" size="sm" pill class={countBrand}>{proBlocks.length}</Badge>
           </p>
           <ul>
-            <li><a href="/pro/" aria-current={current === 'pro' ? 'page' : undefined} class={proLink}>Overview</a></li>
+            <li><a href="/ui/pro/" aria-current={current === 'pro' ? 'page' : undefined} class={proLink}>Overview</a></li>
             {proBlocks.map((b) => (
-              <li><a href={`/pro/${b.name}/`} aria-current={current === `pro:${b.name}` ? 'page' : undefined} class={proLink}>{b.title}</a></li>
+              <li><a href={`/ui/pro/${b.name}/`} aria-current={current === `pro:${b.name}` ? 'page' : undefined} class={proLink}>{b.title}</a></li>
             ))}
           </ul>
         </div>
@@ -96,7 +96,7 @@ const countBrand = 'tabular-nums shadow-none text-brand-700 dark:text-brand-400'
             <p class={headingRow}>{group.label} <Badge size="sm" pill class={count}>{group.components.length}</Badge></p>
             <ul>
               {group.components.map((c) => (
-                <li><a href={`/components/${c.name}/`} aria-current={c.name === current ? 'page' : undefined} class={link}>{c.title}</a></li>
+                <li><a href={`/ui/components/${c.name}/`} aria-current={c.name === current ? 'page' : undefined} class={link}>{c.title}</a></li>
               ))}
             </ul>
           </div>

@@ -69,6 +69,8 @@ test('reads its command line', () => {
   assert.deepEqual(options.names, ['button', 'card']);
   assert.equal(options.overwrite, true);
   assert.equal(options.registry, 'http://r');
+  assert.equal(nameOf('https://deployvelocity.com/ui/r/icon.json'), 'icon');
+  // Items synced before the move still name the old address.
   assert.equal(nameOf('https://ui.deployvelocity.com/r/icon.json'), 'icon');
   assert.deepEqual(missingPackages({ dependencies: { react: '1' } }, [{ dependencies: ['react', 'clsx'] }]), ['clsx']);
 });
@@ -169,5 +171,5 @@ test('list names the Pro blocks after the free ones', async () => {
 test('a Pro dependency keeps its prefix', () => {
   assert.equal(nameOf('pro/hero'), 'pro/hero');
   assert.equal(nameOf('https://pro.ui.deployvelocity.com/r/pro/hero.json'), 'pro/hero');
-  assert.equal(nameOf('https://ui.deployvelocity.com/r/button.json'), 'button');
+  assert.equal(nameOf('https://deployvelocity.com/ui/r/button.json'), 'button');
 });

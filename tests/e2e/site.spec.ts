@@ -18,7 +18,7 @@ const previews = [
 ];
 
 /** Pro blocks are framed from their own private site, which checks them itself. */
-const proPages = ['/pro/hero-showcase/', '/pro/thanks/'];
+const proPages = ['/ui/pro/hero-showcase/', '/ui/pro/thanks/'];
 
 async function serious(page: Page, exclude?: string) {
   const builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']);
@@ -37,7 +37,7 @@ async function choose(scope: Locator, name: string) {
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`site pages pass axe in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce', colorScheme });
-    for (const url of ['/embed/showcase/', '/components/', '/docs/installation/', '/components/button/', '/components/combobox/', '/components/feature-grid/']) {
+    for (const url of ['/ui/embed/showcase/', '/ui/components/', '/ui/docs/installation/', '/ui/components/button/', '/ui/components/combobox/', '/ui/components/feature-grid/']) {
       const response = await page.goto(url);
       expect(response?.status(), url).toBe(200);
       expect(await serious(page), url).toEqual([]);
@@ -56,7 +56,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     page.on('pageerror', (err) => errors.push(err.message));
     const found: string[] = [];
     for (const name of previews) {
-      const response = await page.goto(`/preview/${name}/`);
+      const response = await page.goto(`/ui/preview/${name}/`);
       if (response?.status() !== 200) found.push(`${name}: status ${response?.status()}`);
       for (const violation of await serious(page)) found.push(`${name}: ${violation}`);
     }
@@ -66,7 +66,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 }
 
 test('a preview fits its frame, changes width and follows the theme', async ({ page }) => {
-  await page.goto('/components/feature-grid/');
+  await page.goto('/ui/components/feature-grid/');
   const frame = page.locator('[data-preview-frame]');
   await expect.poll(() => frame.evaluate((f) => f.getBoundingClientRect().height)).not.toBe(512);
   await choose(page.locator('[data-preview]').first(), 'Phone width');
@@ -79,7 +79,7 @@ test('a preview fits its frame, changes width and follows the theme', async ({ p
 
 test('an install command copies', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/components/button/');
+  await page.goto('/ui/components/button/');
   const panel = page.locator('[data-code]').filter({ hasText: '@velocity-astro/ui add button' });
   await panel.locator('[data-copy]').click();
   await expect(panel.locator('[data-copy]')).toHaveAttribute('aria-label', 'Copied');
@@ -87,12 +87,12 @@ test('an install command copies', async ({ page, context }) => {
 });
 
 test('the side column leads to every component', async ({ page }) => {
-  await page.goto('/components/');
-  for (const name of names) await expect(page.locator(`aside a[href="/components/${name}/"]`)).toHaveCount(1);
+  await page.goto('/ui/components/');
+  for (const name of names) await expect(page.locator(`aside a[href="/ui/components/${name}/"]`)).toHaveCount(1);
 });
 
 test('the Code tab shows the example source', async ({ page }) => {
-  await page.goto('/components/button/');
+  await page.goto('/ui/components/button/');
   const preview = page.locator('[data-preview]').first();
   await choose(preview, 'Code');
   await expect(preview.getByRole('radio', { name: 'Code', exact: true })).toBeChecked();
@@ -102,24 +102,24 @@ test('the Code tab shows the example source', async ({ page }) => {
 });
 
 test('the size switch shows the component at each size, code too', async ({ page }) => {
-  await page.goto('/components/button/');
+  await page.goto('/ui/components/button/');
   const preview = page.locator('[data-preview]').first();
   await expect(preview.getByRole('radio', { name: 'MD', exact: true })).toBeChecked();
   await choose(preview, 'LG');
-  await expect(preview.locator('[data-preview-frame]')).toHaveAttribute('src', '/preview/button/size-lg/');
+  await expect(preview.locator('[data-preview-frame]')).toHaveAttribute('src', '/ui/preview/button/size-lg/');
   await choose(preview, 'Code');
   await expect(preview.locator('[data-code-size="lg"]')).toContainText('size="lg"');
 });
 
 test('the side column shows the page you are on', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 800 });
-  await page.goto('/components/hero/');
+  await page.goto('/ui/components/hero/');
   const active = page.locator('[data-docs-nav] [aria-current="page"]');
   await expect(active).toBeInViewport();
 });
 
 test('Pro pages frame the private Pro site and point at its registry', async ({ page }) => {
-  await page.goto('/pro/hero-showcase/');
+  await page.goto('/ui/pro/hero-showcase/');
   await expect(page.locator('[data-preview-frame]')).toHaveAttribute('src', /^https:\/\/pro\.ui\.deployvelocity\.com\/preview\/hero-showcase\/$/);
   await expect(page.getByText('add pro/hero-showcase')).toBeVisible();
 });

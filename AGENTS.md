@@ -1,6 +1,6 @@
 # Velocity UI site — Agent Guide
 
-ui.deployvelocity.com: the docs for Velocity UI, the component kit of the Velocity starter (`southwellmedia/velocity`). Astro 7 · Tailwind CSS v4 · TypeScript (strict) · pnpm 10.
+deployvelocity.com/ui/: the docs for Velocity UI, the component kit of the Velocity starter (`southwellmedia/velocity`). Astro 7 · Tailwind CSS v4 · TypeScript (strict) · pnpm 10.
 
 ## Where things come from
 
@@ -10,10 +10,11 @@ ui.deployvelocity.com: the docs for Velocity UI, the component kit of the Veloci
 
 ## What is the site's own
 
-- `public/r/`: the registry, served again from this site (synced; each item's dependencies point at ui.deployvelocity.com/r).
+- `public/r/`: the registry, served again from this site (synced; each item's dependencies point at deployvelocity.com/ui/r).
 - `cli/`: the `@velocity-astro/ui` command (`init`, `add`, `list`, `diff`), no dependencies, tested with `node --test` against a fake registry. The site shows only this command; never show another tool's install command.
 - `scripts/sizes.mjs`: which components get the S/M/L switch on their page and their example at each size (`src/previews/sizes/`, synced; `/preview/<name>/size-<size>/`).
-- **The home page and the Pro page are not drawn here.** They are Pages of the main deployvelocity.com site (`southwellmedia/velocity-marketing`, slugs `ui` and `ui/pro`, built from its `ui-*` sections and edited in its Velocity CMS editor, visual editor included), and `vercel.json` rewrites `/` and `/pro/` to `https://deployvelocity.com/ui/` and `/ui/pro/`, and any `/_astro/` file this site lacks to `https://deployvelocity.com/_astro/` (those pages' scripts, styles and fonts). That site reads `/api/site.json` (counts, groups, Pro blocks) and frames `/embed/showcase/` (the live components), which `deployvelocity.com` may frame (`frame-ancestors` in `vercel.json`).
+- **The site lives at deployvelocity.com/ui/.** Astro `base: '/ui'` and `outDir: 'dist/ui'`, so every page, file and asset is under `/ui/`: write site links as `/ui/...` (a preview frame takes `base`). The main site (`southwellmedia/velocity-marketing`) rewrites `/ui/components/`, `/ui/docs/`, `/ui/preview/`, `/ui/embed/`, `/ui/r/`, `/ui/api/`, `/ui/_astro/` and `/ui/pro/<name>/` to this project; `/api/analytics.json` and `/api/announcement.json` are the main site's own. `vercel.json` here redirects (308) every other path, and anything on ui.deployvelocity.com, to the same page on deployvelocity.com/ui/.
+- **The home page and the Pro page are not drawn here.** They are Pages of the main site (slugs `ui` and `ui/pro`, built from its `ui-*` sections and edited in its Velocity CMS editor, visual editor included). That site reads `/ui/api/site.json` (counts, groups, Pro blocks) and frames `/ui/embed/showcase/` (the live components).
 - `src/styles/site.css`: the site's look over Velocity UI's styles (the only file of `src/styles/` that is the site's): Geist and Geist Mono, a fixed type scale (14px body; Velocity's scale grows with the window and reads large here), Velocity orange deep enough for white text (`--brand-fill`, `--brand-ink`). Previews use it too.
 - `src/examples/<component>/<NN>-<slug>.astro`: hand-written examples, each variant on its own with a title from the slug, shown on the component's page with Preview and Code tabs and served at `/preview/<component>/<slug>/` (`src/lib/site/examples.ts`).
 - `src/components/site/Logomark.astro`: the real Velocity logomark (also `public/favicon.svg`). Never draw another mark.

@@ -8,14 +8,14 @@
  *   npx @velocity-astro/ui login <key>   save a Velocity UI Pro license key
  *   npx @velocity-astro/ui add pro/hero-showcase   add a Pro block (needs the key)
  *
- * Components are read from the registry at ui.deployvelocity.com/r and written
+ * Components are read from the registry at deployvelocity.com/ui/r and written
  * into the project as source. Nothing here is imported by the site at run time.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-export const DEFAULT_REGISTRY = 'https://ui.deployvelocity.com/r';
+export const DEFAULT_REGISTRY = 'https://deployvelocity.com/ui/r';
 export const DEFAULT_PRO_REGISTRY = 'https://pro.ui.deployvelocity.com/r';
 export const PRO = 'pro/';
 export const CONFIG_FILE = 'velocity-ui.json';

@@ -30,7 +30,7 @@ const toc = [
 ---
 
 <DocsLayout title={`${block.title} · Velocity UI Pro`} description={block.description} current={`pro:${block.name}`} section="pro" toc={toc}>
-  <Breadcrumb class="mb-3" size="sm" items={[{ label: 'Pro', href: '/pro/' }, { label: block.title }]} />
+  <Breadcrumb class="mb-3" size="sm" items={[{ label: 'Pro', href: '/ui/pro/' }, { label: block.title }]} />
   <div class="flex items-center gap-3">
     <h1 class="text-3xl font-semibold tracking-tight text-foreground">{block.title}</h1>
     <Badge variant="brand" size="sm" pill>Pro</Badge>
@@ -43,7 +43,7 @@ const toc = [
 
   <section class="mt-14" aria-labelledby="installation">
     <h2 id="installation" class={h2}>Installation</h2>
-    <p class="mt-2 text-sm text-foreground-muted">Save the license key from your receipt once, then add the block. It lands in <code class="font-mono text-[0.8125rem]">src/components/pro/</code> with the free components it uses. <a href="/pro/#get-pro" class="text-foreground underline underline-offset-2">Get a key</a>.</p>
+    <p class="mt-2 text-sm text-foreground-muted">Save the license key from your receipt once, then add the block. It lands in <code class="font-mono text-[0.8125rem]">src/components/pro/</code> with the free components it uses. <a href="/ui/pro/#get-pro" class="text-foreground underline underline-offset-2">Get a key</a>.</p>
     <div class="mt-4 space-y-3">
       <CodePanel code={`${CLI} login <your-license-key>`} lang="bash" command />
       <CodePanel code={`${CLI} add pro/${block.name}`} lang="bash" command />
@@ -61,7 +61,7 @@ const toc = [
   </section>
 
   <nav aria-label="Pro blocks" class="mt-16 flex justify-between gap-4 border-t border-border pt-6">
-    {prev ? <Button href={`/pro/${prev.name}/`} variant="ghost" size="sm" leadingIcon="arrow-left">{prev.title}</Button> : <span></span>}
-    {next ? <Button href={`/pro/${next.name}/`} variant="ghost" size="sm" trailingIcon="arrow-right">{next.title}</Button> : <span></span>}
+    {prev ? <Button href={`/ui/pro/${prev.name}/`} variant="ghost" size="sm" leadingIcon="arrow-left">{prev.title}</Button> : <span></span>}
+    {next ? <Button href={`/ui/pro/${next.name}/`} variant="ghost" size="sm" trailingIcon="arrow-right">{next.title}</Button> : <span></span>}
   </nav>
 </DocsLayout>

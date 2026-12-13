@@ -2,13 +2,13 @@
 /**
  * Google Analytics and the cookie consent banner, the same ones deployvelocity.com runs: the
  * measurement ID (or Tag Manager container) and the consent mode are set in that site's editor
- * (Plugins, Analytics), so the whole of ui.deployvelocity.com reports to one property. These pages are
- * built ahead of time, so the settings are asked for as the page opens (`/api/analytics.json`, a
- * rewrite to the main site, made there from the same values its own pages use) and the tags start
+ * (Plugins, Analytics), so the whole of deployvelocity.com/ui/ reports to one property. These pages are
+ * built ahead of time, so the settings are asked for as the page opens (`/api/analytics.json`, the
+ * main site's own, since these pages are read on its address, made from the same values its own pages use) and the tags start
  * the way that site's Analytics.astro starts them: Consent Mode defaults first, then the tag. The
  * banner, its settings and the floating button behave as that site's ConsentBanner and keep the
- * choice under the same key, so it holds on every page of this address (its home and Pro page are
- * that site's pages, drawn here). Nothing loads when analytics is off or the settings cannot be read.
+ * choice under the same key, so it holds on every page of deployvelocity.com (the UI home and Pro page are
+ * its pages too). Nothing loads when analytics is off or the settings cannot be read.
  *
  * On the docs pages only: a preview and the showcase are framed by a page that already counts.
  */

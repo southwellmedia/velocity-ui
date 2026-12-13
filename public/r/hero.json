@@ -9,9 +9,9 @@
   ],
   "dependencies": [],
   "registryDependencies": [
-    "https://ui.deployvelocity.com/r/init.json",
-    "https://ui.deployvelocity.com/r/badge.json",
-    "https://ui.deployvelocity.com/r/button.json"
+    "https://deployvelocity.com/ui/r/init.json",
+    "https://deployvelocity.com/ui/r/badge.json",
+    "https://deployvelocity.com/ui/r/button.json"
   ],
   "files": [
     {

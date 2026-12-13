@@ -16,15 +16,15 @@ interface Props {
 
 const { current } = Astro.props;
 const links = [
-  { href: '/components/', label: 'Components', id: 'components', count: components.length },
-  { href: '/docs/installation/', label: 'Docs', id: 'docs' },
-  { href: '/pro/', label: 'Pro', id: 'pro', count: proBlocks.length, brand: true },
+  { href: '/ui/components/', label: 'Components', id: 'components', count: components.length },
+  { href: '/ui/docs/installation/', label: 'Docs', id: 'docs' },
+  { href: '/ui/pro/', label: 'Pro', id: 'pro', count: proBlocks.length, brand: true },
 ];
 /** Velocity's home, where every product is listed. The mark leads there. */
 const HUB = 'https://deployvelocity.com/';
 /** The switcher between Velocity's three products, as on deployvelocity.com. */
 const products = [
-  { href: '/', label: 'UI', current: true },
+  { href: '/ui/', label: 'UI', current: true },
   { href: 'https://deployvelocity.com/kit/', label: 'Starter Kit' },
   { href: 'https://deployvelocity.com/cms/', label: 'CMS' },
 ];
@@ -36,7 +36,7 @@ const products = [
       <a href={HUB} class="-m-1 rounded-md p-1" aria-label="Velocity home" title="Velocity home" data-build-mark-host>
         <BuildMark />
       </a>
-      <a href="/" class="flex items-center gap-2.5">
+      <a href="/ui/" class="flex items-center gap-2.5">
         <span>Velocity</span>
         <span class="h-4 w-px bg-border" aria-hidden="true"></span>
         <span class="text-[0.8125rem] font-medium tracking-[-0.01em] text-foreground-muted">UI</span>
@@ -74,7 +74,7 @@ const products = [
       ))}
     </nav>
     <div class="ml-auto flex items-center gap-1.5">
-      <a href="/pro/" class="inline-flex items-center gap-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 px-2.5 py-1 text-xs font-semibold text-brand-700 lg:hidden dark:text-brand-400">
+      <a href="/ui/pro/" class="inline-flex items-center gap-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 px-2.5 py-1 text-xs font-semibold text-brand-700 lg:hidden dark:text-brand-400">
         <Icon name="sparkles" size="xs" />Pro
       </a>
       <span class="mr-2 hidden rounded-full border border-border px-2 py-0.5 font-mono text-[0.6875rem] text-foreground-muted xl:inline">
@@ -129,7 +129,7 @@ const products = [
     <span class="flex items-center gap-2"><Logomark size={16} />Velocity home</span>
     <Icon name="arrow-up-right" size="sm" class="text-foreground-muted" />
   </a>
-  <a href="/pro/" class="mt-6 block rounded-xl border border-brand-500/25 bg-brand-500/5 p-4">
+  <a href="/ui/pro/" class="mt-6 block rounded-xl border border-brand-500/25 bg-brand-500/5 p-4">
     <span class="flex items-center gap-2 text-sm font-semibold text-brand-700 dark:text-brand-400"><Icon name="sparkles" size="sm" />Velocity UI Pro</span>
     <span class="mt-1 block text-[0.8125rem] leading-relaxed text-foreground-muted">{proBlocks.length} animated sections: WebGL backdrops, booking flows, pricing, auth and more.</span>
   </a>

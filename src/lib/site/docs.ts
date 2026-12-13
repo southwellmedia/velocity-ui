@@ -36,7 +36,7 @@ export interface Component {
 export const exampleAt = (component: Component, size: string) => withSize(component.example, component.title, size);
 
 /** Where the registry is served; the install commands point here. */
-export const REGISTRY = 'https://ui.deployvelocity.com/r';
+export const REGISTRY = 'https://deployvelocity.com/ui/r';
 /** The command that installs components. */
 export const CLI = 'npx @velocity-astro/ui';
 export const GITHUB = 'https://github.com/southwellmedia/velocity';

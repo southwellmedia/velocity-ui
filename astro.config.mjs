@@ -29,13 +29,14 @@ function fontsourceVariable({ name, pkg, cssVariable, weight, fallbacks }) {
 }
 
 export default defineConfig({
-  site: 'https://ui.deployvelocity.com',
+  // Served at deployvelocity.com/ui/ (the main site rewrites /ui/... here), so every page, file
+  // and asset lives under /ui/, in dist/ui/ too: this project's own address serves the same paths.
+  site: 'https://deployvelocity.com',
+  base: '/ui',
+  outDir: './dist/ui',
   trailingSlash: 'always',
-  integrations: [react(), sitemap({
-      filter: (page) => !page.includes('/preview/'),
-      // Drawn by deployvelocity.com and shown here through a rewrite (vercel.json).
-      customPages: ['https://ui.deployvelocity.com/', 'https://ui.deployvelocity.com/pro/'],
-    })],
+  // The home and Pro pages (/ui/, /ui/pro/) are the main site's, and in its sitemap.
+  integrations: [react(), sitemap({ filter: (page) => !page.includes('/preview/') && !page.includes('/embed/') })],
   vite: { plugins: [tailwindcss()] },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   fonts: [

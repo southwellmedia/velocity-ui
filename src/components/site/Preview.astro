@@ -19,11 +19,11 @@ interface Props {
   sizes?: { size: string; path: string; code: string }[];
   /** The size shown first. */
   size?: string;
-  /** Where the preview pages are served, when not this site (Pro blocks: their own private build). */
+  /** Where the preview pages are served: this site's own (/ui), or another (Pro blocks: their own private build). */
   base?: string;
 }
 
-const { path: firstPath, title, code: firstCode, wide = false, sizes = [], size, base = '' } = Astro.props;
+const { path: firstPath, title, code: firstCode, wide = false, sizes = [], size, base = '/ui' } = Astro.props;
 const first = sizes.find((s) => s.size === size) ?? sizes[0];
 const path = first?.path ?? firstPath;
 const codes = sizes.length ? sizes : [{ size: '', path, code: firstCode }];
@@ -53,7 +53,7 @@ const id = `preview-${Math.random().toString(36).slice(2, 8)}`;
           label="Size"
           size="sm"
           value={first?.size}
-          options={sizes.map((s) => ({ value: s.size, label: s.size.toUpperCase(), attrs: { 'data-size': '', 'data-path': `/preview/${s.path}/` } }))}
+          options={sizes.map((s) => ({ value: s.size, label: s.size.toUpperCase(), attrs: { 'data-size': '', 'data-path': `${base}/preview/${s.path}/` } }))}
         />
       )}
       <div class="flex items-center gap-1.5" data-preview-tools>

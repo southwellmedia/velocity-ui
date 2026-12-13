@@ -11,7 +11,7 @@
     "react"
   ],
   "registryDependencies": [
-    "https://ui.deployvelocity.com/r/init.json"
+    "https://deployvelocity.com/ui/r/init.json"
   ],
   "files": [
     {
