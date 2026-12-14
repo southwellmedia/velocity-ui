@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "honeypot",
+  "type": "registry:ui",
+  "title": "Honeypot",
+  "description": "A hidden field bots fill in and people never see; drop any submission that has it filled.",
+  "categories": [
+    "patterns"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://deployvelocity.com/ui/r/init.json",
+    "https://deployvelocity.com/ui/r/input.json",
+    "https://deployvelocity.com/ui/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/Honeypot.astro",
+      "type": "registry:component",
+      "target": "src/components/patterns/Honeypot.astro",
+      "content": "---\n/**\n * A field bots fill in and people never see. Put it inside a form, and drop any\n * submission that has it filled. Velocity's contact action checks `honeypot`\n * and its newsletter action checks `website`, so name it for the form's handler:\n *\n *   <Honeypot />                  → name=\"honeypot\", for a contact form\n *   <Honeypot name=\"website\" />   → for a newsletter form, or any handler that checks `website`\n */\ninterface Props {\n  /** The field's name, as the form's handler checks it */\n  name?: string;\n}\n\nconst { name = 'honeypot' } = Astro.props;\n---\n\n<div class=\"hidden\" aria-hidden=\"true\">\n  <input type=\"text\" name={name} tabindex=\"-1\" autocomplete=\"off\" />\n</div>\n"
+    }
+  ],
+  "docs": "---\nimport Honeypot from '@/components/patterns/Honeypot.astro';\nimport Input from '@/components/ui/form/Input/Input.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<form class=\"grid w-full max-w-sm gap-4\">\n  <Input label=\"Email\" name=\"email\" type=\"email\" required />\n  <Honeypot />\n  <Button type=\"submit\">Subscribe</Button>\n</form>",
+  "meta": {
+    "group": "patterns",
+    "react": false,
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "doc": "The field's name, as the form's handler checks it",
+        "default": "'honeypot'"
+      }
+    ],
+    "types": [],
+    "tips": [
+      "ContactForm and NewsletterForm already carry one; add Honeypot to forms you build yourself."
+    ]
+  }
+}
