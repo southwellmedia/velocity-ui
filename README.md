@@ -9,6 +9,8 @@ npx @velocity-astro/ui init
 npx @velocity-astro/ui add button
 ```
 
+[Velocity UI Pro](https://deployvelocity.com/ui/pro/) blocks install the same way with a license key (`npx @velocity-astro/ui login <key>`, then `add pro/<name>`). Their source and the gated registry live in the private `Velocity-Astro/velocity-ui-pro`, served from `pro.ui.deployvelocity.com`; this site lists them (`src/lib/site/pro.ts`) and frames their previews from there, and never holds their source.
+
 ## How this site works
 
 The components are made in the starter repo and served as a registry by its demo site. This site installs them from that registry, the way any project would, so every build shows exactly what people get.
