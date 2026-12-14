@@ -3,7 +3,7 @@
   "name": "feature-grid",
   "type": "registry:ui",
   "title": "FeatureGrid",
-  "description": "Features in a 2, 3 or 4 column grid: icon, title and a line or two each, open or on cards; in its own band or bare.",
+  "description": "Features in a 2, 3 or 4 column grid: icon, title and a line or two each, open or on cards; in its own band or bare. Pass a function as the child to draw each item with your own card in the section's grid (listClass, itemClass, listAttrs); bare renders it inside another layout.",
   "categories": [
     "sections"
   ],
@@ -19,7 +19,7 @@
       "path": "src/components/blocks/FeatureGrid.astro",
       "type": "registry:component",
       "target": "src/components/blocks/FeatureGrid.astro",
-      "content": "---\n/**\n * Features as a grid: an icon, a title and a line or two each, in 2, 3 or 4\n * columns. `variant=\"card\"` puts each one on a card; `plain` (default) keeps\n * them open. Renders in its own band, or `bare` inside another layout.\n */\nimport Card from '@/components/ui/data-display/Card/Card.astro';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Band from './Band.astro';\nimport type { BandTone } from './band.variants';\n\ninterface Feature {\n  title: string;\n  body?: string;\n  /** A Lucide icon name */\n  icon?: string;\n  /** Makes the title a link */\n  href?: string;\n}\n\ninterface Props {\n  items: Feature[];\n  columns?: 2 | 3 | 4;\n  variant?: 'plain' | 'card';\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  /** Render only the grid, without a band */\n  bare?: boolean;\n  id?: string;\n  class?: string;\n}\n\nconst {\n  items,\n  columns = 3,\n  variant = 'plain',\n  eyebrow,\n  title,\n  lead,\n  tone = 'default',\n  bare = false,\n  id,\n  class: className,\n} = Astro.props;\nconst grid = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' };\nconst Wrapper = variant === 'card' ? Card : 'div';\n---\n\n{\n  bare ? (\n    <ul class={cn('grid gap-6', grid[columns], variant === 'plain' && 'gap-y-10', className)}>\n      {items.map((item) => (\n        <li class=\"min-w-0\">\n          <Wrapper {...(variant === 'card' ? { padding: 'lg', class: 'h-full' } : { class: 'h-full' })}>\n            <div class=\"flex h-full flex-col gap-3\">\n              {item.icon && (\n                <span class=\"bg-primary/10 text-primary grid size-10 place-items-center rounded-[var(--theme-radius-lg)]\">\n                  <Icon name={item.icon} size=\"md\" />\n                </span>\n              )}\n              <h3 class=\"font-display text-foreground m-0 text-lg font-bold\">\n                {item.href ? (\n                  <a href={item.href} class=\"hover:text-primary underline-offset-4 hover:underline\">\n                    {item.title}\n                  </a>\n                ) : (\n                  item.title\n                )}\n              </h3>\n              {item.body && <p class=\"text-foreground-secondary m-0 text-[0.9375rem]\">{item.body}</p>}\n            </div>\n          </Wrapper>\n        </li>\n      ))}\n    </ul>\n  ) : (\n    <Band id={id} eyebrow={eyebrow} title={title} lead={lead} tone={tone}>\n      <Astro.self items={items} columns={columns} variant={variant} class={className} bare />\n    </Band>\n  )\n}\n"
+      "content": "---\n/**\n * Features as a grid: an icon, a title and a line or two each, in 2, 3 or 4\n * columns. `variant=\"card\"` puts each one on a card; `plain` (default) keeps\n * them open. Renders in its own band, or `bare` inside another layout.\n *\n * Your own tile: pass a function as the child and it draws each item in the\n * grid (`listClass` replaces the grid's classes, `itemClass` each item's).\n * `items` can then be any objects.\n *\n *   <FeatureGrid items={services} bare listClass=\"grid grid-cols-2 gap-5 lg:grid-cols-4\">\n *     {(service, index) => <ServiceTile service={service} index={index} />}\n *   </FeatureGrid>\n */\nimport Card from '@/components/ui/data-display/Card/Card.astro';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Band from './Band.astro';\nimport type { BandTone } from './band.variants';\n\ninterface Feature {\n  title: string;\n  body?: string;\n  /** A Lucide icon name */\n  icon?: string;\n  /** Makes the title a link */\n  href?: string;\n}\n\n/** Plain features from `items`, or your own markup for each item from a function child */\ntype Props<T = Feature> = Base &\n  ({ items: readonly Feature[]; children?: never } | { items: readonly T[]; children: (feature: T, index: number) => unknown });\n\ninterface Base {\n  columns?: 2 | 3 | 4;\n  variant?: 'plain' | 'card';\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  /** Render only the grid, without a band */\n  bare?: boolean;\n  /** Replaces the grid's own classes */\n  listClass?: string;\n  /** Replaces each item's own classes */\n  itemClass?: string;\n  /** Extra attributes for the grid, such as data-reveal-group */\n  listAttrs?: Record<string, string | boolean>;\n  id?: string;\n  class?: string;\n}\n\nconst {\n  items: given,\n  columns = 3,\n  variant = 'plain',\n  eyebrow,\n  title,\n  lead,\n  tone = 'default',\n  bare = false,\n  listClass,\n  itemClass,\n  listAttrs,\n  id,\n  class: className,\n} = Astro.props;\nconst tiles = Astro.slots.has('default')\n  ? await Promise.all(given.map((item, index) => Astro.slots.render('default', [item, index])))\n  : undefined;\nconst items = (tiles ? [] : given) as Feature[];\nconst Section = bare ? Fragment : Band;\nconst band = bare ? {} : { id, eyebrow, title, lead, tone };\nconst grid = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' };\nconst Wrapper = variant === 'card' ? Card : 'div';\n---\n\n<Section {...band}>\n  <ul class={listClass ?? cn('grid gap-6', grid[columns], variant === 'plain' && 'gap-y-10', className)} {...listAttrs}>\n    {tiles?.map((tile) => <li class={itemClass ?? 'min-w-0'} set:html={tile} />)}\n    {items.map((item) => (\n      <li class={itemClass ?? 'min-w-0'}>\n        <Wrapper {...(variant === 'card' ? { padding: 'lg', class: 'h-full' } : { class: 'h-full' })}>\n          <div class=\"flex h-full flex-col gap-3\">\n            {item.icon && (\n              <span class=\"bg-primary/10 text-primary grid size-10 place-items-center rounded-[var(--theme-radius-lg)]\">\n                <Icon name={item.icon} size=\"md\" />\n              </span>\n            )}\n            <h3 class=\"font-display text-foreground m-0 text-lg font-bold\">\n              {item.href ? (\n                <a href={item.href} class=\"hover:text-primary underline-offset-4 hover:underline\">\n                  {item.title}\n                </a>\n              ) : (\n                item.title\n              )}\n            </h3>\n            {item.body && <p class=\"text-foreground-secondary m-0 text-[0.9375rem]\">{item.body}</p>}\n          </div>\n        </Wrapper>\n      </li>\n    ))}\n  </ul>\n</Section>\n"
     }
   ],
   "docs": "---\nimport FeatureGrid from '@/components/blocks/FeatureGrid.astro';\n---\n\n<FeatureGrid\n  eyebrow=\"Why Velocity\"\n  title=\"Everything a site needs\"\n  items={[\n    { icon: 'zap', title: 'Fast by default', body: 'Static HTML and no client router, so pages are ready before the click lands.' },\n    { icon: 'globe', title: 'Every language', body: 'Translated URLs, hreflang and labels in English, Spanish and French.' },\n    { icon: 'shield-check', title: 'Strict CSP', body: 'A hash-based script policy on every page, with no unsafe-inline.' },\n    { icon: 'accessibility', title: 'Accessible', body: 'Every page checked with axe in light and dark before it ships.' },\n    { icon: 'search', title: 'Search built in', body: 'A full-text index of the site, built at deploy time.' },\n    { icon: 'palette', title: 'Your brand', body: 'One file of design tokens sets colours, fonts and corners everywhere.' },\n  ]}\n/>",
@@ -27,12 +27,6 @@
     "group": "sections",
     "react": false,
     "props": [
-      {
-        "name": "items",
-        "type": "Feature[]",
-        "required": true,
-        "doc": ""
-      },
       {
         "name": "columns",
         "type": "2 | 3 | 4",
@@ -80,6 +74,24 @@
         "default": "false"
       },
       {
+        "name": "listClass",
+        "type": "string",
+        "required": false,
+        "doc": "Replaces the grid's own classes"
+      },
+      {
+        "name": "itemClass",
+        "type": "string",
+        "required": false,
+        "doc": "Replaces each item's own classes"
+      },
+      {
+        "name": "listAttrs",
+        "type": "Record<string, string | boolean>",
+        "required": false,
+        "doc": "Extra attributes for the grid, such as data-reveal-group"
+      },
+      {
         "name": "id",
         "type": "string",
         "required": false,
@@ -93,7 +105,9 @@
       }
     ],
     "types": [
-      "interface Feature {\n  title: string;\n  body?: string;\n  /** A Lucide icon name */\n  icon?: string;\n  /** Makes the title a link */\n  href?: string;\n}"
+      "interface Feature {\n  title: string;\n  body?: string;\n  /** A Lucide icon name */\n  icon?: string;\n  /** Makes the title a link */\n  href?: string;\n}",
+      "interface Base {\n  columns?: 2 | 3 | 4;\n  variant?: 'plain' | 'card';\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  /** Render only the grid, without a band */\n  bare?: boolean;\n  /** Replaces the grid's own classes */\n  listClass?: string;\n  /** Replaces each item's own classes */\n  itemClass?: string;\n  /** Extra attributes for the grid, such as data-reveal-group */\n  listAttrs?: Record<string, string | boolean>;\n  id?: string;\n  class?: string;\n}",
+      "type Props<T = Feature> = Base &\n  ({ items: readonly Feature[]; children?: never } | { items: readonly T[]; children: (feature: T, index: number) => unknown });"
     ],
     "tips": [
       "Use FeatureGrid for a set of features or services instead of hand-built icon cards."

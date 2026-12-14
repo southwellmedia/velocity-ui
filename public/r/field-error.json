@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-error",
+  "type": "registry:ui",
+  "title": "FieldError",
+  "description": "The empty, hidden line a form's script fills with one field's error (found by data-error-for), for fields checked by your own script.",
+  "categories": [
+    "patterns"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://deployvelocity.com/ui/r/init.json",
+    "https://deployvelocity.com/ui/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/FieldError.astro",
+      "type": "registry:component",
+      "target": "src/components/patterns/FieldError.astro",
+      "content": "---\n/**\n * The place a script writes one field's error, under a field that has no error\n * line of its own. It starts empty and hidden; the script finds it by\n * `data-error-for`, sets its text and shows it, and marks the field invalid and\n * described by it (and takes both away when the error clears).\n *\n *   <Input label=\"Email\" name=\"email\" type=\"email\" required />\n *   <FieldError for=\"email\" id=\"email-error\" />\n *\n *   const slot = form.querySelector(`[data-error-for=\"email\"]`);\n *   const input = form.elements.namedItem('email');\n *   slot.textContent = message; slot.hidden = false;\n *   input.setAttribute('aria-invalid', 'true');\n *   input.setAttribute('aria-describedby', slot.id);\n *   // when it clears: slot.hidden = true; input.removeAttribute('aria-invalid');\n *   //                 input.removeAttribute('aria-describedby');\n */\nimport { cn } from '@/lib/velocity-ui/cn';\n\ninterface Props {\n  /** The field's name */\n  for: string;\n  /** Its id, for the field's aria-describedby (default `<for>-error`) */\n  id?: string;\n  class?: string;\n}\n\nconst { for: field, id = `${field}-error`, class: className } = Astro.props;\n---\n\n<p id={id} class={cn('text-destructive mt-1.5 text-sm font-medium', className)} data-error-for={field} role=\"alert\" hidden></p>\n"
+    }
+  ],
+  "docs": "---\nimport FieldError from '@/components/patterns/FieldError.astro';\nimport Input from '@/components/ui/form/Input/Input.astro';\n---\n\n<form class=\"grid w-full max-w-sm gap-1\">\n  <Input label=\"Email\" name=\"email\" type=\"email\" required />\n  <FieldError for=\"email\" />\n</form>",
+  "meta": {
+    "group": "patterns",
+    "react": false,
+    "props": [
+      {
+        "name": "for",
+        "type": "string",
+        "required": true,
+        "doc": "The field's name"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "doc": "Its id, for the field's aria-describedby (default `<for>-error`)",
+        "default": "`${field}-error`"
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "required": false,
+        "doc": ""
+      }
+    ],
+    "types": [],
+    "tips": [
+      "Input, Textarea and Select show their own errors; use FieldError when your own script reports errors under a field."
+    ]
+  }
+}

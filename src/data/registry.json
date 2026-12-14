@@ -1270,6 +1270,12 @@
           "doc": ""
         },
         {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "doc": "A short line above the title"
+        },
+        {
           "name": "description",
           "type": "string",
           "required": false,
@@ -1308,6 +1314,49 @@
           "required": false,
           "doc": "Hide the close button in the corner",
           "default": "false"
+        },
+        {
+          "name": "scroll",
+          "type": "'dialog' | 'body'",
+          "required": false,
+          "doc": "What scrolls when the content is taller than the window: the whole dialog, or only the body under a header that stays",
+          "default": "'dialog'"
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": false,
+          "doc": "The close button's accessible name; \"Close\" by default"
+        },
+        {
+          "name": "headerClass",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "eyebrowClass",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "titleClass",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "bodyClass",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "closeClass",
+          "type": "string",
+          "required": false,
+          "doc": ""
         },
         {
           "name": "class",
@@ -1352,8 +1401,14 @@
         {
           "name": "title",
           "type": "string",
-          "required": true,
-          "doc": ""
+          "required": false,
+          "doc": "The heading; a `title` slot can stand in for its words"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": "Accessible name when there is no title (and so no header row)"
         },
         {
           "name": "description",
@@ -1363,7 +1418,7 @@
         },
         {
           "name": "side",
-          "type": "'left' | 'right' | 'bottom'",
+          "type": "'left' | 'right' | 'top' | 'bottom'",
           "required": false,
           "doc": "",
           "default": "'right'"
@@ -1374,6 +1429,36 @@
           "required": false,
           "doc": "",
           "default": "'md'"
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": false,
+          "doc": "The close button's accessible name; \"Close\" by default"
+        },
+        {
+          "name": "headerClass",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "titleClass",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "bodyClass",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        },
+        {
+          "name": "closeClass",
+          "type": "string",
+          "required": false,
+          "doc": ""
         },
         {
           "name": "class",
@@ -1570,6 +1655,12 @@
           "type": "'dropdown' | 'sheet'",
           "required": false,
           "doc": "Mobile dropdown variant: 'dropdown' (default) or 'sheet' (bottom sheet)"
+        },
+        {
+          "name": "split",
+          "type": "'2xl' | '4xl' | '5xl'",
+          "required": false,
+          "doc": "Container width at which the tabs move beside the content: 42rem (default), 56rem or 64rem"
         }
       ],
       "types": [
@@ -1592,7 +1683,7 @@
     {
       "name": "accordion",
       "title": "Accordion",
-      "description": "Collapsible sections built on native <details>/<summary> (works without JS), with an exclusive single-open mode.",
+      "description": "Collapsible sections built on native <details>/<summary> (works without JS), with an exclusive single-open mode. AccordionItem is one section with any markup in its title slot and body (job listings, a mobile nav disclosure); items sharing a name open one at a time.",
       "group": "overlay",
       "react": true,
       "example": "---\nimport Accordion from '@/components/ui/overlay/Accordion/Accordion.astro';\n---\n\n<Accordion\n  variant=\"card\"\n  exclusive\n  items={[\n    { title: 'Is it free?', content: 'Yes, Velocity is MIT licensed.', defaultOpen: true },\n    { title: 'Can I use React?', content: 'Yes, as islands.' },\n  ]}\n/>",
@@ -1605,7 +1696,7 @@
         },
         {
           "name": "variant",
-          "type": "'default' | 'card'",
+          "type": "'default' | 'card' | 'plain'",
           "required": false,
           "doc": "",
           "default": "'default'"
@@ -1639,6 +1730,7 @@
       ],
       "files": [
         "src/components/ui/overlay/Accordion/Accordion.astro",
+        "src/components/ui/overlay/Accordion/AccordionItem.astro",
         "src/components/ui/overlay/Accordion/accordion.variants.ts",
         "src/components/ui/overlay/Accordion/index.ts",
         "src/components/ui/overlay/Accordion/Accordion.tsx"
@@ -2163,6 +2255,75 @@
       ]
     },
     {
+      "name": "field-error",
+      "title": "FieldError",
+      "description": "The empty, hidden line a form's script fills with one field's error (found by data-error-for), for fields checked by your own script.",
+      "group": "patterns",
+      "react": false,
+      "example": "---\nimport FieldError from '@/components/patterns/FieldError.astro';\nimport Input from '@/components/ui/form/Input/Input.astro';\n---\n\n<form class=\"grid w-full max-w-sm gap-1\">\n  <Input label=\"Email\" name=\"email\" type=\"email\" required />\n  <FieldError for=\"email\" />\n</form>",
+      "props": [
+        {
+          "name": "for",
+          "type": "string",
+          "required": true,
+          "doc": "The field's name"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "doc": "Its id, for the field's aria-describedby (default `<for>-error`)",
+          "default": "`${field}-error`"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "doc": ""
+        }
+      ],
+      "types": [],
+      "tips": [
+        "Input, Textarea and Select show their own errors; use FieldError when your own script reports errors under a field."
+      ],
+      "files": [
+        "src/components/patterns/FieldError.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "input"
+      ]
+    },
+    {
+      "name": "honeypot",
+      "title": "Honeypot",
+      "description": "A hidden field bots fill in and people never see; drop any submission that has it filled.",
+      "group": "patterns",
+      "react": false,
+      "example": "---\nimport Honeypot from '@/components/patterns/Honeypot.astro';\nimport Input from '@/components/ui/form/Input/Input.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<form class=\"grid w-full max-w-sm gap-4\">\n  <Input label=\"Email\" name=\"email\" type=\"email\" required />\n  <Honeypot />\n  <Button type=\"submit\">Subscribe</Button>\n</form>",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "doc": "The field's name, as the form's handler checks it",
+          "default": "'honeypot'"
+        }
+      ],
+      "types": [],
+      "tips": [
+        "ContactForm and NewsletterForm already carry one; add Honeypot to forms you build yourself."
+      ],
+      "files": [
+        "src/components/patterns/Honeypot.astro"
+      ],
+      "dependencies": [],
+      "uses": [
+        "input",
+        "button"
+      ]
+    },
+    {
       "name": "search-input",
       "title": "SearchInput",
       "description": "Search field (type=\"search\") built from Input with a leading search icon; used by the Pagefind search page.",
@@ -2567,7 +2728,7 @@
     {
       "name": "media-slot",
       "title": "MediaSlot",
-      "description": "Optimized image from src/assets/photos/<photo> at a fixed aspect ratio, or a labelled placeholder until the photo exists.",
+      "description": "Optimized image from src/assets/photos/<photo> (or an imported image or address) at a fixed aspect ratio, or a placeholder in a neutral, brand or muted tone until the photo exists; a theme restyles every placeholder through its classes.",
       "group": "patterns",
       "react": false,
       "example": "---\nimport MediaSlot from '@/components/patterns/MediaSlot.astro';\n---\n\n<MediaSlot photo=\"team\" alt=\"Our team outside the office\" label=\"Team photo\" ratio=\"4/3\" class=\"w-80 rounded-lg\" />",
@@ -2599,10 +2760,16 @@
         },
         {
           "name": "ratio",
-          "type": "'16/10' | '4/3' | '4/5' | 'fill'",
+          "type": "'16/10' | '16/9' | '3/2' | '4/3' | '1/1' | '4/5' | '3/4' | '21/9' | 'fill'",
           "required": false,
           "doc": "'fill' covers the nearest positioned ancestor, so give that ancestor `relative`",
           "default": "'4/3'"
+        },
+        {
+          "name": "sizes",
+          "type": "string",
+          "required": false,
+          "doc": "The image's `sizes`, for slots that don't fill half the window"
         },
         {
           "name": "icon",
@@ -2610,6 +2777,13 @@
           "required": false,
           "doc": "",
           "default": "'image'"
+        },
+        {
+          "name": "tone",
+          "type": "'neutral' | 'brand' | 'muted'",
+          "required": false,
+          "doc": "Placeholder tone",
+          "default": "'neutral'"
         },
         {
           "name": "priority",
@@ -3180,17 +3354,11 @@
     {
       "name": "feature-grid",
       "title": "FeatureGrid",
-      "description": "Features in a 2, 3 or 4 column grid: icon, title and a line or two each, open or on cards; in its own band or bare.",
+      "description": "Features in a 2, 3 or 4 column grid: icon, title and a line or two each, open or on cards; in its own band or bare. Pass a function as the child to draw each item with your own card in the section's grid (listClass, itemClass, listAttrs); bare renders it inside another layout.",
       "group": "sections",
       "react": false,
       "example": "---\nimport FeatureGrid from '@/components/blocks/FeatureGrid.astro';\n---\n\n<FeatureGrid\n  eyebrow=\"Why Velocity\"\n  title=\"Everything a site needs\"\n  items={[\n    { icon: 'zap', title: 'Fast by default', body: 'Static HTML and no client router, so pages are ready before the click lands.' },\n    { icon: 'globe', title: 'Every language', body: 'Translated URLs, hreflang and labels in English, Spanish and French.' },\n    { icon: 'shield-check', title: 'Strict CSP', body: 'A hash-based script policy on every page, with no unsafe-inline.' },\n    { icon: 'accessibility', title: 'Accessible', body: 'Every page checked with axe in light and dark before it ships.' },\n    { icon: 'search', title: 'Search built in', body: 'A full-text index of the site, built at deploy time.' },\n    { icon: 'palette', title: 'Your brand', body: 'One file of design tokens sets colours, fonts and corners everywhere.' },\n  ]}\n/>",
       "props": [
-        {
-          "name": "items",
-          "type": "Feature[]",
-          "required": true,
-          "doc": ""
-        },
         {
           "name": "columns",
           "type": "2 | 3 | 4",
@@ -3238,6 +3406,24 @@
           "default": "false"
         },
         {
+          "name": "listClass",
+          "type": "string",
+          "required": false,
+          "doc": "Replaces the grid's own classes"
+        },
+        {
+          "name": "itemClass",
+          "type": "string",
+          "required": false,
+          "doc": "Replaces each item's own classes"
+        },
+        {
+          "name": "listAttrs",
+          "type": "Record<string, string | boolean>",
+          "required": false,
+          "doc": "Extra attributes for the grid, such as data-reveal-group"
+        },
+        {
           "name": "id",
           "type": "string",
           "required": false,
@@ -3251,7 +3437,9 @@
         }
       ],
       "types": [
-        "interface Feature {\n  title: string;\n  body?: string;\n  /** A Lucide icon name */\n  icon?: string;\n  /** Makes the title a link */\n  href?: string;\n}"
+        "interface Feature {\n  title: string;\n  body?: string;\n  /** A Lucide icon name */\n  icon?: string;\n  /** Makes the title a link */\n  href?: string;\n}",
+        "interface Base {\n  columns?: 2 | 3 | 4;\n  variant?: 'plain' | 'card';\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  /** Render only the grid, without a band */\n  bare?: boolean;\n  /** Replaces the grid's own classes */\n  listClass?: string;\n  /** Replaces each item's own classes */\n  itemClass?: string;\n  /** Extra attributes for the grid, such as data-reveal-group */\n  listAttrs?: Record<string, string | boolean>;\n  id?: string;\n  class?: string;\n}",
+        "type Props<T = Feature> = Base &\n  ({ items: readonly Feature[]; children?: never } | { items: readonly T[]; children: (feature: T, index: number) => unknown });"
       ],
       "tips": [
         "Use FeatureGrid for a set of features or services instead of hand-built icon cards."
@@ -3364,17 +3552,11 @@
     {
       "name": "pricing",
       "title": "Pricing",
-      "description": "Plans side by side: name, price, description, included features and a button, with one plan highlighted and an optional badge.",
+      "description": "Plans side by side: name, price, description, included features and a button, with one plan highlighted and an optional badge. Pass a function as the child to draw each item with your own card in the section's grid (listClass, itemClass, listAttrs); bare renders it inside another layout.",
       "group": "sections",
       "react": false,
       "example": "---\nimport Pricing from '@/components/blocks/Pricing.astro';\n---\n\n<Pricing\n  title=\"Simple pricing\"\n  plans={[\n    { name: 'Starter', price: '$0', period: '/ month', features: ['1 site', 'Community support'], cta: { label: 'Start free', href: '/signup' } },\n    { name: 'Pro', price: '$29', period: '/ month', features: ['10 sites', 'Email support'], cta: { label: 'Go Pro', href: '/signup?plan=pro' }, highlighted: true, badge: 'Most popular' },\n  ]}\n  note=\"Prices exclude tax.\"\n/>",
       "props": [
-        {
-          "name": "plans",
-          "type": "Plan[]",
-          "required": true,
-          "doc": ""
-        },
         {
           "name": "note",
           "type": "string",
@@ -3407,6 +3589,31 @@
           "default": "'default'"
         },
         {
+          "name": "bare",
+          "type": "boolean",
+          "required": false,
+          "doc": "Render only the plans (and the note), without a band",
+          "default": "false"
+        },
+        {
+          "name": "listClass",
+          "type": "string",
+          "required": false,
+          "doc": "Replaces the grid's own classes"
+        },
+        {
+          "name": "itemClass",
+          "type": "string",
+          "required": false,
+          "doc": "Replaces each item's own classes"
+        },
+        {
+          "name": "listAttrs",
+          "type": "Record<string, string | boolean>",
+          "required": false,
+          "doc": "Extra attributes for the grid, such as data-reveal-group"
+        },
+        {
           "name": "id",
           "type": "string",
           "required": false,
@@ -3420,7 +3627,9 @@
         }
       ],
       "types": [
-        "interface Plan {\n  name: string;\n  price: string;\n  /** After the price, e.g. \"/ month\" */\n  period?: string;\n  description?: string;\n  features?: string[];\n  cta: { label: string; href: string };\n  highlighted?: boolean;\n  badge?: string;\n}"
+        "interface Plan {\n  name: string;\n  price: string;\n  /** After the price, e.g. \"/ month\" */\n  period?: string;\n  description?: string;\n  features?: string[];\n  cta: { label: string; href: string };\n  highlighted?: boolean;\n  badge?: string;\n}",
+        "interface Base {\n  /** A line under the plans, e.g. taxes or a trial */\n  note?: string;\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  /** Render only the plans (and the note), without a band */\n  bare?: boolean;\n  /** Replaces the grid's own classes */\n  listClass?: string;\n  /** Replaces each item's own classes */\n  itemClass?: string;\n  /** Extra attributes for the grid, such as data-reveal-group */\n  listAttrs?: Record<string, string | boolean>;\n  id?: string;\n  class?: string;\n}",
+        "type Props<T = Plan> = Base &\n  ({ plans: readonly Plan[]; children?: never } | { plans: readonly T[]; children: (plan: T, index: number) => unknown });"
       ],
       "tips": [
         "Use Pricing for plan cards instead of hand-built price cards. Prices are display text (\"$29\", \"Free\")."
@@ -3440,17 +3649,11 @@
     {
       "name": "logo-cloud",
       "title": "LogoCloud",
-      "description": "A row of customer or partner logos under a short label, muted until hovered; imported images or public/ paths.",
+      "description": "A row of customer or partner logos under a short label, muted until hovered; imported images or public/ paths. Pass a function as the child to draw each item with your own card in the section's grid (listClass, itemClass, listAttrs); bare renders it inside another layout.",
       "group": "sections",
       "react": false,
       "example": "---\nimport LogoCloud from '@/components/blocks/LogoCloud.astro';\n// Files in public/logos/ are addressed by path; an imported SVG or PNG works too.\n---\n\n<LogoCloud\n  label=\"Trusted by teams at\"\n  logos={[\n    { name: 'Acme', src: '/logos/acme.svg' },\n    { name: 'Globex', src: '/logos/globex.svg', href: 'https://example.com' },\n  ]}\n/>",
       "props": [
-        {
-          "name": "logos",
-          "type": "Logo[]",
-          "required": true,
-          "doc": ""
-        },
         {
           "name": "label",
           "type": "string",
@@ -3472,6 +3675,31 @@
           "default": "false"
         },
         {
+          "name": "bare",
+          "type": "boolean",
+          "required": false,
+          "doc": "Render only the label and the row, without a band",
+          "default": "false"
+        },
+        {
+          "name": "listClass",
+          "type": "string",
+          "required": false,
+          "doc": "Replaces the row's own classes"
+        },
+        {
+          "name": "itemClass",
+          "type": "string",
+          "required": false,
+          "doc": "Replaces each item's own classes"
+        },
+        {
+          "name": "listAttrs",
+          "type": "Record<string, string | boolean>",
+          "required": false,
+          "doc": "Extra attributes for the row"
+        },
+        {
           "name": "id",
           "type": "string",
           "required": false,
@@ -3485,7 +3713,9 @@
         }
       ],
       "types": [
-        "interface Logo {\n  name: string;\n  src: ImageMetadata | string;\n  href?: string;\n}"
+        "interface Logo {\n  name: string;\n  src: ImageMetadata | string;\n  href?: string;\n}",
+        "interface Base {\n  /** A short line above the logos, e.g. \"Trusted by teams at\" */\n  label?: string;\n  tone?: BandTone;\n  /** Show logos in full colour instead of muted grey */\n  color?: boolean;\n  /** Render only the label and the row, without a band */\n  bare?: boolean;\n  /** Replaces the row's own classes */\n  listClass?: string;\n  /** Replaces each item's own classes */\n  itemClass?: string;\n  /** Extra attributes for the row */\n  listAttrs?: Record<string, string | boolean>;\n  id?: string;\n  class?: string;\n}",
+        "type Props<T = Logo> = Base &\n  ({ logos: readonly Logo[]; children?: never } | { logos: readonly T[]; children: (logo: T, index: number) => unknown });"
       ],
       "tips": [
         "Use LogoCloud for \"trusted by\" logos instead of a hand-built image row."
@@ -3575,17 +3805,11 @@
     {
       "name": "timeline",
       "title": "Timeline",
-      "description": "Dated events down a line (history, milestones): date, title and an optional line each; in its own band or bare.",
+      "description": "Dated events down a line (history, milestones): date, title and an optional line each; in its own band or bare. Pass a function as the child to draw each item with your own card in the section's grid (listClass, itemClass, listAttrs); bare renders it inside another layout.",
       "group": "sections",
       "react": false,
       "example": "---\nimport Timeline from '@/components/blocks/Timeline.astro';\n---\n\n<Timeline\n  title=\"Our story\"\n  items={[\n    { date: '2021', title: 'Founded in Dallas', body: 'Two people and a client list.' },\n    { date: '2024', title: 'Velocity 1.0' },\n    { date: '2026', title: 'Velocity 2.6', body: 'Page sections and every Lucide icon.' },\n  ]}\n/>",
       "props": [
-        {
-          "name": "items",
-          "type": "Event[]",
-          "required": true,
-          "doc": ""
-        },
         {
           "name": "eyebrow",
           "type": "string",
@@ -3619,6 +3843,31 @@
           "default": "false"
         },
         {
+          "name": "marker",
+          "type": "boolean",
+          "required": false,
+          "doc": "Draw the line and a dot for each item",
+          "default": "true"
+        },
+        {
+          "name": "listClass",
+          "type": "string",
+          "required": false,
+          "doc": "Replaces the list's own classes"
+        },
+        {
+          "name": "itemClass",
+          "type": "string",
+          "required": false,
+          "doc": "Replaces each item's own classes"
+        },
+        {
+          "name": "listAttrs",
+          "type": "Record<string, string | boolean>",
+          "required": false,
+          "doc": "Extra attributes for the list, such as data-reveal-group"
+        },
+        {
           "name": "id",
           "type": "string",
           "required": false,
@@ -3632,7 +3881,9 @@
         }
       ],
       "types": [
-        "interface Event {\n  date: string;\n  title: string;\n  body?: string;\n}"
+        "interface Event {\n  date: string;\n  title: string;\n  body?: string;\n}",
+        "interface Base {\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  /** Render only the timeline, without a band */\n  bare?: boolean;\n  /** Draw the line and a dot for each item */\n  marker?: boolean;\n  /** Replaces the list's own classes */\n  listClass?: string;\n  /** Replaces each item's own classes */\n  itemClass?: string;\n  /** Extra attributes for the list, such as data-reveal-group */\n  listAttrs?: Record<string, string | boolean>;\n  id?: string;\n  class?: string;\n}",
+        "type Props<T = Event> = Base &\n  ({ items: readonly Event[]; children?: never } | { items: readonly T[]; children: (event: T, index: number) => unknown });"
       ],
       "tips": [
         "Use Timeline for dated events in order; use Steps for a numbered process."
@@ -3648,17 +3899,11 @@
     {
       "name": "team",
       "title": "Team",
-      "description": "People in a grid: portrait (MediaSlot or placeholder), name, role, an optional line and icon links.",
+      "description": "People in a grid: portrait (MediaSlot or placeholder), name, role, an optional line and icon links. Pass a function as the child to draw each item with your own card in the section's grid (listClass, itemClass, listAttrs); bare renders it inside another layout.",
       "group": "sections",
       "react": false,
       "example": "---\nimport Team from '@/components/blocks/Team.astro';\n---\n\n<Team\n  eyebrow=\"Our people\"\n  title=\"The team behind the work\"\n  people={[\n    { name: 'Ana Ruiz', role: 'Founder and lead developer', bio: 'Twelve years of building fast sites for clinics, studios and shops.', links: [{ label: 'Email', href: 'mailto:ana@example.com', icon: 'mail' }, { label: 'Website', href: 'https://example.com', icon: 'globe' }] },\n    { name: 'Sam Lee', role: 'Design director', bio: 'Turns a brand into a system: type, colour and every state in between.', links: [{ label: 'Email', href: 'mailto:sam@example.com', icon: 'mail' }] },\n    { name: 'Priya Natarajan', role: 'Content strategist', bio: 'Writes the pages people actually read, in three languages.', links: [{ label: 'Email', href: 'mailto:priya@example.com', icon: 'mail' }] },\n  ]}\n/>",
       "props": [
-        {
-          "name": "people",
-          "type": "Person[]",
-          "required": true,
-          "doc": ""
-        },
         {
           "name": "columns",
           "type": "3 | 4",
@@ -3692,6 +3937,31 @@
           "default": "'default'"
         },
         {
+          "name": "bare",
+          "type": "boolean",
+          "required": false,
+          "doc": "Render only the grid, without a band",
+          "default": "false"
+        },
+        {
+          "name": "listClass",
+          "type": "string",
+          "required": false,
+          "doc": "Replaces the grid's own classes"
+        },
+        {
+          "name": "itemClass",
+          "type": "string",
+          "required": false,
+          "doc": "Replaces each item's own classes, when a function draws the cards"
+        },
+        {
+          "name": "listAttrs",
+          "type": "Record<string, string | boolean>",
+          "required": false,
+          "doc": "Extra attributes for the grid, such as data-reveal-group"
+        },
+        {
           "name": "id",
           "type": "string",
           "required": false,
@@ -3705,7 +3975,9 @@
         }
       ],
       "types": [
-        "interface Person {\n  name: string;\n  role: string;\n  bio?: string;\n  /** Photo file name in src/assets/photos/, without the extension */\n  photo?: string;\n  /** An imported image or an address, where the photo isn't in src/assets/photos/ */\n  image?: ImageMetadata | string;\n  links?: { label: string; href: string; /** A Lucide icon name */ icon: string }[];\n}"
+        "interface Person {\n  name: string;\n  role: string;\n  bio?: string;\n  /** Photo file name in src/assets/photos/, without the extension */\n  photo?: string;\n  /** An imported image or an address, where the photo isn't in src/assets/photos/ */\n  image?: ImageMetadata | string;\n  links?: { label: string; href: string; /** A Lucide icon name */ icon: string }[];\n}",
+        "interface Base {\n  /** Portraits per row from lg up */\n  columns?: 3 | 4;\n  eyebrow?: string;\n  title?: string;\n  lead?: string;\n  tone?: BandTone;\n  /** Render only the grid, without a band */\n  bare?: boolean;\n  /** Replaces the grid's own classes */\n  listClass?: string;\n  /** Replaces each item's own classes, when a function draws the cards */\n  itemClass?: string;\n  /** Extra attributes for the grid, such as data-reveal-group */\n  listAttrs?: Record<string, string | boolean>;\n  id?: string;\n  class?: string;\n}",
+        "type Props<T = Person> = Base &\n  ({ people: readonly Person[]; children?: never } | { people: readonly T[]; children: (person: T, index: number) => unknown });"
       ],
       "tips": [
         "Use Team for staff, providers or speakers instead of hand-built profile cards."
@@ -3980,6 +4252,12 @@
           "required": false,
           "doc": "",
           "default": "'md'"
+        },
+        {
+          "name": "inputClass",
+          "type": "string",
+          "required": false,
+          "doc": "Classes added to the range input itself (a taller hit area: `h-11`)"
         }
       ],
       "types": [],

@@ -14,6 +14,12 @@ export interface ProBlock {
   usage: string;
 }
 
+/**
+ * The looks of the Backdrops block (its `backdrops.ts` in velocity-ui-pro, the same names in the
+ * same order), so the shader backdrops are counted from a list, never typed as a number.
+ */
+export const proBackdrops = ['silk', 'topography', 'dots', 'nebula', 'embers', 'rays', 'pearl', 'eclipse'] as const;
+
 /** Where the Pro previews are served. */
 export const PRO_ORIGIN = (import.meta.env.PUBLIC_PRO_ORIGIN as string | undefined) || 'https://pro.ui.deployvelocity.com';
 

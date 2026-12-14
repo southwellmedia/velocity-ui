@@ -1138,7 +1138,7 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Collapsible sections built on native <details>/<summary> (works without JS), with an exclusive single-open mode.",
+      "description": "Collapsible sections built on native <details>/<summary> (works without JS), with an exclusive single-open mode. AccordionItem is one section with any markup in its title slot and body (job listings, a mobile nav disclosure); items sharing a name open one at a time.",
       "categories": [
         "overlay"
       ],
@@ -1155,6 +1155,11 @@
           "path": "src/components/ui/overlay/Accordion/Accordion.astro",
           "type": "registry:component",
           "target": "src/components/ui/overlay/Accordion/Accordion.astro"
+        },
+        {
+          "path": "src/components/ui/overlay/Accordion/AccordionItem.astro",
+          "type": "registry:component",
+          "target": "src/components/ui/overlay/Accordion/AccordionItem.astro"
         },
         {
           "path": "src/components/ui/overlay/Accordion/accordion.variants.ts",
@@ -1497,6 +1502,57 @@
       }
     },
     {
+      "name": "field-error",
+      "type": "registry:ui",
+      "title": "FieldError",
+      "description": "The empty, hidden line a form's script fills with one field's error (found by data-error-for), for fields checked by your own script.",
+      "categories": [
+        "patterns"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/FieldError.astro",
+          "type": "registry:component",
+          "target": "src/components/patterns/FieldError.astro"
+        }
+      ],
+      "meta": {
+        "group": "patterns",
+        "react": false
+      }
+    },
+    {
+      "name": "honeypot",
+      "type": "registry:ui",
+      "title": "Honeypot",
+      "description": "A hidden field bots fill in and people never see; drop any submission that has it filled.",
+      "categories": [
+        "patterns"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://deployvelocity.com/ui/r/init.json",
+        "https://deployvelocity.com/ui/r/input.json",
+        "https://deployvelocity.com/ui/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/Honeypot.astro",
+          "type": "registry:component",
+          "target": "src/components/patterns/Honeypot.astro"
+        }
+      ],
+      "meta": {
+        "group": "patterns",
+        "react": false
+      }
+    },
+    {
       "name": "search-input",
       "type": "registry:ui",
       "title": "SearchInput",
@@ -1689,7 +1745,7 @@
       "name": "media-slot",
       "type": "registry:ui",
       "title": "MediaSlot",
-      "description": "Optimized image from src/assets/photos/<photo> at a fixed aspect ratio, or a labelled placeholder until the photo exists.",
+      "description": "Optimized image from src/assets/photos/<photo> (or an imported image or address) at a fixed aspect ratio, or a placeholder in a neutral, brand or muted tone until the photo exists; a theme restyles every placeholder through its classes.",
       "categories": [
         "patterns"
       ],
@@ -1873,7 +1929,7 @@
       "name": "feature-grid",
       "type": "registry:ui",
       "title": "FeatureGrid",
-      "description": "Features in a 2, 3 or 4 column grid: icon, title and a line or two each, open or on cards; in its own band or bare.",
+      "description": "Features in a 2, 3 or 4 column grid: icon, title and a line or two each, open or on cards; in its own band or bare. Pass a function as the child to draw each item with your own card in the section's grid (listClass, itemClass, listAttrs); bare renders it inside another layout.",
       "categories": [
         "sections"
       ],
@@ -1928,7 +1984,7 @@
       "name": "pricing",
       "type": "registry:ui",
       "title": "Pricing",
-      "description": "Plans side by side: name, price, description, included features and a button, with one plan highlighted and an optional badge.",
+      "description": "Plans side by side: name, price, description, included features and a button, with one plan highlighted and an optional badge. Pass a function as the child to draw each item with your own card in the section's grid (listClass, itemClass, listAttrs); bare renders it inside another layout.",
       "categories": [
         "sections"
       ],
@@ -1957,7 +2013,7 @@
       "name": "logo-cloud",
       "type": "registry:ui",
       "title": "LogoCloud",
-      "description": "A row of customer or partner logos under a short label, muted until hovered; imported images or public/ paths.",
+      "description": "A row of customer or partner logos under a short label, muted until hovered; imported images or public/ paths. Pass a function as the child to draw each item with your own card in the section's grid (listClass, itemClass, listAttrs); bare renders it inside another layout.",
       "categories": [
         "sections"
       ],
@@ -2008,7 +2064,7 @@
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
-      "description": "Dated events down a line (history, milestones): date, title and an optional line each; in its own band or bare.",
+      "description": "Dated events down a line (history, milestones): date, title and an optional line each; in its own band or bare. Pass a function as the child to draw each item with your own card in the section's grid (listClass, itemClass, listAttrs); bare renders it inside another layout.",
       "categories": [
         "sections"
       ],
@@ -2033,7 +2089,7 @@
       "name": "team",
       "type": "registry:ui",
       "title": "Team",
-      "description": "People in a grid: portrait (MediaSlot or placeholder), name, role, an optional line and icon links.",
+      "description": "People in a grid: portrait (MediaSlot or placeholder), name, role, an optional line and icon links. Pass a function as the child to draw each item with your own card in the section's grid (listClass, itemClass, listAttrs); bare renders it inside another layout.",
       "categories": [
         "sections"
       ],

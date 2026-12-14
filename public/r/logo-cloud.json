@@ -3,7 +3,7 @@
   "name": "logo-cloud",
   "type": "registry:ui",
   "title": "LogoCloud",
-  "description": "A row of customer or partner logos under a short label, muted until hovered; imported images or public/ paths.",
+  "description": "A row of customer or partner logos under a short label, muted until hovered; imported images or public/ paths. Pass a function as the child to draw each item with your own card in the section's grid (listClass, itemClass, listAttrs); bare renders it inside another layout.",
   "categories": [
     "sections"
   ],
@@ -17,7 +17,7 @@
       "path": "src/components/blocks/LogoCloud.astro",
       "type": "registry:component",
       "target": "src/components/blocks/LogoCloud.astro",
-      "content": "---\n/**\n * A row of customer or partner logos under a short label. Logos are images:\n * an imported file (optimised by Astro) or a path in public/. They are muted\n * until hovered, and each logo's `name` is its alt text.\n */\nimport type { ImageMetadata } from 'astro';\nimport { Image } from 'astro:assets';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Band from './Band.astro';\nimport type { BandTone } from './band.variants';\n\ninterface Logo {\n  name: string;\n  src: ImageMetadata | string;\n  href?: string;\n}\n\ninterface Props {\n  logos: Logo[];\n  /** A short line above the logos, e.g. \"Trusted by teams at\" */\n  label?: string;\n  tone?: BandTone;\n  /** Show logos in full colour instead of muted grey */\n  color?: boolean;\n  id?: string;\n  class?: string;\n}\n\nconst { logos, label, tone = 'default', color = false, id, class: className } = Astro.props;\nconst logoClass = cn(\n  'h-8 w-auto max-w-[9rem] object-contain transition-[filter,opacity] duration-200',\n  !color && 'opacity-60 grayscale hover:opacity-100 hover:grayscale-0'\n);\n---\n\n<Band id={id} tone={tone} pad=\"sm\" class={className}>\n  {label && <p class=\"text-foreground-muted mb-8 text-center text-sm font-medium\">{label}</p>}\n  <ul class=\"flex flex-wrap items-center justify-center gap-x-12 gap-y-8\">\n    {\n      logos.map((logo) => {\n        const img =\n          typeof logo.src === 'string' ? (\n            <img src={logo.src} alt={logo.name} class={logoClass} loading=\"lazy\" decoding=\"async\" />\n          ) : (\n            <Image src={logo.src} alt={logo.name} class={logoClass} height={64} />\n          );\n        return <li>{logo.href ? <a href={logo.href}>{img}</a> : img}</li>;\n      })\n    }\n  </ul>\n</Band>\n"
+      "content": "---\n/**\n * A row of customer or partner logos under a short label. Logos are images:\n * an imported file (optimised by Astro) or a path in public/. They are muted\n * until hovered, and each logo's `name` is its alt text. Renders in its own\n * band, or `bare` inside another layout.\n *\n * Your own mark: pass a function as the child and it draws each logo in the\n * row (a wordmark set in type, an inline SVG); `listClass` replaces the row's\n * classes, `itemClass` each item's. `logos` can then be any objects.\n *\n *   <LogoCloud logos={clients} bare listClass=\"flex flex-wrap gap-x-11 gap-y-3.5\">\n *     {(client) => <Wordmark client={client} />}\n *   </LogoCloud>\n */\nimport type { ImageMetadata } from 'astro';\nimport { Image } from 'astro:assets';\nimport { cn } from '@/lib/velocity-ui/cn';\nimport Band from './Band.astro';\nimport type { BandTone } from './band.variants';\n\ninterface Logo {\n  name: string;\n  src: ImageMetadata | string;\n  href?: string;\n}\n\n/** Plain logos from `logos`, or your own markup for each item from a function child */\ntype Props<T = Logo> = Base &\n  ({ logos: readonly Logo[]; children?: never } | { logos: readonly T[]; children: (logo: T, index: number) => unknown });\n\ninterface Base {\n  /** A short line above the logos, e.g. \"Trusted by teams at\" */\n  label?: string;\n  tone?: BandTone;\n  /** Show logos in full colour instead of muted grey */\n  color?: boolean;\n  /** Render only the label and the row, without a band */\n  bare?: boolean;\n  /** Replaces the row's own classes */\n  listClass?: string;\n  /** Replaces each item's own classes */\n  itemClass?: string;\n  /** Extra attributes for the row */\n  listAttrs?: Record<string, string | boolean>;\n  id?: string;\n  class?: string;\n}\n\nconst {\n  logos: given,\n  label,\n  tone = 'default',\n  color = false,\n  bare = false,\n  listClass,\n  itemClass,\n  listAttrs,\n  id,\n  class: className,\n} = Astro.props;\nconst marks = Astro.slots.has('default')\n  ? await Promise.all(given.map((logo, index) => Astro.slots.render('default', [logo, index])))\n  : undefined;\nconst logos = (marks ? [] : given) as Logo[];\nconst Section = bare ? Fragment : Band;\nconst band = bare ? {} : { id, tone, pad: 'sm' as const, class: className };\nconst logoClass = cn(\n  'h-8 w-auto max-w-[9rem] object-contain transition-[filter,opacity] duration-200',\n  !color && 'opacity-60 grayscale hover:opacity-100 hover:grayscale-0'\n);\n---\n\n<Section {...band}>\n  {label && <p class=\"text-foreground-muted mb-8 text-center text-sm font-medium\">{label}</p>}\n  <ul class={listClass ?? cn('flex flex-wrap items-center justify-center gap-x-12 gap-y-8', bare && className)} {...listAttrs}>\n    {marks?.map((mark) => <li class={itemClass} set:html={mark} />)}\n    {\n      logos.map((logo) => {\n        const img =\n          typeof logo.src === 'string' ? (\n            <img src={logo.src} alt={logo.name} class={logoClass} loading=\"lazy\" decoding=\"async\" />\n          ) : (\n            <Image src={logo.src} alt={logo.name} class={logoClass} height={64} />\n          );\n        return <li class={itemClass}>{logo.href ? <a href={logo.href}>{img}</a> : img}</li>;\n      })\n    }\n  </ul>\n</Section>\n"
     }
   ],
   "docs": "---\nimport LogoCloud from '@/components/blocks/LogoCloud.astro';\n// Files in public/logos/ are addressed by path; an imported SVG or PNG works too.\n---\n\n<LogoCloud\n  label=\"Trusted by teams at\"\n  logos={[\n    { name: 'Acme', src: '/logos/acme.svg' },\n    { name: 'Globex', src: '/logos/globex.svg', href: 'https://example.com' },\n  ]}\n/>",
@@ -25,12 +25,6 @@
     "group": "sections",
     "react": false,
     "props": [
-      {
-        "name": "logos",
-        "type": "Logo[]",
-        "required": true,
-        "doc": ""
-      },
       {
         "name": "label",
         "type": "string",
@@ -52,6 +46,31 @@
         "default": "false"
       },
       {
+        "name": "bare",
+        "type": "boolean",
+        "required": false,
+        "doc": "Render only the label and the row, without a band",
+        "default": "false"
+      },
+      {
+        "name": "listClass",
+        "type": "string",
+        "required": false,
+        "doc": "Replaces the row's own classes"
+      },
+      {
+        "name": "itemClass",
+        "type": "string",
+        "required": false,
+        "doc": "Replaces each item's own classes"
+      },
+      {
+        "name": "listAttrs",
+        "type": "Record<string, string | boolean>",
+        "required": false,
+        "doc": "Extra attributes for the row"
+      },
+      {
         "name": "id",
         "type": "string",
         "required": false,
@@ -65,7 +84,9 @@
       }
     ],
     "types": [
-      "interface Logo {\n  name: string;\n  src: ImageMetadata | string;\n  href?: string;\n}"
+      "interface Logo {\n  name: string;\n  src: ImageMetadata | string;\n  href?: string;\n}",
+      "interface Base {\n  /** A short line above the logos, e.g. \"Trusted by teams at\" */\n  label?: string;\n  tone?: BandTone;\n  /** Show logos in full colour instead of muted grey */\n  color?: boolean;\n  /** Render only the label and the row, without a band */\n  bare?: boolean;\n  /** Replaces the row's own classes */\n  listClass?: string;\n  /** Replaces each item's own classes */\n  itemClass?: string;\n  /** Extra attributes for the row */\n  listAttrs?: Record<string, string | boolean>;\n  id?: string;\n  class?: string;\n}",
+      "type Props<T = Logo> = Base &\n  ({ logos: readonly Logo[]; children?: never } | { logos: readonly T[]; children: (logo: T, index: number) => unknown });"
     ],
     "tips": [
       "Use LogoCloud for \"trusted by\" logos instead of a hand-built image row."
