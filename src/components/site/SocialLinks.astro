@@ -1,0 +1,99 @@
+---
+/**
+ * Where Velocity is on other sites (X, Discord) as icons in the header, the footer and the phone
+ * menu. The addresses are the main site's, set in its CMS (Site details, Links), and asked for as
+ * the page opens (`/api/social.json`, the main site's own, since these pages are read on its
+ * address), so a new Discord invite shows here without a deploy. Where one is left empty, or the
+ * answer does not come, no icon is shown. The main site draws the same (velocity-marketing,
+ * src/cms/social.ts): keep the two alike.
+ *
+ * Rendered once per page. It fills each element marked `data-social-slot`: `header` (icons,
+ * before the GitHub button, from the `sm` width up), `footer` (icons at the end of its links) and
+ * `menu` (a button each, with its name).
+ */
+---
+
+<script>
+  interface SocialLink {
+    key: string;
+    name: string;
+    label: string;
+    href: string;
+    path: string;
+  }
+
+  const SVG = 'http://www.w3.org/2000/svg';
+  /** Only an https address, and only a path made of path commands and numbers, is drawn. */
+  const fit = (link: SocialLink) =>
+    typeof link.href === 'string' &&
+    link.href.startsWith('https://') &&
+    typeof link.path === 'string' &&
+    /^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]+$/.test(link.path) &&
+    typeof link.label === 'string' &&
+    typeof link.name === 'string';
+
+  const mark = (path: string, size: string) => {
+    const svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'currentColor');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', size);
+    const shape = document.createElementNS(SVG, 'path');
+    shape.setAttribute('d', path);
+    svg.append(shape);
+    return svg;
+  };
+
+  const anchor = (link: SocialLink, className: string) => {
+    const a = document.createElement('a');
+    a.href = link.href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.className = className;
+    a.dataset.social = link.key;
+    return a;
+  };
+
+  const fill = (links: SocialLink[]) => {
+    for (const slot of document.querySelectorAll<HTMLElement>('[data-social-slot]')) {
+      if (slot.dataset.socialFilled) continue;
+      slot.dataset.socialFilled = 'true';
+      const where = slot.dataset.socialSlot;
+      const made = links.map((link) => {
+        if (where === 'menu') {
+          const a = anchor(link, 'flex h-11 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium text-foreground hover:bg-secondary');
+          a.append(mark(link.path, 'size-3.5'), link.name);
+          return a;
+        }
+        const a = anchor(
+          link,
+          where === 'header'
+            ? 'ui-icon hidden size-8 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground sm:inline-flex'
+            : 'inline-flex items-center hover:text-foreground',
+        );
+        a.setAttribute('aria-label', link.label);
+        a.append(mark(link.path, 'size-3.5'));
+        return a;
+      });
+      if (where === 'header') {
+        // Before the GitHub button, so the order is the main site's: X, Discord, GitHub, theme.
+        const github = slot.querySelector('.repo-menu-btn');
+        for (const a of made) slot.insertBefore(a, github);
+      } else {
+        slot.append(...made);
+      }
+      if (made.length > 0) slot.hidden = false;
+    }
+  };
+
+  let asked: Promise<SocialLink[]> | undefined;
+  const social = () =>
+    (asked ??= fetch('/api/social.json')
+      .then((answer) => (answer.ok ? answer.json() : null))
+      .then((body: { links?: SocialLink[] } | null) => (Array.isArray(body?.links) ? body.links.filter(fit) : []))
+      .catch(() => []));
+
+  const run = () => void social().then(fill);
+  run();
+  document.addEventListener('astro:after-swap', run);
+</script>

@@ -3,6 +3,7 @@
 import BuildMark from './BuildMark.astro';
 import Logomark from './Logomark.astro';
 import RepoMenu from './RepoMenu.astro';
+import SocialLinks from './SocialLinks.astro';
 import GlideStyles from './GlideStyles.astro';
 import ThemeToggle from '@/components/ui/navigation/ThemeToggle/ThemeToggle.astro';
 import Badge from '@/components/ui/data-display/Badge/Badge.astro';
@@ -81,7 +82,7 @@ const products = [
       <span class="mr-2 hidden rounded-full border border-border px-2 py-0.5 font-mono text-[0.6875rem] text-foreground-muted xl:inline">
         Free · MIT
       </span>
-      <span class="ui-icons flex items-center gap-0.5" data-glide="soft" data-glide-items=":scope > a, :scope > button">
+      <span class="ui-icons flex items-center gap-0.5" data-social-slot="header" data-glide="soft" data-glide-items=":scope > a, :scope > button">
         <span class="glide-pill" data-glide-pill aria-hidden="true"></span>
         <RepoMenu />
         <ThemeToggle id="theme-toggle" class="ui-icon" />
@@ -126,11 +127,13 @@ const products = [
     <span class="flex items-center gap-2"><Logomark size={16} />Velocity home</span>
     <Icon name="arrow-up-right" size="sm" class="text-foreground-muted" />
   </a>
+  <div class="mt-2 grid grid-cols-2 gap-2" data-social-slot="menu" hidden></div>
   <a href="/ui/pro/" class="mt-6 block rounded-xl border border-brand-500/25 bg-brand-500/5 p-4">
     <span class="flex items-center gap-2 text-sm font-semibold text-brand-700 dark:text-brand-400"><Icon name="sparkles" size="sm" />Velocity UI Pro</span>
     <span class="mt-1 block text-[0.8125rem] leading-relaxed text-foreground-muted">{proBlocks.length} Pro blocks: WebGL backdrops, booking flows, pricing, auth and more.</span>
   </a>
 </Sheet>
+<SocialLinks />
 
 <script>
   import { glides } from '@/scripts/glide';
