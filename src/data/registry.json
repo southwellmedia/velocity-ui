@@ -56,6 +56,12 @@
           "doc": ""
         },
         {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "doc": "A link's rel, such as nofollow. A link to another site also gets noopener noreferrer."
+        },
+        {
           "name": "icon",
           "type": "boolean",
           "required": false,
