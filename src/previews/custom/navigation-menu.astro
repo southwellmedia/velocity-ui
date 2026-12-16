@@ -1,23 +1,43 @@
 ---
-// Hand-written preview: the menu where it lives, in a site's header.
+// Hand-written preview: the menu where it lives, in a site's header. It is for wide screens,
+// so on a phone the same links sit in a Sheet behind a menu button, as its own docs say.
 import NavigationMenu from '@/components/ui/navigation/NavigationMenu/NavigationMenu.astro';
+import Sheet from '@/components/ui/overlay/Sheet/Sheet.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
+
+const services = [
+  { label: 'Roofing', href: '#', description: 'Repairs and new roofs', icon: 'house' },
+  { label: 'Gutters', href: '#', description: 'Cleaning and guards', icon: 'droplets' },
+  { label: 'Solar', href: '#', description: 'Panels and batteries', icon: 'sun' },
+  { label: 'Inspections', href: '#', description: 'A full report in a day', icon: 'clipboard-check' },
+];
 ---
 
 <div class="flex w-full max-w-2xl items-center justify-between gap-4 rounded-xl border border-border bg-card px-4 py-2.5 shadow-sm">
   <span class="text-sm font-semibold tracking-tight">Northline</span>
   <NavigationMenu
     label="Main"
+    class="hidden sm:block"
     items={[
-      { label: 'Services', columns: 2, items: [
-        { label: 'Roofing', href: '#', description: 'Repairs and new roofs', icon: 'house' },
-        { label: 'Gutters', href: '#', description: 'Cleaning and guards', icon: 'droplets' },
-        { label: 'Solar', href: '#', description: 'Panels and batteries', icon: 'sun' },
-        { label: 'Inspections', href: '#', description: 'A full report in a day', icon: 'clipboard-check' },
-      ] },
+      { label: 'Services', columns: 2, items: services },
       { label: 'Projects', href: '#' },
       { label: 'About', href: '#' },
     ]}
   />
-  <Button size="sm">Get a quote</Button>
+  <div class="flex items-center gap-2">
+    <Button size="sm">Get a quote</Button>
+    <Button size="sm" variant="ghost" icon leadingIcon="menu" aria-label="Menu" class="sm:hidden" data-sheet-open="nav-menu-phone" />
+  </div>
 </div>
+<Sheet id="nav-menu-phone" title="Northline" side="right" size="sm">
+  <nav aria-label="Main">
+    <p class="mb-2 text-xs font-medium tracking-wide text-foreground-muted uppercase">Services</p>
+    <ul class="grid gap-1">
+      {services.map((s) => <li><a href={s.href} class="block rounded-md px-2 py-2 text-sm hover:bg-secondary">{s.label}</a></li>)}
+    </ul>
+    <ul class="mt-4 grid gap-1 border-t border-border pt-4">
+      <li><a href="#" class="block rounded-md px-2 py-2 text-sm hover:bg-secondary">Projects</a></li>
+      <li><a href="#" class="block rounded-md px-2 py-2 text-sm hover:bg-secondary">About</a></li>
+    </ul>
+  </nav>
+</Sheet>
