@@ -28,7 +28,7 @@ const examples = examplesOf(c.name);
 const titleOf = (name: string) => components.find((other) => other.name === name)?.title ?? name;
 const source = `${GITHUB}/blob/main/${c.files[0]}`;
 const inline = 'rounded-md border border-border bg-secondary/60 px-1.5 py-px font-mono text-[0.75rem] text-foreground';
-const h2 = 'scroll-mt-20 text-xl font-semibold tracking-tight text-foreground';
+const h2 = 'scroll-mt-32 text-xl font-semibold tracking-tight text-foreground';
 const toc = [
   { id: 'installation', label: 'Installation' },
   ...(examples.length ? [{ id: 'examples', label: 'Examples' }] : []),
@@ -89,7 +89,7 @@ const toc = [
       <div class="mt-6 space-y-10">
         {examples.map((example) => (
           <div>
-            <h3 id={`example-${example.id}`} class="mb-3 scroll-mt-20 text-base font-medium text-foreground">{example.title}</h3>
+            <h3 id={`example-${example.id}`} class="mb-3 scroll-mt-32 text-base font-medium text-foreground">{example.title}</h3>
             <Preview path={`${c.name}/${example.id}`} title={`${c.title}: ${example.title}`} code={example.code} />
           </div>
         ))}

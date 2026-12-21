@@ -20,7 +20,7 @@ import { exampleCount } from '@/lib/site/examples';
   </p>
   {grouped.map((group) => (
     <section class="mt-12" aria-labelledby={`group-${group.id}`}>
-      <h2 id={`group-${group.id}`} class="flex scroll-mt-20 items-baseline gap-2 text-sm font-medium text-foreground">
+      <h2 id={`group-${group.id}`} class="flex scroll-mt-32 items-baseline gap-2 text-sm font-medium text-foreground">
         {group.label} <Badge size="sm" pill class="tabular-nums shadow-none">{group.components.length}</Badge>
       </h2>
       <ul class="mt-3 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 xl:grid-cols-3">

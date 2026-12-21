@@ -1,22 +1,78 @@
 ---
-/** The foot of every page. */
+/**
+ * The foot of every page: the same as deployvelocity.com's own footer (velocity-marketing,
+ * src/components/marketing/MarketingFooter.astro, its columns from the Navigation page of its CMS),
+ * so Velocity has one footer wherever a visitor is. Keep the two alike.
+ */
 import Logomark from './Logomark.astro';
 import { UI_REPO } from '@/lib/site/docs';
+
+const SITE = 'https://deployvelocity.com';
+const columns = [
+  {
+    title: 'Products',
+    links: [
+      { label: 'Velocity UI', href: '/ui/' },
+      { label: 'Starter Kit', href: `${SITE}/kit/` },
+      { label: 'Velocity CMS', href: `${SITE}/cms/` },
+      { label: 'Premium', href: `${SITE}/premium/` },
+      { label: 'Velocity Cloud', href: `${SITE}/cloud/` },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { label: 'Components', href: '/ui/components/' },
+      { label: 'Blog', href: `${SITE}/blog/` },
+      { label: 'Docs', href: 'https://docs.deployvelocity.com' },
+      { label: 'Premium license', href: `${SITE}/license/` },
+      { label: 'For agencies', href: `${SITE}/premium/for-agencies/` },
+      { label: 'Contact', href: `${SITE}/contact/` },
+    ],
+  },
+  {
+    title: 'Open source',
+    links: [
+      { label: 'Starter on GitHub', href: 'https://github.com/southwellmedia/velocity' },
+      { label: 'CMS on GitHub', href: 'https://github.com/Velocity-Astro/velocity-cms' },
+      { label: 'UI on GitHub', href: UI_REPO },
+    ],
+  },
+];
+const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-border">
-  <div class="mx-auto flex max-w-[90rem] flex-col gap-4 px-4 py-8 text-[0.8125rem] text-foreground-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-    <p class="flex items-center gap-2.5">
-      <Logomark size={16} />
-      <span>Velocity UI is free and MIT licensed. Built by the team behind <a href="https://deployvelocity.com" class="font-medium text-foreground underline underline-offset-4">Velocity</a>.</span>
-    </p>
-    <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2" data-social-slot="footer">
-      <a href="/ui/components/" class="hover:text-foreground">Components</a>
-      <a href="/ui/docs/installation/" class="hover:text-foreground">Docs</a>
-      <a href={UI_REPO} target="_blank" rel="noopener" class="hover:text-foreground">GitHub</a>
-      <a href="https://deployvelocity.com/" class="hover:text-foreground">Velocity home</a>
-      <a href="https://deployvelocity.com/kit/" class="hover:text-foreground">Starter Kit</a>
-      <a href="https://deployvelocity.com/cms/" class="hover:text-foreground">Velocity CMS</a>
-    </nav>
+  <div class="mx-auto max-w-[78rem] px-5 pt-14 pb-8 sm:px-6">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))] md:gap-8">
+      <div class="col-span-2 md:col-span-1">
+        <a href={`${SITE}/`} class="inline-flex items-center gap-2.5 text-[0.9375rem] font-semibold tracking-tight text-foreground">
+          <Logomark size={20} />
+          Velocity
+        </a>
+        <p class="mt-3 text-[0.8125rem] text-foreground-muted">Open source tools for building Astro sites.</p>
+        <div class="mt-4 flex gap-3 text-foreground-muted" data-social-slot="footer"></div>
+      </div>
+      {
+        columns.map((column) => (
+          <div>
+            <h2 class="mb-3 text-[0.8125rem] font-medium text-foreground">{column.title}</h2>
+            <ul class="grid gap-2 text-[0.8125rem] text-foreground-muted">
+              {column.links.map((link) => (
+                <li>
+                  <a href={link.href} class="hover:text-foreground" {...(link.href.startsWith('https://github.com') && { target: '_blank', rel: 'noopener' })}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    <div class="mt-10 flex flex-wrap justify-between gap-3 border-t border-border pt-5 text-[0.8125rem] text-foreground-subtle">
+      <span>&copy; {year} Velocity. All rights reserved.</span>
+      <a href="https://southwellmedia.com" target="_blank" rel="noopener" class="hover:text-foreground">Maintained by <b class="font-semibold text-foreground-muted">Southwell Media</b></a>
+    </div>
   </div>
 </footer>
